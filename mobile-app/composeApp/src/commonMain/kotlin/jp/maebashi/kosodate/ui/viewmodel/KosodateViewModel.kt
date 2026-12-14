@@ -129,6 +129,29 @@ class KosodateViewModel(
     )
 
     /**
+     * 指定した年月へ移動する（カレンダー横スワイプ等）
+     */
+    fun selectMonth(year: Int, month: Int) {
+        controlState.update { current ->
+            if (current.currentYear == year && current.currentMonth == month) {
+                current
+            } else {
+                val targetDate = if (year == today.year && month == today.monthNumber) {
+                    today
+                } else {
+                    LocalDate(year, month, 1)
+                }
+                current.copy(
+                    currentYear = year,
+                    currentMonth = month,
+                    selectedDate = targetDate,
+                    selectedEventIdForSheet = null,
+                )
+            }
+        }
+    }
+
+    /**
      * 前月へ移動する
      */
     fun previousMonth() {

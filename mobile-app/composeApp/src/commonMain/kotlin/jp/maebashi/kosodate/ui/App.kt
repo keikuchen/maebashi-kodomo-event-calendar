@@ -46,8 +46,7 @@ fun MaebashiKosodateApp(
                 AppDestination.CALENDAR -> {
                     CalendarScreen(
                         uiState = uiState,
-                        onPreviousMonth = viewModel::previousMonth,
-                        onNextMonth = viewModel::nextMonth,
+                        onMonthChanged = viewModel::selectMonth,
                         onSelectDate = viewModel::selectDate,
                         onSelectTag = viewModel::selectTag,
                         onEventClick = viewModel::openEventDetail,

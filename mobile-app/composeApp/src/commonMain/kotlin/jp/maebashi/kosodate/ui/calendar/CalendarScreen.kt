@@ -20,6 +20,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -34,6 +36,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -58,14 +62,16 @@ import kotlinx.datetime.isoDayNumber
 import kotlinx.datetime.minus
 import kotlinx.datetime.plus
 
+private const val CALENDAR_PAGER_PAGE_COUNT = 2400
+private const val CALENDAR_PAGER_INITIAL_PAGE = CALENDAR_PAGER_PAGE_COUNT / 2
+
 /**
  * 前橋市子育てイベント 月間カレンダー＆日別イベント一覧画面
  */
 @Composable
 fun CalendarScreen(
     uiState: KosodateUiState,
-    onPreviousMonth: () -> Unit,
-    onNextMonth: () -> Unit,
+    onMonthChanged: (year: Int, month: Int) -> Unit,
     onSelectDate: (LocalDate) -> Unit,
     onSelectTag: (EventTag?) -> Unit,
     onEventClick: (CalendarEventItem) -> Unit,
@@ -73,18 +79,55 @@ fun CalendarScreen(
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val baseMonthStart = remember(uiState.today) {
+        LocalDate(uiState.today.year, uiState.today.monthNumber, 1)
+    }
+    val initialMonthOffset = remember(baseMonthStart, uiState.currentYear, uiState.currentMonth) {
+        (uiState.currentYear - baseMonthStart.year) * 12 +
+            (uiState.currentMonth - baseMonthStart.monthNumber)
+    }
+    val pagerState = rememberPagerState(
+        initialPage = CALENDAR_PAGER_INITIAL_PAGE + initialMonthOffset,
+        pageCount = { CALENDAR_PAGER_PAGE_COUNT },
+    )
+
+    // スワイプによるページ確定時に ViewModel の表示年月を更新
+    LaunchedEffect(pagerState.settledPage) {
+        val monthOffset = pagerState.settledPage - CALENDAR_PAGER_INITIAL_PAGE
+        val settledMonthStart = baseMonthStart.plus(DatePeriod(months = monthOffset))
+        if (
+            settledMonthStart.year != uiState.currentYear ||
+            settledMonthStart.monthNumber != uiState.currentMonth
+        ) {
+            onMonthChanged(settledMonthStart.year, settledMonthStart.monthNumber)
+        }
+    }
+
+    // ViewModel 側の年月変更（例：日付直接選択など）を Pager へ同期
+    LaunchedEffect(uiState.currentYear, uiState.currentMonth) {
+        val targetOffset = (uiState.currentYear - baseMonthStart.year) * 12 +
+            (uiState.currentMonth - baseMonthStart.monthNumber)
+        val targetPage = (CALENDAR_PAGER_INITIAL_PAGE + targetOffset)
+            .coerceIn(0, CALENDAR_PAGER_PAGE_COUNT - 1)
+        if (pagerState.currentPage != targetPage && !pagerState.isScrollInProgress) {
+            pagerState.scrollToPage(targetPage)
+        }
+    }
+
+    val displayedMonthStart = baseMonthStart.plus(
+        DatePeriod(months = pagerState.currentPage - CALENDAR_PAGER_INITIAL_PAGE)
+    )
+
     Column(
         modifier = modifier
             .fillMaxSize()
             .background(KosodateColors.Background)
     ) {
         CalendarHeaderSection(
-            year = uiState.currentYear,
-            month = uiState.currentMonth,
+            year = displayedMonthStart.year,
+            month = displayedMonthStart.monthNumber,
             children = uiState.children,
             referenceDate = uiState.today,
-            onPreviousMonth = onPreviousMonth,
-            onNextMonth = onNextMonth,
             onOpenSettings = onOpenSettings,
         )
 
@@ -98,14 +141,22 @@ fun CalendarScreen(
             contentPadding = PaddingValues(bottom = 28.dp),
         ) {
             item {
-                MonthCalendarGrid(
-                    year = uiState.currentYear,
-                    month = uiState.currentMonth,
-                    today = uiState.today,
-                    selectedDate = uiState.selectedDate,
-                    eventsByDate = uiState.eventsByDate,
-                    onSelectDate = onSelectDate,
-                )
+                HorizontalPager(
+                    state = pagerState,
+                    modifier = Modifier.fillMaxWidth(),
+                ) { page ->
+                    val pageMonthStart = baseMonthStart.plus(
+                        DatePeriod(months = page - CALENDAR_PAGER_INITIAL_PAGE)
+                    )
+                    MonthCalendarGrid(
+                        year = pageMonthStart.year,
+                        month = pageMonthStart.monthNumber,
+                        today = uiState.today,
+                        selectedDate = uiState.selectedDate,
+                        eventsByDate = uiState.eventsByDate,
+                        onSelectDate = onSelectDate,
+                    )
+                }
             }
 
             item {
@@ -152,8 +203,6 @@ private fun CalendarHeaderSection(
     month: Int,
     children: List<ChildProfile>,
     referenceDate: LocalDate,
-    onPreviousMonth: () -> Unit,
-    onNextMonth: () -> Unit,
     onOpenSettings: () -> Unit,
 ) {
     Surface(
@@ -170,41 +219,12 @@ private fun CalendarHeaderSection(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    TextButton(
-                        onClick = onPreviousMonth,
-                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
-                    ) {
-                        Text(
-                            text = "◀ 前月",
-                            fontSize = 13.sp,
-                            color = KosodateColors.Primary,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                    }
-
-                    Text(
-                        text = "${year}年 ${month}月",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = KosodateColors.TextPrimary,
-                        modifier = Modifier.padding(horizontal = 8.dp),
-                    )
-
-                    TextButton(
-                        onClick = onNextMonth,
-                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
-                    ) {
-                        Text(
-                            text = "次月 ▶",
-                            fontSize = 13.sp,
-                            color = KosodateColors.Primary,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                    }
-                }
+                Text(
+                    text = "${year}年 ${month}月",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = KosodateColors.TextPrimary,
+                )
 
                 OutlinedButton(
                     onClick = onOpenSettings,
