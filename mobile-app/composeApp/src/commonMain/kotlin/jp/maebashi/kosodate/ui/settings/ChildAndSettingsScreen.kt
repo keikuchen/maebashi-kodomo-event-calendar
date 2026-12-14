@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,6 +26,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.ChildCare
+import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.FilterAlt
 import androidx.compose.material.icons.outlined.Notifications
@@ -702,15 +704,50 @@ private fun ChildProfileEditorForm(
                 .fillMaxWidth()
                 .padding(14.dp)
         ) {
-            Text(
-                text = if (isEditingExisting) "子ども情報の編集" else "子どもの新規追加",
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Bold,
-                color = KosodateColors.TextPrimary,
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = if (isEditingExisting) "子ども情報の編集" else "子どもの新規追加",
+                    fontSize = 14.sp,
+                    lineHeight = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = KosodateColors.TextPrimary,
+                )
+
+                if (isEditingExisting && onDelete != null) {
+                    TextButton(
+                        onClick = onDelete,
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Delete,
+                            contentDescription = null,
+                            tint = KosodateColors.SundayRed,
+                            modifier = Modifier.size(16.dp),
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(
+                            text = "削除",
+                            fontSize = 13.sp,
+                            lineHeight = 16.sp,
+                            color = KosodateColors.SundayRed,
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1,
+                            softWrap = false,
+                        )
+                    }
+                }
+            }
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "初期設定の「$defaultSuggestedLabel」のまま保存しても、「たろう」「長男」「はな」などお好きな呼び名（最大${ChildProfile.MAX_LABEL_LENGTH}文字）に書き換えてもOKです。",
+                text = if (isEditingExisting) {
+                    "ラベル名（最大${ChildProfile.MAX_LABEL_LENGTH}文字）や生年月日を変更できます。"
+                } else {
+                    "初期設定の「$defaultSuggestedLabel」のまま保存しても、「たろう」「長男」「はな」などお好きな呼び名（最大${ChildProfile.MAX_LABEL_LENGTH}文字）に書き換えてもOKです。"
+                },
                 fontSize = 12.sp,
                 color = KosodateColors.TextSecondary,
                 lineHeight = 16.sp,
@@ -819,43 +856,43 @@ private fun ChildProfileEditorForm(
                 }
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = if (isEditingExisting && onDelete != null) {
-                    Arrangement.SpaceBetween
-                } else {
-                    Arrangement.End
-                },
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (isEditingExisting && onDelete != null) {
-                    TextButton(onClick = onDelete) {
-                        Text(
-                            text = "削除",
-                            color = KosodateColors.SundayRed,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                    }
+                OutlinedButton(
+                    onClick = onCancel,
+                    modifier = Modifier.weight(1f),
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+                ) {
+                    Text(
+                        text = "キャンセル",
+                        fontSize = 14.sp,
+                        lineHeight = 18.sp,
+                        maxLines = 1,
+                        softWrap = false,
+                    )
                 }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    OutlinedButton(onClick = onCancel) {
-                        Text("キャンセル")
-                    }
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Button(
-                        onClick = onSave,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = KosodateColors.Primary,
-                            contentColor = KosodateColors.OnPrimary,
-                        ),
-                    ) {
-                        Text(
-                            text = "保存する",
-                            fontWeight = FontWeight.Bold,
-                        )
-                    }
+                Button(
+                    onClick = onSave,
+                    modifier = Modifier.weight(1f),
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = KosodateColors.Primary,
+                        contentColor = KosodateColors.OnPrimary,
+                    ),
+                ) {
+                    Text(
+                        text = "保存する",
+                        fontSize = 14.sp,
+                        lineHeight = 18.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        softWrap = false,
+                    )
                 }
             }
         }
