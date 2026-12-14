@@ -1,6 +1,8 @@
 package jp.maebashi.kosodate.ui.settings
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -36,19 +38,22 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import jp.maebashi.kosodate.domain.model.ChildProfile
+import jp.maebashi.kosodate.platform.PlatformBirthDatePickerDialog
 import jp.maebashi.kosodate.ui.theme.KosodateColors
 import jp.maebashi.kosodate.ui.viewmodel.KosodateUiState
 import jp.maebashi.kosodate.ui.viewmodel.KosodateViewModel
+import kotlinx.datetime.LocalDate
 
 /**
  * 子どものプロフィール管理＆対象年齢フィルタ・前日プッシュ通知設定画面
  *
  * 【仕様ポイント】
- * - 性別入力は一切設けず、「ラベル名（最大6文字）」と「生年月日（YYYY-MM-DD）」のみでシンプルに登録可能
+ * - 性別入力は一切設けず、「ラベル名（最大6文字）」と「生年月日（OS標準の日付ピッカー）」のみでシンプルに登録可能
  * - 「＋ 子どもを追加」押下時は `ChildProfile.defaultLabelForOrder(children.size + 1)`（「第一子」「第二子」「第三子」…）を自動入力
  * - 「対象年齢が不明確なイベントも取得する」の Switch（ON/OFF）
  * - 「明日のイベントをプッシュ通知する（『行く・興味あり』のみ）」の Switch（ON/OFF）と通知時刻設定
@@ -68,7 +73,8 @@ fun ChildAndSettingsScreen(
     var isEditorOpen by remember { mutableStateOf(false) }
     var editingChildId by remember { mutableStateOf<String?>(null) }
     var labelInput by remember { mutableStateOf("") }
-    var birthDateInput by remember { mutableStateOf("") }
+    var selectedBirthDate by remember { mutableStateOf(LocalDate(uiState.today.year - 1, 4, 1)) }
+    var showBirthDatePicker by remember { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -180,7 +186,7 @@ fun ChildAndSettingsScreen(
                                         onClearValidationMessage()
                                         editingChildId = child.id
                                         labelInput = child.label
-                                        birthDateInput = child.birthDate.toString()
+                                        selectedBirthDate = child.birthDate
                                         isEditorOpen = true
                                     },
                                     onDelete = { onDeleteChild(child.id) },
@@ -198,7 +204,7 @@ fun ChildAndSettingsScreen(
                                 editingChildId = null
                                 // 登録順に応じたデフォルトラベル（「第一子」「第二子」「第三子」…）を自動セット
                                 labelInput = ChildProfile.defaultLabelForOrder(uiState.children.size + 1)
-                                birthDateInput = "${uiState.today.year - 1}-04-01"
+                                selectedBirthDate = LocalDate(uiState.today.year - 1, 4, 1)
                                 isEditorOpen = true
                             },
                             modifier = Modifier.fillMaxWidth(),
@@ -220,26 +226,40 @@ fun ChildAndSettingsScreen(
                             isEditingExisting = editingChildId != null,
                             defaultSuggestedLabel = ChildProfile.defaultLabelForOrder(uiState.children.size + 1),
                             labelInput = labelInput,
-                            birthDateInput = birthDateInput,
+                            birthDate = selectedBirthDate,
                             validationMessage = uiState.validationMessage,
                             onLabelChange = { newText ->
                                 onClearValidationMessage()
                                 labelInput = newText
                             },
-                            onBirthDateChange = { newDateText ->
+                            onOpenBirthDatePicker = {
                                 onClearValidationMessage()
-                                birthDateInput = newDateText
+                                showBirthDatePicker = true
                             },
                             onCancel = {
                                 onClearValidationMessage()
                                 isEditorOpen = false
                             },
                             onSave = {
-                                onSaveChild(editingChildId, labelInput, birthDateInput) {
+                                onSaveChild(editingChildId, labelInput, selectedBirthDate.toString()) {
                                     isEditorOpen = false
                                 }
                             },
                         )
+
+                        if (showBirthDatePicker) {
+                            PlatformBirthDatePickerDialog(
+                                initialDate = selectedBirthDate,
+                                maxDate = uiState.today,
+                                onDateSelected = { pickedDate ->
+                                    selectedBirthDate = pickedDate
+                                    showBirthDatePicker = false
+                                },
+                                onDismiss = {
+                                    showBirthDatePicker = false
+                                },
+                            )
+                        }
                     }
                 }
             }
@@ -437,7 +457,7 @@ private fun RegisteredChildRow(
                 }
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
-                    text = "生年月日: ${child.birthDate}",
+                    text = "生年月日: ${formatJapaneseDate(child.birthDate)}",
                     fontSize = 12.sp,
                     color = KosodateColors.TextSecondary,
                 )
@@ -469,10 +489,10 @@ private fun ChildProfileEditorForm(
     isEditingExisting: Boolean,
     defaultSuggestedLabel: String,
     labelInput: String,
-    birthDateInput: String,
+    birthDate: LocalDate,
     validationMessage: String?,
     onLabelChange: (String) -> Unit,
-    onBirthDateChange: (String) -> Unit,
+    onOpenBirthDatePicker: () -> Unit,
     onCancel: () -> Unit,
     onSave: () -> Unit,
 ) {
@@ -535,21 +555,41 @@ private fun ChildProfileEditorForm(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            OutlinedTextField(
-                value = birthDateInput,
-                onValueChange = onBirthDateChange,
-                modifier = Modifier.fillMaxWidth(),
-                singleLine = true,
-                label = {
-                    Text("生年月日（YYYY-MM-DD）")
-                },
-                supportingText = {
-                    Text(
-                        text = "例: 2023-06-15（ハイフン区切りで入力）",
-                        fontSize = 11.sp,
-                    )
-                },
+            Text(
+                text = "生年月日",
+                fontSize = 12.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = KosodateColors.TextSecondary,
             )
+            Spacer(modifier = Modifier.height(4.dp))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(KosodateColors.Surface)
+                    .border(
+                        width = 1.dp,
+                        color = KosodateColors.Divider,
+                        shape = RoundedCornerShape(8.dp),
+                    )
+                    .clickable(onClick = onOpenBirthDatePicker)
+                    .padding(horizontal = 14.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    text = formatJapaneseDate(birthDate),
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = KosodateColors.TextPrimary,
+                )
+                Text(
+                    text = "📅 選択する",
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = KosodateColors.Primary,
+                )
+            }
 
             if (!validationMessage.isNullOrBlank()) {
                 Spacer(modifier = Modifier.height(6.dp))
@@ -587,3 +627,6 @@ private fun ChildProfileEditorForm(
         }
     }
 }
+
+private fun formatJapaneseDate(date: LocalDate): String =
+    "${date.year}年${date.monthNumber}月${date.dayOfMonth}日"
