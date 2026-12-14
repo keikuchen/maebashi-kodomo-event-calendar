@@ -189,7 +189,6 @@ fun ChildAndSettingsScreen(
                                         selectedBirthDate = child.birthDate
                                         isEditorOpen = true
                                     },
-                                    onDelete = { onDeleteChild(child.id) },
                                 )
                             }
                         }
@@ -235,6 +234,14 @@ fun ChildAndSettingsScreen(
                             onOpenBirthDatePicker = {
                                 onClearValidationMessage()
                                 showBirthDatePicker = true
+                            },
+                            onDelete = editingChildId?.let { targetId ->
+                                {
+                                    onDeleteChild(targetId)
+                                    onClearValidationMessage()
+                                    editingChildId = null
+                                    isEditorOpen = false
+                                }
                             },
                             onCancel = {
                                 onClearValidationMessage()
@@ -419,7 +426,6 @@ private fun RegisteredChildRow(
     child: ChildProfile,
     ageText: String,
     onEdit: () -> Unit,
-    onDelete: () -> Unit,
 ) {
     Surface(
         color = KosodateColors.Background,
@@ -466,21 +472,12 @@ private fun RegisteredChildRow(
                 )
             }
 
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = onDelete) {
-                    Text(
-                        text = "削除",
-                        fontSize = 13.sp,
-                        color = KosodateColors.SundayRed,
-                    )
-                }
-                Text(
-                    text = "›",
-                    fontSize = 20.sp,
-                    color = KosodateColors.TextSecondary,
-                    modifier = Modifier.padding(start = 2.dp, end = 4.dp),
-                )
-            }
+            Text(
+                text = "›",
+                fontSize = 20.sp,
+                color = KosodateColors.TextSecondary,
+                modifier = Modifier.padding(start = 8.dp, end = 4.dp),
+            )
         }
     }
 }
@@ -494,6 +491,7 @@ private fun ChildProfileEditorForm(
     validationMessage: String?,
     onLabelChange: (String) -> Unit,
     onOpenBirthDatePicker: () -> Unit,
+    onDelete: (() -> Unit)?,
     onCancel: () -> Unit,
     onSave: () -> Unit,
 ) {
@@ -606,23 +604,39 @@ private fun ChildProfileEditorForm(
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End,
+                horizontalArrangement = if (isEditingExisting && onDelete != null) {
+                    Arrangement.SpaceBetween
+                } else {
+                    Arrangement.End
+                },
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                OutlinedButton(onClick = onCancel) {
-                    Text("キャンセル")
+                if (isEditingExisting && onDelete != null) {
+                    TextButton(onClick = onDelete) {
+                        Text(
+                            text = "削除",
+                            color = KosodateColors.SundayRed,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
                 }
-                Spacer(modifier = Modifier.width(8.dp))
-                Button(
-                    onClick = onSave,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = KosodateColors.Primary,
-                        contentColor = KosodateColors.OnPrimary,
-                    ),
-                ) {
-                    Text(
-                        text = "保存する",
-                        fontWeight = FontWeight.Bold,
-                    )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    OutlinedButton(onClick = onCancel) {
+                        Text("キャンセル")
+                    }
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Button(
+                        onClick = onSave,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = KosodateColors.Primary,
+                            contentColor = KosodateColors.OnPrimary,
+                        ),
+                    ) {
+                        Text(
+                            text = "保存する",
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
                 }
             }
         }
