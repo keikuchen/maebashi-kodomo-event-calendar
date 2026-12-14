@@ -25,13 +25,16 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -209,15 +212,13 @@ private fun CalendarHeaderSection(
                 color = KosodateColors.TextPrimary,
             )
 
-            OutlinedButton(
+            IconButton(
                 onClick = onOpenSettings,
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                shape = RoundedCornerShape(20.dp),
             ) {
-                Text(
-                    text = "⚙ 子ども・設定",
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
+                Icon(
+                    imageVector = Icons.Default.Settings,
+                    contentDescription = "子ども・設定",
+                    tint = KosodateColors.TextPrimary,
                 )
             }
         }
