@@ -73,7 +73,6 @@ fun CalendarScreen(
     onSelectDate: (LocalDate) -> Unit,
     onSelectTag: (EventTag?) -> Unit,
     onEventClick: (CalendarEventItem) -> Unit,
-    onToggleStatus: (String, ParticipationStatus) -> Unit,
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -179,12 +178,6 @@ fun CalendarScreen(
                     CalendarEventCard(
                         item = item,
                         onClick = { onEventClick(item) },
-                        onQuickToggleGoing = {
-                            onToggleStatus(item.event.id, ParticipationStatus.GOING)
-                        },
-                        onQuickToggleInterested = {
-                            onToggleStatus(item.event.id, ParticipationStatus.INTERESTED)
-                        },
                     )
                 }
             }
@@ -602,8 +595,6 @@ private fun EmptyDayEventsPlaceholder(
 private fun CalendarEventCard(
     item: CalendarEventItem,
     onClick: () -> Unit,
-    onQuickToggleGoing: () -> Unit,
-    onQuickToggleInterested: () -> Unit,
 ) {
     val event = item.event
     val statusStyle = item.status.visualStyle()
@@ -622,7 +613,7 @@ private fun CalendarEventCard(
                 .fillMaxWidth()
                 .padding(14.dp)
         ) {
-            // 上段：開催時間 ＆ 参加ステータスバッジ
+            // 上段：開催時間 ＆ 参加ステータスバッジ（未設定時は非表示・変更はモーダル内のみ）
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -646,17 +637,6 @@ private fun CalendarEventCard(
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                        )
-                    }
-                } else {
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        QuickStatusChip(
-                            label = "★行く",
-                            onClick = onQuickToggleGoing,
-                        )
-                        QuickStatusChip(
-                            label = "♥興味あり",
-                            onClick = onQuickToggleInterested,
                         )
                     }
                 }
@@ -744,25 +724,6 @@ private fun CalendarEventCard(
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun QuickStatusChip(
-    label: String,
-    onClick: () -> Unit,
-) {
-    Surface(
-        color = KosodateColors.SurfaceVariant,
-        shape = RoundedCornerShape(10.dp),
-        modifier = Modifier.clickable { onClick() },
-    ) {
-        Text(
-            text = label,
-            fontSize = 11.sp,
-            color = KosodateColors.TextSecondary,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-        )
     }
 }
 
