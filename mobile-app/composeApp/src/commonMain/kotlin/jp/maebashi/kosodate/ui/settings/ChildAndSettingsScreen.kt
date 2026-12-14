@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -75,6 +76,7 @@ fun ChildAndSettingsScreen(
     var labelInput by remember { mutableStateOf("") }
     var selectedBirthDate by remember { mutableStateOf(LocalDate(uiState.today.year - 1, 4, 1)) }
     var showBirthDatePicker by remember { mutableStateOf(false) }
+    var pendingDeleteChild by remember { mutableStateOf<ChildProfile?>(null) }
 
     Column(
         modifier = modifier
@@ -236,11 +238,10 @@ fun ChildAndSettingsScreen(
                                 showBirthDatePicker = true
                             },
                             onDelete = editingChildId?.let { targetId ->
-                                {
-                                    onDeleteChild(targetId)
-                                    onClearValidationMessage()
-                                    editingChildId = null
-                                    isEditorOpen = false
+                                uiState.children.firstOrNull { it.id == targetId }?.let { targetChild ->
+                                    {
+                                        pendingDeleteChild = targetChild
+                                    }
                                 }
                             },
                             onCancel = {
@@ -264,6 +265,48 @@ fun ChildAndSettingsScreen(
                                 },
                                 onDismiss = {
                                     showBirthDatePicker = false
+                                },
+                            )
+                        }
+
+                        pendingDeleteChild?.let { targetChild ->
+                            AlertDialog(
+                                onDismissRequest = { pendingDeleteChild = null },
+                                title = {
+                                    Text(
+                                        text = "お子さま情報の削除",
+                                        fontWeight = FontWeight.Bold,
+                                    )
+                                },
+                                text = {
+                                    Text(
+                                        text = "「${targetChild.label}」の登録情報を削除してもよろしいですか？",
+                                        fontSize = 14.sp,
+                                    )
+                                },
+                                confirmButton = {
+                                    TextButton(
+                                        onClick = {
+                                            onDeleteChild(targetChild.id)
+                                            onClearValidationMessage()
+                                            pendingDeleteChild = null
+                                            editingChildId = null
+                                            isEditorOpen = false
+                                        },
+                                    ) {
+                                        Text(
+                                            text = "削除する",
+                                            color = KosodateColors.SundayRed,
+                                            fontWeight = FontWeight.Bold,
+                                        )
+                                    }
+                                },
+                                dismissButton = {
+                                    TextButton(
+                                        onClick = { pendingDeleteChild = null },
+                                    ) {
+                                        Text("キャンセル")
+                                    }
                                 },
                             )
                         }
