@@ -15,3 +15,16 @@ expect fun PlatformBirthDatePickerDialog(
     onDateSelected: (LocalDate) -> Unit,
     onDismiss: () -> Unit,
 )
+
+/**
+ * OS 標準の時刻ピッカーを用いて前日通知の配信時刻を選択するダイアログ
+ * - Android: android.app.TimePickerDialog（24時間表記）
+ * - iOS: UIDatePicker（時刻ホイール形式・ネイティブボトムシート）
+ */
+@Composable
+expect fun PlatformTimePickerDialog(
+    initialHour: Int,
+    initialMinute: Int,
+    onTimeSelected: (hour: Int, minute: Int) -> Unit,
+    onDismiss: () -> Unit,
+)

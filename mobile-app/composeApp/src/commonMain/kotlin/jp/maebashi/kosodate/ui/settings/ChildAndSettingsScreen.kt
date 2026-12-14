@@ -26,8 +26,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -52,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import jp.maebashi.kosodate.domain.model.ChildProfile
 import jp.maebashi.kosodate.platform.PlatformBirthDatePickerDialog
+import jp.maebashi.kosodate.platform.PlatformTimePickerDialog
 import jp.maebashi.kosodate.platform.rememberOpenOssLicensesAction
 import jp.maebashi.kosodate.ui.theme.KosodateColors
 import jp.maebashi.kosodate.ui.viewmodel.KosodateUiState
@@ -84,6 +83,7 @@ fun ChildAndSettingsScreen(
     var labelInput by remember { mutableStateOf("") }
     var selectedBirthDate by remember { mutableStateOf(LocalDate(uiState.today.year - 1, 4, 1)) }
     var showBirthDatePicker by remember { mutableStateOf(false) }
+    var showNotificationTimePicker by remember { mutableStateOf(false) }
     var pendingDeleteChild by remember { mutableStateOf<ChildProfile?>(null) }
     val openOssLicenses = rememberOpenOssLicensesAction()
 
@@ -433,37 +433,57 @@ fun ChildAndSettingsScreen(
                         HorizontalDivider(color = KosodateColors.Divider)
                         Spacer(modifier = Modifier.height(12.dp))
 
+                        val formattedTime = "${uiState.settings.notifyHour.toString().padStart(2, '0')}:${uiState.settings.notifyMinute.toString().padStart(2, '0')}"
+
                         Text(
-                            text = "前日通知の配信時刻（現在: ${uiState.settings.notifyHour.toString().padStart(2, '0')}:${uiState.settings.notifyMinute.toString().padStart(2, '0')}）",
+                            text = "前日通知の配信時刻",
                             fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = KosodateColors.TextPrimary,
                         )
                         Spacer(modifier = Modifier.height(6.dp))
 
-                        val presetHours = listOf(18, 19, 20, 21)
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            presetHours.forEach { hour ->
-                                val selected = uiState.settings.notifyHour == hour && uiState.settings.notifyMinute == 0
-                                FilterChip(
-                                    selected = selected,
-                                    onClick = { onUpdateNotificationTime(hour, 0) },
-                                    label = {
-                                        Text(
-                                            text = "${hour}:00",
-                                            fontSize = 13.sp,
-                                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-                                        )
-                                    },
-                                    colors = FilterChipDefaults.filterChipColors(
-                                        selectedContainerColor = KosodateColors.Primary,
-                                        selectedLabelColor = KosodateColors.OnPrimary,
-                                    ),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(KosodateColors.Background)
+                                .border(
+                                    width = 1.dp,
+                                    color = KosodateColors.Divider,
+                                    shape = RoundedCornerShape(8.dp),
                                 )
-                            }
+                                .clickable { showNotificationTimePicker = true }
+                                .padding(horizontal = 14.dp, vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Text(
+                                text = formattedTime,
+                                fontSize = 16.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = KosodateColors.TextPrimary,
+                            )
+                            Text(
+                                text = "⏰ 選択する",
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = KosodateColors.Primary,
+                            )
+                        }
+
+                        if (showNotificationTimePicker) {
+                            PlatformTimePickerDialog(
+                                initialHour = uiState.settings.notifyHour,
+                                initialMinute = uiState.settings.notifyMinute,
+                                onTimeSelected = { hour, minute ->
+                                    onUpdateNotificationTime(hour, minute)
+                                    showNotificationTimePicker = false
+                                },
+                                onDismiss = {
+                                    showNotificationTimePicker = false
+                                },
+                            )
                         }
                     }
                 }

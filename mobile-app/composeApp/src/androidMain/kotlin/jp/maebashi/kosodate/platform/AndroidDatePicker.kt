@@ -1,6 +1,7 @@
 package jp.maebashi.kosodate.platform
 
 import android.app.DatePickerDialog
+import android.app.TimePickerDialog
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalContext
@@ -38,6 +39,50 @@ actual fun PlatformBirthDatePickerDialog(
                 set(Calendar.MILLISECOND, 999)
             }
             datePicker.maxDate = maxCalendar.timeInMillis
+            setOnCancelListener {
+                if (!settled) {
+                    settled = true
+                    onDismiss()
+                }
+            }
+            setOnDismissListener {
+                if (!settled) {
+                    settled = true
+                    onDismiss()
+                }
+            }
+        }
+        dialog.show()
+
+        onDispose {
+            if (dialog.isShowing) {
+                dialog.dismiss()
+            }
+        }
+    }
+}
+
+@Composable
+actual fun PlatformTimePickerDialog(
+    initialHour: Int,
+    initialMinute: Int,
+    onTimeSelected: (hour: Int, minute: Int) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val context = LocalContext.current
+
+    DisposableEffect(context, initialHour, initialMinute) {
+        var settled = false
+        val dialog = TimePickerDialog(
+            context,
+            { _, hourOfDay, minute ->
+                settled = true
+                onTimeSelected(hourOfDay, minute)
+            },
+            initialHour.coerceIn(0, 23),
+            initialMinute.coerceIn(0, 59),
+            true,
+        ).apply {
             setOnCancelListener {
                 if (!settled) {
                     settled = true
