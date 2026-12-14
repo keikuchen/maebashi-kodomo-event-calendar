@@ -264,7 +264,6 @@ fun ChildAndSettingsScreen(
                     } else {
                         ChildProfileEditorForm(
                             isEditingExisting = editingChildId != null,
-                            defaultSuggestedLabel = ChildProfile.defaultLabelForOrder(uiState.children.size + 1),
                             labelInput = labelInput,
                             birthDate = selectedBirthDate,
                             validationMessage = uiState.validationMessage,
@@ -681,7 +680,6 @@ private fun RegisteredChildRow(
 @Composable
 private fun ChildProfileEditorForm(
     isEditingExisting: Boolean,
-    defaultSuggestedLabel: String,
     labelInput: String,
     birthDate: LocalDate,
     validationMessage: String?,
@@ -741,17 +739,6 @@ private fun ChildProfileEditorForm(
                     }
                 }
             }
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = if (isEditingExisting) {
-                    "ラベル名（最大${ChildProfile.MAX_LABEL_LENGTH}文字）や生年月日を変更できます。"
-                } else {
-                    "初期設定の「$defaultSuggestedLabel」のまま保存しても、「たろう」「長男」「はな」などお好きな呼び名（最大${ChildProfile.MAX_LABEL_LENGTH}文字）に書き換えてもOKです。"
-                },
-                fontSize = 12.sp,
-                color = KosodateColors.TextSecondary,
-                lineHeight = 16.sp,
-            )
 
             Spacer(modifier = Modifier.height(10.dp))
 
