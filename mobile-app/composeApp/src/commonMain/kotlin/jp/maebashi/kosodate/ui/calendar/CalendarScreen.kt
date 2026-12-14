@@ -65,6 +65,7 @@ import kotlinx.datetime.plus
 
 private const val CALENDAR_PAGER_PAGE_COUNT = 2400
 private const val CALENDAR_PAGER_INITIAL_PAGE = CALENDAR_PAGER_PAGE_COUNT / 2
+private const val FIXED_CALENDAR_WEEKS = 6
 
 /**
  * 前橋市子育てイベント 月間カレンダー＆日別イベント一覧画面
@@ -300,8 +301,6 @@ private fun MonthCalendarGrid(
     val nextMonthFirst = firstDayOfMonth.plus(DatePeriod(months = 1))
     val daysInMonth = nextMonthFirst.minus(DatePeriod(days = 1)).dayOfMonth
     val leadingEmptyCount = firstDayOfMonth.dayOfWeek.isoDayNumber % 7
-    val totalCells = ((leadingEmptyCount + daysInMonth + 6) / 7) * 7
-    val weekCount = totalCells / 7
     val dayOfWeekHeaders = listOf("日", "月", "火", "水", "木", "金", "土")
 
     Card(
@@ -338,8 +337,8 @@ private fun MonthCalendarGrid(
 
             Spacer(modifier = Modifier.height(6.dp))
 
-            // 週ごとの7列セル描画
-            for (week in 0 until weekCount) {
+            // 週ごとの7列セル描画（横スワイプ時に高さが変動しないよう最大6週で固定）
+            for (week in 0 until FIXED_CALENDAR_WEEKS) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(2.dp),
