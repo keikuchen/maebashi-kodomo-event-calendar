@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -21,6 +22,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.ChildCare
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.FilterAlt
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -153,12 +163,23 @@ fun ChildAndSettingsScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = "👶 お子さまのプロフィール設定",
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = KosodateColors.TextPrimary,
-                            )
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.ChildCare,
+                                    contentDescription = null,
+                                    tint = KosodateColors.Primary,
+                                    modifier = Modifier.size(20.dp),
+                                )
+                                Text(
+                                    text = "お子さまのプロフィール設定",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = KosodateColors.TextPrimary,
+                                )
+                            }
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
                                 text = "生年月日から月齢を計算し、対象イベントやカード上の [第一子] 等のバッジを自動表示します（性別の入力は不要です）。",
@@ -226,8 +247,14 @@ fun ChildAndSettingsScreen(
                             ),
                         ) {
                             val nextDefault = ChildProfile.defaultLabelForOrder(uiState.children.size + 1)
+                            Icon(
+                                imageVector = Icons.Rounded.Add,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = "＋ 子どもを追加（初期名: $nextDefault）",
+                                text = "子どもを追加（初期名: $nextDefault）",
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Bold,
                             )
@@ -336,12 +363,23 @@ fun ChildAndSettingsScreen(
                         .fillMaxWidth()
                         .padding(16.dp)
                 ) {
-                    Text(
-                        text = "🔍 対象年齢フィルタ設定",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = KosodateColors.TextPrimary,
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.FilterAlt,
+                            contentDescription = null,
+                            tint = KosodateColors.Primary,
+                            modifier = Modifier.size(20.dp),
+                        )
+                        Text(
+                            text = "対象年齢フィルタ設定",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = KosodateColors.TextPrimary,
+                        )
+                    }
                     Spacer(modifier = Modifier.height(8.dp))
 
                     Row(
@@ -389,12 +427,23 @@ fun ChildAndSettingsScreen(
                         .fillMaxWidth()
                         .padding(16.dp)
                 ) {
-                    Text(
-                        text = "🔔 前日プッシュ通知設定",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = KosodateColors.TextPrimary,
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Notifications,
+                            contentDescription = null,
+                            tint = KosodateColors.Primary,
+                            modifier = Modifier.size(20.dp),
+                        )
+                        Text(
+                            text = "前日プッシュ通知設定",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = KosodateColors.TextPrimary,
+                        )
+                    }
                     Spacer(modifier = Modifier.height(8.dp))
 
                     Row(
@@ -411,7 +460,7 @@ fun ChildAndSettingsScreen(
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = "※「★行く」または「♥興味あり」にチェックしたイベントのみ、開催前日に通知します（未設定・行かないイベントは通知されません）。",
+                                text = "※「行く」または「興味あり」にチェックしたイベントのみ、開催前日に通知します（未設定・行かないイベントは通知されません）。",
                                 fontSize = 12.sp,
                                 color = KosodateColors.TextSecondary,
                                 lineHeight = 17.sp,
@@ -464,12 +513,23 @@ fun ChildAndSettingsScreen(
                                 fontWeight = FontWeight.Bold,
                                 color = KosodateColors.TextPrimary,
                             )
-                            Text(
-                                text = "⏰ 選択する",
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = KosodateColors.Primary,
-                            )
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.Schedule,
+                                    contentDescription = null,
+                                    tint = KosodateColors.Primary,
+                                    modifier = Modifier.size(16.dp),
+                                )
+                                Text(
+                                    text = "選択する",
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = KosodateColors.Primary,
+                                )
+                            }
                         }
 
                         if (showNotificationTimePicker) {
@@ -506,13 +566,24 @@ fun ChildAndSettingsScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "📄 オープンソースライセンス",
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = KosodateColors.TextPrimary,
-                        )
-                        Spacer(modifier = Modifier.height(2.dp))
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Description,
+                                contentDescription = null,
+                                tint = KosodateColors.Primary,
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Text(
+                                text = "オープンソースライセンス",
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = KosodateColors.TextPrimary,
+                            )
+                        }
+                        Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text = "本アプリで使用しているオープンソースソフトウェアのライセンス情報を表示します",
                             fontSize = 12.sp,
@@ -520,11 +591,13 @@ fun ChildAndSettingsScreen(
                             lineHeight = 17.sp,
                         )
                     }
-                    Text(
-                        text = "›",
-                        fontSize = 20.sp,
-                        color = KosodateColors.TextSecondary,
-                        modifier = Modifier.padding(start = 8.dp),
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = KosodateColors.TextSecondary,
+                        modifier = Modifier
+                            .padding(start = 8.dp)
+                            .size(22.dp),
                     )
                 }
             }
@@ -586,11 +659,13 @@ private fun RegisteredChildRow(
                 )
             }
 
-            Text(
-                text = "›",
-                fontSize = 20.sp,
-                color = KosodateColors.TextSecondary,
-                modifier = Modifier.padding(start = 8.dp, end = 4.dp),
+            Icon(
+                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                contentDescription = null,
+                tint = KosodateColors.TextSecondary,
+                modifier = Modifier
+                    .padding(start = 8.dp)
+                    .size(22.dp),
             )
         }
     }
@@ -696,22 +771,44 @@ private fun ChildProfileEditorForm(
                     fontWeight = FontWeight.SemiBold,
                     color = KosodateColors.TextPrimary,
                 )
-                Text(
-                    text = "📅 選択する",
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = KosodateColors.Primary,
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.CalendarMonth,
+                        contentDescription = null,
+                        tint = KosodateColors.Primary,
+                        modifier = Modifier.size(16.dp),
+                    )
+                    Text(
+                        text = "選択する",
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = KosodateColors.Primary,
+                    )
+                }
             }
 
             if (!validationMessage.isNullOrBlank()) {
                 Spacer(modifier = Modifier.height(6.dp))
-                Text(
-                    text = "⚠ $validationMessage",
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = KosodateColors.SundayRed,
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.WarningAmber,
+                        contentDescription = null,
+                        tint = KosodateColors.SundayRed,
+                        modifier = Modifier.size(16.dp),
+                    )
+                    Text(
+                        text = validationMessage,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = KosodateColors.SundayRed,
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(10.dp))

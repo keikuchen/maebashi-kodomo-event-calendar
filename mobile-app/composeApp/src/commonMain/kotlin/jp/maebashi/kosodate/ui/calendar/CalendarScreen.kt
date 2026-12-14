@@ -31,6 +31,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.outlined.LocationOn
+import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
@@ -274,9 +276,16 @@ private fun TagFilterBar(
             FilterChip(
                 selected = isSelected,
                 onClick = { onSelectTag(tag) },
+                leadingIcon = {
+                    Icon(
+                        imageVector = style.icon,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp),
+                    )
+                },
                 label = {
                     Text(
-                        text = "${style.iconSymbol} ${tag.label}",
+                        text = tag.label,
                         fontSize = 13.sp,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                     )
@@ -284,8 +293,10 @@ private fun TagFilterBar(
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = style.accentColor,
                     selectedLabelColor = Color.White,
+                    selectedLeadingIconColor = Color.White,
                     containerColor = style.containerColor.copy(alpha = 0.65f),
                     labelColor = style.accentColor,
+                    iconColor = style.accentColor,
                 ),
             )
         }
@@ -597,7 +608,7 @@ private fun EmptyDayEventsPlaceholder(
  * - 開催時間、イベント名、会場名
  * - 対象の子どものラベルバッジ（例: [第一子] [第二子]、対象年齢不明確なら [年齢指定なし]）
  * - 5つの単一単語タグバッジ（動く・作る・聴く・見る・話す）
- * - 現在の参加ステータスバッジ（「★行く」「♥興味あり」「×行かない」）
+ * - 現在の参加ステータスバッジ（「行く」「興味あり」「行かない」）
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -628,25 +639,49 @@ private fun CalendarEventCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = "🕒 ${formatTimeRange(event.startTime, event.endTime)}",
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = KosodateColors.Primary,
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Schedule,
+                        contentDescription = null,
+                        tint = KosodateColors.Primary,
+                        modifier = Modifier.size(15.dp),
+                    )
+                    Text(
+                        text = formatTimeRange(event.startTime, event.endTime),
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = KosodateColors.Primary,
+                    )
+                }
 
                 if (item.status != ParticipationStatus.UNSET) {
                     Surface(
                         color = statusStyle.backgroundColor,
                         shape = RoundedCornerShape(12.dp),
                     ) {
-                        Text(
-                            text = statusStyle.shortBadge,
-                            color = statusStyle.textColor,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
+                        ) {
+                            statusStyle.icon?.let { statusIcon ->
+                                Icon(
+                                    imageVector = statusIcon,
+                                    contentDescription = null,
+                                    tint = statusStyle.textColor,
+                                    modifier = Modifier.size(14.dp),
+                                )
+                            }
+                            Text(
+                                text = statusStyle.label,
+                                color = statusStyle.textColor,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
                     }
                 }
             }
@@ -666,13 +701,24 @@ private fun CalendarEventCard(
             Spacer(modifier = Modifier.height(4.dp))
 
             // 会場名
-            Text(
-                text = "📍 ${event.venueName}",
-                fontSize = 13.sp,
-                color = KosodateColors.TextSecondary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.LocationOn,
+                    contentDescription = null,
+                    tint = KosodateColors.TextSecondary,
+                    modifier = Modifier.size(15.dp),
+                )
+                Text(
+                    text = event.venueName,
+                    fontSize = 13.sp,
+                    color = KosodateColors.TextSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
 
             Spacer(modifier = Modifier.height(10.dp))
 
@@ -722,13 +768,24 @@ private fun CalendarEventCard(
                         color = tagStyle.containerColor,
                         shape = RoundedCornerShape(6.dp),
                     ) {
-                        Text(
-                            text = "${tagStyle.iconSymbol} ${tag.label}",
-                            color = tagStyle.accentColor,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(3.dp),
                             modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
-                        )
+                        ) {
+                            Icon(
+                                imageVector = tagStyle.icon,
+                                contentDescription = null,
+                                tint = tagStyle.accentColor,
+                                modifier = Modifier.size(13.dp),
+                            )
+                            Text(
+                                text = tag.label,
+                                color = tagStyle.accentColor,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
                     }
                 }
             }

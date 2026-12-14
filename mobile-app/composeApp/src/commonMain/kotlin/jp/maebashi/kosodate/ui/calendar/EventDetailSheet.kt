@@ -11,13 +11,22 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.outlined.CalendarToday
+import androidx.compose.material.icons.outlined.ChildCare
+import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
@@ -29,6 +38,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -110,13 +120,24 @@ fun EventDetailSheet(
                         color = style.containerColor,
                         shape = RoundedCornerShape(8.dp),
                     ) {
-                        Text(
-                            text = "${style.iconSymbol} ${tag.label}",
-                            color = style.accentColor,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold,
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                        )
+                        ) {
+                            Icon(
+                                imageVector = style.icon,
+                                contentDescription = null,
+                                tint = style.accentColor,
+                                modifier = Modifier.size(14.dp),
+                            )
+                            Text(
+                                text = tag.label,
+                                color = style.accentColor,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
                     }
                 }
             }
@@ -144,12 +165,12 @@ fun EventDetailSheet(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     DetailRow(
-                        icon = "📅",
+                        icon = Icons.Outlined.CalendarToday,
                         label = "日時",
                         value = "${event.eventDate.year}年${event.eventDate.monthNumber}月${event.eventDate.dayOfMonth}日($dayOfWeekLabel)  ${formatTimeRange(event.startTime, event.endTime)}",
                     )
                     DetailRow(
-                        icon = "📍",
+                        icon = Icons.Outlined.LocationOn,
                         label = "会場",
                         value = buildString {
                             append(event.venueName)
@@ -159,7 +180,7 @@ fun EventDetailSheet(
                         },
                     )
                     DetailRow(
-                        icon = "👶",
+                        icon = Icons.Outlined.ChildCare,
                         label = "対象",
                         value = event.targetAgeRawText.ifBlank {
                             if (event.isAgeAmbiguous) "年齢指定なし（どなたでも）" else "対象年齢指定あり"
@@ -262,11 +283,24 @@ fun EventDetailSheet(
                             contentColor = if (isSelected) style.textColor else KosodateColors.TextSecondary,
                         ),
                     ) {
-                        Text(
-                            text = style.badgeLabel,
-                            fontSize = 13.sp,
-                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            style.icon?.let { statusIcon ->
+                                Icon(
+                                    imageVector = statusIcon,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(16.dp),
+                                )
+                            }
+                            Text(
+                                text = style.label,
+                                fontSize = 13.sp,
+                                maxLines = 1,
+                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                            )
+                        }
                     }
                 }
             }
@@ -293,8 +327,14 @@ fun EventDetailSheet(
                 ),
                 contentPadding = PaddingValues(vertical = 12.dp),
             ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "🔗 イベント主催者のページを開く（外部サイト）",
+                    text = "イベント主催者のページを開く（外部サイト）",
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
                 )
@@ -319,8 +359,15 @@ fun EventDetailSheet(
                             .padding(vertical = 2.dp),
                         shape = RoundedCornerShape(10.dp),
                     ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Language,
+                            contentDescription = null,
+                            tint = KosodateColors.Primary,
+                            modifier = Modifier.size(16.dp),
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "🌐 $mediaLabel を開く",
+                            text = "$mediaLabel を開く",
                             fontSize = 13.sp,
                             color = KosodateColors.Primary,
                         )
@@ -350,7 +397,7 @@ fun EventDetailSheet(
 
 @Composable
 private fun DetailRow(
-    icon: String,
+    icon: ImageVector,
     label: String,
     value: String,
 ) {
@@ -358,8 +405,17 @@ private fun DetailRow(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.Top,
     ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = KosodateColors.TextSecondary,
+            modifier = Modifier
+                .padding(top = 2.dp)
+                .size(16.dp),
+        )
+        Spacer(modifier = Modifier.width(6.dp))
         Text(
-            text = "$icon $label：",
+            text = "$label：",
             fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold,
             color = KosodateColors.TextSecondary,

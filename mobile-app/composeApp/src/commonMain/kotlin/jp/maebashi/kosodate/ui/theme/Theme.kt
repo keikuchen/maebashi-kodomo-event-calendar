@@ -1,9 +1,19 @@
 package jp.maebashi.kosodate.ui.theme
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.DirectionsRun
+import androidx.compose.material.icons.rounded.Brush
+import androidx.compose.material.icons.rounded.Cancel
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.Forum
+import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import jp.maebashi.kosodate.domain.model.EventTag
 import jp.maebashi.kosodate.domain.model.ParticipationStatus
 
@@ -53,39 +63,39 @@ object KosodateColors {
 }
 
 /**
- * 5つの単一単語タグごとのUIスタイル定義（アクセントカラー・背景色・アイコン文字）
+ * 5つの単一単語タグごとのUIスタイル定義（アクセントカラー・背景色・Material Icon）
  */
 data class TagVisualStyle(
     val accentColor: Color,
     val containerColor: Color,
-    val iconSymbol: String,
+    val icon: ImageVector,
 )
 
 fun EventTag.visualStyle(): TagVisualStyle = when (this) {
     EventTag.MOVE -> TagVisualStyle(
         accentColor = Color(0xFFE65100),
         containerColor = Color(0xFFFFF3E0),
-        iconSymbol = "🏃",
+        icon = Icons.AutoMirrored.Rounded.DirectionsRun,
     )
     EventTag.MAKE -> TagVisualStyle(
         accentColor = Color(0xFFAD1457),
         containerColor = Color(0xFFFCE4EC),
-        iconSymbol = "✂️",
+        icon = Icons.Rounded.Brush,
     )
     EventTag.LISTEN -> TagVisualStyle(
         accentColor = Color(0xFF1565C0),
         containerColor = Color(0xFFE3F2FD),
-        iconSymbol = "🎵",
+        icon = Icons.Rounded.MusicNote,
     )
     EventTag.WATCH -> TagVisualStyle(
         accentColor = Color(0xFF6A1B9A),
         containerColor = Color(0xFFF3E5F5),
-        iconSymbol = "👀",
+        icon = Icons.Rounded.Visibility,
     )
     EventTag.TALK -> TagVisualStyle(
         accentColor = Color(0xFF2E7D32),
         containerColor = Color(0xFFE8F5E9),
-        iconSymbol = "💬",
+        icon = Icons.Rounded.Forum,
     )
 }
 
@@ -93,8 +103,8 @@ fun EventTag.visualStyle(): TagVisualStyle = when (this) {
  * 参加ステータスごとのUIバッジスタイル定義
  */
 data class StatusVisualStyle(
-    val badgeLabel: String,
-    val shortBadge: String,
+    val label: String,
+    val icon: ImageVector?,
     val textColor: Color,
     val backgroundColor: Color,
     val dotColor: Color?,
@@ -102,29 +112,29 @@ data class StatusVisualStyle(
 
 fun ParticipationStatus.visualStyle(): StatusVisualStyle = when (this) {
     ParticipationStatus.GOING -> StatusVisualStyle(
-        badgeLabel = "★ 行く",
-        shortBadge = "★行く",
+        label = "行く",
+        icon = Icons.Rounded.CheckCircle,
         textColor = KosodateColors.StatusGoingText,
         backgroundColor = KosodateColors.StatusGoingBg,
         dotColor = KosodateColors.StatusGoingDot,
     )
     ParticipationStatus.INTERESTED -> StatusVisualStyle(
-        badgeLabel = "♥ 興味あり",
-        shortBadge = "♥興味あり",
+        label = "興味あり",
+        icon = Icons.Rounded.Favorite,
         textColor = KosodateColors.StatusInterestedText,
         backgroundColor = KosodateColors.StatusInterestedBg,
         dotColor = KosodateColors.StatusInterestedDot,
     )
     ParticipationStatus.NOT_GOING -> StatusVisualStyle(
-        badgeLabel = "× 行かない",
-        shortBadge = "×行かない",
+        label = "行かない",
+        icon = Icons.Rounded.Cancel,
         textColor = KosodateColors.StatusNotGoingText,
         backgroundColor = KosodateColors.StatusNotGoingBg,
         dotColor = null,
     )
     ParticipationStatus.UNSET -> StatusVisualStyle(
-        badgeLabel = "未設定",
-        shortBadge = "",
+        label = "未設定",
+        icon = null,
         textColor = KosodateColors.TextSecondary,
         backgroundColor = KosodateColors.SurfaceVariant,
         dotColor = null,
