@@ -204,7 +204,7 @@ fun EventDetailSheet(
                                     modifier = Modifier.align(Alignment.CenterVertically),
                                 ) {
                                     Text(
-                                        text = "対象: [$childLabel]",
+                                        text = "対象: $childLabel",
                                         color = KosodateColors.ChildBadgeText,
                                         fontSize = 12.sp,
                                         lineHeight = 15.sp,
@@ -221,7 +221,7 @@ fun EventDetailSheet(
                                 modifier = Modifier.align(Alignment.CenterVertically),
                             ) {
                                 Text(
-                                    text = "[年齢指定なし]",
+                                    text = "年齢指定なし",
                                     color = KosodateColors.AmbiguousAgeBadgeText,
                                     fontSize = 12.sp,
                                     lineHeight = 15.sp,

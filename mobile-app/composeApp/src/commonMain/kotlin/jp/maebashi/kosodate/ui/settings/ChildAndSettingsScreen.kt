@@ -182,7 +182,7 @@ fun ChildAndSettingsScreen(
                             }
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = "生年月日から月齢を計算し、対象イベントやカード上の [第一子] 等のバッジを自動表示します（性別の入力は不要です）。",
+                                text = "生年月日から月齢を計算し、対象イベントやカード上の「第一子」等のバッジを自動表示します（性別の入力は不要です）。",
                                 fontSize = 12.sp,
                                 color = KosodateColors.TextSecondary,
                                 lineHeight = 17.sp,
@@ -397,7 +397,7 @@ fun ChildAndSettingsScreen(
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = "ONにすると、「どなたでも」「子育て世帯向け」など年齢・月齢が明記されていないイベントも [年齢指定なし] としてカレンダーに表示します。",
+                                text = "ONにすると、「どなたでも」「子育て世帯向け」など年齢・月齢が明記されていないイベントも「年齢指定なし」としてカレンダーに表示します。",
                                 fontSize = 12.sp,
                                 color = KosodateColors.TextSecondary,
                                 lineHeight = 17.sp,
@@ -640,7 +640,7 @@ private fun RegisteredChildRow(
                         shape = RoundedCornerShape(6.dp),
                     ) {
                         Text(
-                            text = "[${child.label}]",
+                            text = child.label,
                             color = KosodateColors.ChildBadgeText,
                             fontSize = 13.sp,
                             lineHeight = 16.sp,

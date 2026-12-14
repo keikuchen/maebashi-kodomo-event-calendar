@@ -610,7 +610,7 @@ private fun EmptyDayEventsPlaceholder(
 /**
  * 選択日のイベントカード
  * - 開催時間、イベント名、会場名
- * - 対象の子どものラベルバッジ（例: [第一子] [第二子]、対象年齢不明確なら [年齢指定なし]）
+ * - 対象の子どものラベルバッジ（例: 第一子 / 第二子、対象年齢不明確なら 年齢指定なし）
  * - 5つの単一単語タグバッジ（動く・作る・聴く・見る・話す）
  * - 現在の参加ステータスバッジ（「行く」「興味あり」「行かない」）
  */
@@ -735,7 +735,7 @@ private fun CalendarEventCard(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                // 対象子どもラベルバッジ（[第一子] [第二子] 等、または対象年齢不明確なら [年齢指定なし]）
+                // 対象子どもラベルバッジ（第一子 / 第二子 等、または対象年齢不明確なら 年齢指定なし）
                 if (item.matchedChildLabels.isNotEmpty()) {
                     item.matchedChildLabels.forEach { childLabel ->
                         Surface(
@@ -744,7 +744,7 @@ private fun CalendarEventCard(
                             modifier = Modifier.align(Alignment.CenterVertically),
                         ) {
                             Text(
-                                text = "[$childLabel]",
+                                text = childLabel,
                                 color = KosodateColors.ChildBadgeText,
                                 fontSize = 11.sp,
                                 lineHeight = 14.sp,
@@ -762,7 +762,7 @@ private fun CalendarEventCard(
                         modifier = Modifier.align(Alignment.CenterVertically),
                     ) {
                         Text(
-                            text = "[年齢指定なし]",
+                            text = "年齢指定なし",
                             color = KosodateColors.AmbiguousAgeBadgeText,
                             fontSize = 11.sp,
                             lineHeight = 14.sp,
