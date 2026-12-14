@@ -4,6 +4,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.window.ComposeUIViewController
 import jp.maebashi.kosodate.data.KosodateRepositoryImpl
 import jp.maebashi.kosodate.data.KtorEventRemoteDataSource
+import jp.maebashi.kosodate.data.MaebashiSeedDataSource
 import jp.maebashi.kosodate.platform.IosExternalUrlLauncher
 import jp.maebashi.kosodate.platform.IosLocalNotificationScheduler
 import jp.maebashi.kosodate.ui.MaebashiKosodateApp
@@ -11,14 +12,22 @@ import platform.UIKit.UIViewController
 
 /**
  * iOS エントリポイント UIViewController 生成関数
+ * @param enableDebugSeedMenu Swift 側の `#if DEBUG` から渡されるフラグ（Release では常に false）
  */
-fun MainViewController(): UIViewController = ComposeUIViewController {
+fun MainViewController(
+    enableDebugSeedMenu: Boolean = false,
+): UIViewController = ComposeUIViewController {
     val notificationScheduler = remember { IosLocalNotificationScheduler() }
     val urlLauncher = remember { IosExternalUrlLauncher() }
-    val repository = remember {
+    val repository = remember(enableDebugSeedMenu) {
         KosodateRepositoryImpl(
             notificationScheduler = notificationScheduler,
             remoteDataSource = KtorEventRemoteDataSource(),
+            debugSeedProvider = if (enableDebugSeedMenu) {
+                { today -> MaebashiSeedDataSource.getSeedEvents(today) }
+            } else {
+                null
+            },
         )
     }
 

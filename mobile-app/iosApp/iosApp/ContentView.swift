@@ -3,7 +3,11 @@ import ComposeApp
 
 struct ComposeView: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UIViewController {
-        MainViewControllerKt.MainViewController()
+        #if DEBUG
+        return MainViewControllerKt.MainViewController(enableDebugSeedMenu: true)
+        #else
+        return MainViewControllerKt.MainViewController(enableDebugSeedMenu: false)
+        #endif
     }
 
     func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}

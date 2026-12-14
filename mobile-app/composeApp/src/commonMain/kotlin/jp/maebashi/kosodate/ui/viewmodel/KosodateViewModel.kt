@@ -42,6 +42,8 @@ data class KosodateUiState(
     val selectedEventForSheet: CalendarEventItem? = null,
     val validationMessage: String? = null,
     val syncState: EventSyncState = EventSyncState.Idle,
+    val isDebugSeedModeAvailable: Boolean = false,
+    val isUsingDebugSeedData: Boolean = false,
 ) {
     val isLoading: Boolean
         get() = syncState is EventSyncState.Loading
@@ -108,13 +110,20 @@ class KosodateViewModel(
         )
     }
 
+    private val syncAndDebugFlow = combine(
+        repository.syncStateFlow,
+        repository.isUsingDebugSeedDataFlow,
+    ) { syncState, isUsingDebugSeed ->
+        syncState to isUsingDebugSeed
+    }
+
     val uiState: StateFlow<KosodateUiState> = combine(
         controlState,
         repository.childrenFlow,
         repository.settingsFlow,
         monthlyEventsFlow,
-        repository.syncStateFlow,
-    ) { control, children, settings, monthlyEvents, syncState ->
+        syncAndDebugFlow,
+    ) { control, children, settings, monthlyEvents, (syncState, isUsingDebugSeed) ->
         val sheetEvent = control.selectedEventIdForSheet?.let { targetId ->
             monthlyEvents.firstOrNull { it.event.id == targetId }
         }
@@ -130,6 +139,8 @@ class KosodateViewModel(
             selectedEventForSheet = sheetEvent,
             validationMessage = control.validationMessage,
             syncState = syncState,
+            isDebugSeedModeAvailable = repository.isDebugSeedModeAvailable,
+            isUsingDebugSeedData = isUsingDebugSeed,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -139,6 +150,7 @@ class KosodateViewModel(
             currentYear = today.year,
             currentMonth = today.monthNumber,
             selectedDate = today,
+            isDebugSeedModeAvailable = repository.isDebugSeedModeAvailable,
         ),
     )
 
@@ -148,6 +160,15 @@ class KosodateViewModel(
     fun refreshEvents() {
         viewModelScope.launch {
             repository.refreshEvents()
+        }
+    }
+
+    /**
+     * Debug ビルド限定でテスト用シードデータ表示を ON/OFF 切り替える（Release では常に無視）
+     */
+    fun setUseDebugSeedData(enabled: Boolean) {
+        viewModelScope.launch {
+            repository.setUseDebugSeedData(enabled)
         }
     }
 

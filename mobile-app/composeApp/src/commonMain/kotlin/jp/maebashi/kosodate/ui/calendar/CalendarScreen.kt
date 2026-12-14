@@ -147,6 +147,35 @@ fun CalendarScreen(
             onSelectTag = onSelectTag,
         )
 
+        if (uiState.isUsingDebugSeedData) {
+            Surface(
+                color = KosodateColors.SecondaryContainer,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.WarningAmber,
+                        contentDescription = null,
+                        tint = KosodateColors.OnSecondaryContainer,
+                        modifier = Modifier.size(15.dp),
+                    )
+                    Text(
+                        text = "テスト用シードデータを表示中（実データではありません）",
+                        fontSize = 12.sp,
+                        lineHeight = 16.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = KosodateColors.OnSecondaryContainer,
+                    )
+                }
+            }
+        }
+
         if (uiState.isLoading) {
             LinearProgressIndicator(
                 modifier = Modifier.fillMaxWidth(),

@@ -26,6 +26,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.ChildCare
+import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.FilterAlt
@@ -88,6 +89,7 @@ fun ChildAndSettingsScreen(
     onToggleIncludeAmbiguousAge: (Boolean) -> Unit,
     onTogglePushEnabled: (Boolean) -> Unit,
     onUpdateNotificationTime: (hour: Int, minute: Int) -> Unit,
+    onToggleDebugSeedData: (Boolean) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     var isEditorOpen by remember { mutableStateOf(false) }
@@ -603,6 +605,72 @@ fun ChildAndSettingsScreen(
                             .padding(start = 8.dp)
                             .size(22.dp),
                     )
+                }
+            }
+
+            // 5. Debug ビルド限定：開発者メニュー（Release ビルドでは isDebugSeedModeAvailable が常に false）
+            if (uiState.isDebugSeedModeAvailable) {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = KosodateColors.Surface),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+                    shape = RoundedCornerShape(14.dp),
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Code,
+                                contentDescription = null,
+                                tint = KosodateColors.Secondary,
+                                modifier = Modifier.size(20.dp),
+                            )
+                            Text(
+                                text = "開発者メニュー（Debug限定）",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = KosodateColors.TextPrimary,
+                            )
+                        }
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "テスト用シードデータを使う",
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = KosodateColors.TextPrimary,
+                                )
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = "OFF（既定）は前橋市の実データを取得します。ONにすると端末の今日・明日基準のテスト用データへ切り替えます（本番リリースでは表示されません）。",
+                                    fontSize = 12.sp,
+                                    color = KosodateColors.TextSecondary,
+                                    lineHeight = 17.sp,
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Switch(
+                                checked = uiState.isUsingDebugSeedData,
+                                onCheckedChange = onToggleDebugSeedData,
+                                colors = SwitchDefaults.colors(
+                                    checkedThumbColor = KosodateColors.OnSecondary,
+                                    checkedTrackColor = KosodateColors.Secondary,
+                                ),
+                            )
+                        }
+                    }
                 }
             }
 

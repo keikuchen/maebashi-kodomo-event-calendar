@@ -21,9 +21,21 @@ interface KosodateRepository {
     val syncStateFlow: Flow<EventSyncState>
 
     /**
+     * Debug ビルド限定の開発者メニュー（シードデータ切替）が利用可能かどうか。
+     * Release ビルドでは常に false となり、シードデータ経路は完全に遮断される。
+     */
+    val isDebugSeedModeAvailable: Boolean
+    val isUsingDebugSeedDataFlow: Flow<Boolean>
+
+    /**
      * リモートから最新の実イベントデータを再取得する
      */
     suspend fun refreshEvents()
+
+    /**
+     * Debug ビルド限定でテスト用シードデータ表示を ON/OFF 切り替える（Release では常に無視）
+     */
+    suspend fun setUseDebugSeedData(enabled: Boolean)
 
     /**
      * 子どもの年齢設定・対象年齢不明確イベントON/OFF・タグフィルタを反映したイベント一覧ストリーム
