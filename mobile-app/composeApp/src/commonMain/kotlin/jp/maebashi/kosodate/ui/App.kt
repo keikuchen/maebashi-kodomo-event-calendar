@@ -1,5 +1,6 @@
 package jp.maebashi.kosodate.ui
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Surface
@@ -12,6 +13,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import jp.maebashi.kosodate.domain.repository.ExternalUrlLauncher
 import jp.maebashi.kosodate.domain.repository.KosodateRepository
+import jp.maebashi.kosodate.platform.PlatformSwipeBackContainer
 import jp.maebashi.kosodate.ui.calendar.CalendarScreen
 import jp.maebashi.kosodate.ui.calendar.EventDetailSheet
 import jp.maebashi.kosodate.ui.settings.ChildAndSettingsScreen
@@ -42,20 +44,20 @@ fun MaebashiKosodateApp(
                 .safeDrawingPadding(),
             color = KosodateColors.Background,
         ) {
-            when (currentDestination) {
-                AppDestination.CALENDAR -> {
-                    CalendarScreen(
-                        uiState = uiState,
-                        onMonthChanged = viewModel::selectMonth,
-                        onSelectDate = viewModel::selectDate,
-                        onSelectTag = viewModel::selectTag,
-                        onEventClick = viewModel::openEventDetail,
-                        onOpenSettings = {
-                            viewModel.clearValidationMessage()
-                            currentDestination = AppDestination.SETTINGS
-                        },
-                    )
+            Box(modifier = Modifier.fillMaxSize()) {
+                CalendarScreen(
+                    uiState = uiState,
+                    onMonthChanged = viewModel::selectMonth,
+                    onSelectDate = viewModel::selectDate,
+                    onSelectTag = viewModel::selectTag,
+                    onEventClick = viewModel::openEventDetail,
+                    onOpenSettings = {
+                        viewModel.clearValidationMessage()
+                        currentDestination = AppDestination.SETTINGS
+                    },
+                )
 
+                if (currentDestination == AppDestination.CALENDAR) {
                     uiState.selectedEventForSheet?.let { detailItem ->
                         EventDetailSheet(
                             item = detailItem,
@@ -66,20 +68,26 @@ fun MaebashiKosodateApp(
                     }
                 }
 
-                AppDestination.SETTINGS -> {
-                    ChildAndSettingsScreen(
-                        uiState = uiState,
-                        onBackToCalendar = {
-                            viewModel.clearValidationMessage()
-                            currentDestination = AppDestination.CALENDAR
-                        },
-                        onSaveChild = viewModel::saveChildProfile,
-                        onDeleteChild = viewModel::deleteChildProfile,
-                        onClearValidationMessage = viewModel::clearValidationMessage,
-                        onToggleIncludeAmbiguousAge = viewModel::setIncludeAmbiguousAge,
-                        onTogglePushEnabled = viewModel::setPushEnabled,
-                        onUpdateNotificationTime = viewModel::updateNotificationTime,
-                    )
+                if (currentDestination == AppDestination.SETTINGS) {
+                    val backToCalendar: () -> Unit = {
+                        viewModel.clearValidationMessage()
+                        currentDestination = AppDestination.CALENDAR
+                    }
+                    PlatformSwipeBackContainer(
+                        enabled = true,
+                        onBack = backToCalendar,
+                    ) {
+                        ChildAndSettingsScreen(
+                            uiState = uiState,
+                            onBackToCalendar = backToCalendar,
+                            onSaveChild = viewModel::saveChildProfile,
+                            onDeleteChild = viewModel::deleteChildProfile,
+                            onClearValidationMessage = viewModel::clearValidationMessage,
+                            onToggleIncludeAmbiguousAge = viewModel::setIncludeAmbiguousAge,
+                            onTogglePushEnabled = viewModel::setPushEnabled,
+                            onUpdateNotificationTime = viewModel::updateNotificationTime,
+                        )
+                    }
                 }
             }
         }
