@@ -39,12 +39,14 @@ fun MaebashiKosodateApp(
 
     KosodateTheme {
         Surface(
-            modifier = modifier
-                .fillMaxSize()
-                .safeDrawingPadding(),
-            color = KosodateColors.Background,
+            modifier = modifier.fillMaxSize(),
+            color = KosodateColors.Surface,
         ) {
-            Box(modifier = Modifier.fillMaxSize()) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .safeDrawingPadding()
+            ) {
                 CalendarScreen(
                     uiState = uiState,
                     onMonthChanged = viewModel::selectMonth,
