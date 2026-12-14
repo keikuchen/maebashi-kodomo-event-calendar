@@ -11,7 +11,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -83,44 +86,49 @@ fun ChildAndSettingsScreen(
             .fillMaxSize()
             .background(KosodateColors.Background)
     ) {
-        // 上部バー
+        // 上部バー（ステータスバー背後まで拡張・シャドウなし）
         Surface(
             color = KosodateColors.Surface,
-            shadowElevation = 2.dp,
+            shadowElevation = 0.dp,
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                TextButton(
-                    onClick = onBackToCalendar,
-                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .statusBarsPadding()
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
+                    TextButton(
+                        onClick = onBackToCalendar,
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                    ) {
+                        Text(
+                            text = "◀ カレンダーへ戻る",
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = KosodateColors.Primary,
+                        )
+                    }
+
                     Text(
-                        text = "◀ カレンダーへ戻る",
-                        fontSize = 14.sp,
+                        text = "子ども・通知設定",
+                        style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = KosodateColors.Primary,
+                        color = KosodateColors.TextPrimary,
                     )
+
+                    Spacer(modifier = Modifier.width(48.dp))
                 }
-
-                Text(
-                    text = "子ども・通知設定",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = KosodateColors.TextPrimary,
-                )
-
-                Spacer(modifier = Modifier.width(48.dp))
+                HorizontalDivider(color = KosodateColors.Divider)
             }
         }
 
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .imePadding()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -460,6 +468,7 @@ fun ChildAndSettingsScreen(
             }
 
             Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.navigationBarsPadding())
         }
     }
 }

@@ -33,6 +33,8 @@
 	</array>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>UIUserInterfaceStyle</key>
+	<string>Light</string>
 	<key>NSUserNotificationUsageDescription</key>
 	<string>前日に子育てイベントの通知を送信します</string>
 </dict>

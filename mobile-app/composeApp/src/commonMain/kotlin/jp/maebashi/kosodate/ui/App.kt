@@ -2,7 +2,6 @@ package jp.maebashi.kosodate.ui
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -40,13 +39,9 @@ fun MaebashiKosodateApp(
     KosodateTheme {
         Surface(
             modifier = modifier.fillMaxSize(),
-            color = KosodateColors.Surface,
+            color = KosodateColors.Background,
         ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .safeDrawingPadding()
-            ) {
+            Box(modifier = Modifier.fillMaxSize()) {
                 CalendarScreen(
                     uiState = uiState,
                     onMonthChanged = viewModel::selectMonth,
