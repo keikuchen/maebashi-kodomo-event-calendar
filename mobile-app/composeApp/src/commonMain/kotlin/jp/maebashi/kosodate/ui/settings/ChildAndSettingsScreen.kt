@@ -424,7 +424,10 @@ private fun RegisteredChildRow(
     Surface(
         color = KosodateColors.Background,
         shape = RoundedCornerShape(10.dp),
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .clickable(onClick = onEdit),
     ) {
         Row(
             modifier = Modifier
@@ -463,15 +466,7 @@ private fun RegisteredChildRow(
                 )
             }
 
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                TextButton(onClick = onEdit) {
-                    Text(
-                        text = "編集",
-                        fontSize = 13.sp,
-                        color = KosodateColors.Primary,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                }
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = onDelete) {
                     Text(
                         text = "削除",
@@ -479,6 +474,12 @@ private fun RegisteredChildRow(
                         color = KosodateColors.SundayRed,
                     )
                 }
+                Text(
+                    text = "›",
+                    fontSize = 20.sp,
+                    color = KosodateColors.TextSecondary,
+                    modifier = Modifier.padding(start = 2.dp, end = 4.dp),
+                )
             }
         }
     }
