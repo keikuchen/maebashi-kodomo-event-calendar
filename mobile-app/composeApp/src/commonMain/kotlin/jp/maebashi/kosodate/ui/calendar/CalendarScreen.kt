@@ -48,13 +48,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import jp.maebashi.kosodate.domain.model.CalendarEventItem
-import jp.maebashi.kosodate.domain.model.ChildProfile
 import jp.maebashi.kosodate.domain.model.EventTag
 import jp.maebashi.kosodate.domain.model.ParticipationStatus
 import jp.maebashi.kosodate.ui.theme.KosodateColors
 import jp.maebashi.kosodate.ui.theme.visualStyle
 import jp.maebashi.kosodate.ui.viewmodel.KosodateUiState
-import jp.maebashi.kosodate.ui.viewmodel.KosodateViewModel
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
@@ -126,8 +124,6 @@ fun CalendarScreen(
         CalendarHeaderSection(
             year = displayedMonthStart.year,
             month = displayedMonthStart.monthNumber,
-            children = uiState.children,
-            referenceDate = uiState.today,
             onOpenSettings = onOpenSettings,
         )
 
@@ -196,101 +192,40 @@ fun CalendarScreen(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CalendarHeaderSection(
     year: Int,
     month: Int,
-    children: List<ChildProfile>,
-    referenceDate: LocalDate,
     onOpenSettings: () -> Unit,
 ) {
     Surface(
         color = KosodateColors.Surface,
         shadowElevation = 2.dp,
     ) {
-        Column(
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 10.dp)
+                .padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
+            Text(
+                text = "${year}年 ${month}月",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = KosodateColors.TextPrimary,
+            )
+
+            OutlinedButton(
+                onClick = onOpenSettings,
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                shape = RoundedCornerShape(20.dp),
             ) {
                 Text(
-                    text = "${year}年 ${month}月",
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = KosodateColors.TextPrimary,
+                    text = "⚙ 子ども・設定",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
                 )
-
-                OutlinedButton(
-                    onClick = onOpenSettings,
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                    shape = RoundedCornerShape(20.dp),
-                ) {
-                    Text(
-                        text = "⚙ 子ども・設定",
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(6.dp))
-
-            // 登録されている子どものラベルチップ一覧（例：第一子(3歳4ヶ月), 第二子(0歳6ヶ月)）
-            if (children.isEmpty()) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(KosodateColors.PrimaryContainer.copy(alpha = 0.6f))
-                        .clickable { onOpenSettings() }
-                        .padding(horizontal = 10.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    Text(
-                        text = "👶 お子さまの年齢を登録すると対象イベントを自動抽出します",
-                        fontSize = 12.sp,
-                        color = KosodateColors.OnPrimaryContainer,
-                    )
-                    Text(
-                        text = "登録 ＞",
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = KosodateColors.Primary,
-                    )
-                }
-            } else {
-                FlowRow(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    children.forEach { child ->
-                        val ageText = KosodateViewModel.formatChildAgeLabel(
-                            birthDate = child.birthDate,
-                            referenceDate = referenceDate,
-                        )
-                        Surface(
-                            color = KosodateColors.ChildBadgeBg,
-                            shape = RoundedCornerShape(16.dp),
-                            modifier = Modifier.clickable { onOpenSettings() },
-                        ) {
-                            Text(
-                                text = "👶 ${child.label}(${ageText})",
-                                color = KosodateColors.ChildBadgeText,
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                            )
-                        }
-                    }
-                }
             }
         }
     }
