@@ -4,13 +4,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 /**
- * プラットフォーム標準の「戻る」操作・スワイプバックに対応するコンテナ
- * - Android: システムの戻るボタン／スワイプバックジェスチャーをハンドルして [onBack] を実行
- * - iOS: 画面左端からの右方向スワイプジェスチャーに追従して [onBack] を実行
+ * プラットフォーム標準の画面遷移アニメーション・戻る操作に対応するコンテナ
+ * - Android: 予測型戻るジェスチャー（Predictive Back）をハンドルして [onBack] を実行
+ * - iOS: 横スライドによる遷移（右からスライドイン／右へスライドアウト）および画面左端スワイプバックを提供
  */
 @Composable
 expect fun PlatformSwipeBackContainer(
-    enabled: Boolean,
+    visible: Boolean,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,

@@ -27,16 +27,18 @@ import kotlinx.coroutines.launch
  */
 @Composable
 actual fun PlatformSwipeBackContainer(
-    enabled: Boolean,
+    visible: Boolean,
     onBack: () -> Unit,
     modifier: Modifier,
     content: @Composable () -> Unit,
 ) {
+    if (!visible) return
+
     val progressAnim = remember { Animatable(0f) }
     var swipeEdge by remember { mutableIntStateOf(BackEventCompat.EDGE_LEFT) }
     val coroutineScope = rememberCoroutineScope()
 
-    PredictiveBackHandler(enabled = enabled) { progressFlow ->
+    PredictiveBackHandler(enabled = visible) { progressFlow ->
         try {
             progressFlow.collect { backEvent ->
                 swipeEdge = backEvent.swipeEdge

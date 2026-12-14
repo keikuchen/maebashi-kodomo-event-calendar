@@ -65,26 +65,24 @@ fun MaebashiKosodateApp(
                     }
                 }
 
-                if (currentDestination == AppDestination.SETTINGS) {
-                    val backToCalendar: () -> Unit = {
-                        viewModel.clearValidationMessage()
-                        currentDestination = AppDestination.CALENDAR
-                    }
-                    PlatformSwipeBackContainer(
-                        enabled = true,
-                        onBack = backToCalendar,
-                    ) {
-                        ChildAndSettingsScreen(
-                            uiState = uiState,
-                            onBackToCalendar = backToCalendar,
-                            onSaveChild = viewModel::saveChildProfile,
-                            onDeleteChild = viewModel::deleteChildProfile,
-                            onClearValidationMessage = viewModel::clearValidationMessage,
-                            onToggleIncludeAmbiguousAge = viewModel::setIncludeAmbiguousAge,
-                            onTogglePushEnabled = viewModel::setPushEnabled,
-                            onUpdateNotificationTime = viewModel::updateNotificationTime,
-                        )
-                    }
+                val backToCalendar: () -> Unit = {
+                    viewModel.clearValidationMessage()
+                    currentDestination = AppDestination.CALENDAR
+                }
+                PlatformSwipeBackContainer(
+                    visible = currentDestination == AppDestination.SETTINGS,
+                    onBack = backToCalendar,
+                ) {
+                    ChildAndSettingsScreen(
+                        uiState = uiState,
+                        onBackToCalendar = backToCalendar,
+                        onSaveChild = viewModel::saveChildProfile,
+                        onDeleteChild = viewModel::deleteChildProfile,
+                        onClearValidationMessage = viewModel::clearValidationMessage,
+                        onToggleIncludeAmbiguousAge = viewModel::setIncludeAmbiguousAge,
+                        onTogglePushEnabled = viewModel::setPushEnabled,
+                        onUpdateNotificationTime = viewModel::updateNotificationTime,
+                    )
                 }
             }
         }
