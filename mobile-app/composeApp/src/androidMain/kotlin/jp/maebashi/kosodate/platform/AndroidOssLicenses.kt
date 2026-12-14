@@ -6,6 +6,7 @@ import android.content.Intent
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
+import android.util.TypedValue
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ListView
@@ -72,27 +73,31 @@ private object OssLicensesEdgeToEdgeInstaller {
             window.isNavigationBarContrastEnforced = false
         }
 
-        // onCreate 完了後に action_bar_root と内部スクロールビューへインセットを適用する
         window.decorView.post {
             (activity as? AppCompatActivity)?.supportActionBar?.elevation = 0f
 
-            val actionBarRoot = activity.findViewById<View>(androidx.appcompat.R.id.action_bar_root)
-                ?: activity.findViewById<View>(android.R.id.content)
-                ?: return@post
+            val contentRoot = activity.findViewById<ViewGroup>(android.R.id.content) ?: return@post
+            val actionBarContainer = activity.findViewById<View>(androidx.appcompat.R.id.action_bar_container)
+            val fallbackActionBarHeight = resolveActionBarHeightPx(activity)
 
-            val contentRoot = activity.findViewById<ViewGroup>(android.R.id.content)
+            var latestLeft = 0
+            var latestTop = 0
+            var latestRight = 0
+            var latestBottom = 0
 
-            ViewCompat.setOnApplyWindowInsetsListener(actionBarRoot) { view, windowInsets ->
-                val bars = windowInsets.getInsets(
-                    WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
-                )
-                // ステータスバー背後を白背景で保ちつつ、ActionBar＋コンテンツ全体をステータスバー直下から配置
-                // 子の ActionBarOverlayLayout 側で top インセットが二重適用されないよう CONSUMED を返す
-                view.setPadding(bars.left, bars.top, bars.right, 0)
+            fun applyContentInsets() {
+                // ActionBarOverlayLayout 内で ActionBarContainer はステータスバー直下に配置されるため、
+                // コンテンツ領域の top パディングを ActionBar の実測下端に揃える
+                val measuredBarBottom = actionBarContainer?.bottom ?: 0
+                val targetTopPadding = if (measuredBarBottom > 0) {
+                    measuredBarBottom
+                } else {
+                    latestTop + fallbackActionBarHeight
+                }
 
-                // リスト／本文スクロールビューはナビゲーションバー背後まで透過描画しつつ末尾余白を確保
-                val scrollable = contentRoot?.let { findScrollableChild(it) }
+                val scrollable = findScrollableChild(contentRoot)
                 if (scrollable != null) {
+                    contentRoot.setPadding(latestLeft, targetTopPadding, latestRight, 0)
                     if (scrollable is ViewGroup) {
                         scrollable.clipToPadding = false
                     }
@@ -100,15 +105,51 @@ private object OssLicensesEdgeToEdgeInstaller {
                         scrollable.paddingLeft,
                         scrollable.paddingTop,
                         scrollable.paddingRight,
-                        bars.bottom,
+                        latestBottom,
                     )
                 } else {
-                    view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+                    contentRoot.setPadding(latestLeft, targetTopPadding, latestRight, latestBottom)
                 }
-
-                WindowInsetsCompat.CONSUMED
             }
-            ViewCompat.requestApplyInsets(actionBarRoot)
+
+            ViewCompat.setOnApplyWindowInsetsListener(window.decorView) { view, windowInsets ->
+                val bars = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+                )
+                latestLeft = bars.left
+                latestTop = bars.top
+                latestRight = bars.right
+                latestBottom = bars.bottom
+                applyContentInsets()
+                ViewCompat.onApplyWindowInsets(view, windowInsets)
+            }
+
+            actionBarContainer?.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+                applyContentInsets()
+            }
+
+            // OssLicensesMenuActivity がローディング後に ListView へ非同期差し替えする際にも追従する
+            contentRoot.setOnHierarchyChangeListener(
+                object : ViewGroup.OnHierarchyChangeListener {
+                    override fun onChildViewAdded(parent: View?, child: View?) {
+                        contentRoot.post { applyContentInsets() }
+                    }
+
+                    override fun onChildViewRemoved(parent: View?, child: View?) = Unit
+                }
+            )
+
+            ViewCompat.requestApplyInsets(window.decorView)
+        }
+    }
+
+    private fun resolveActionBarHeightPx(activity: Activity): Int {
+        val typedValue = TypedValue()
+        val resolved = activity.theme.resolveAttribute(androidx.appcompat.R.attr.actionBarSize, typedValue, true)
+        return if (resolved) {
+            TypedValue.complexToDimensionPixelSize(typedValue.data, activity.resources.displayMetrics)
+        } else {
+            (56 * activity.resources.displayMetrics.density).toInt()
         }
     }
 
