@@ -174,7 +174,7 @@ fun ChildAndSettingsScreen(
                                     modifier = Modifier.size(20.dp),
                                 )
                                 Text(
-                                    text = "お子さまのプロフィール設定",
+                                    text = "子どもの情報",
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = KosodateColors.TextPrimary,
@@ -182,7 +182,7 @@ fun ChildAndSettingsScreen(
                             }
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = "生年月日から月齢を計算し、対象イベントやカード上の「第一子」等のバッジを自動表示します（性別の入力は不要です）。",
+                                text = "生年月日から月齢を計算し、対象イベントやカード上の「第一子」等のバッジを自動表示します。",
                                 fontSize = 12.sp,
                                 color = KosodateColors.TextSecondary,
                                 lineHeight = 17.sp,
@@ -199,7 +199,7 @@ fun ChildAndSettingsScreen(
                             modifier = Modifier.fillMaxWidth(),
                         ) {
                             Text(
-                                text = "まだお子さまが登録されていません。「＋ 子どもを追加」から登録すると、月齢に合ったイベントを絞り込めます。",
+                                text = "まだ子どもが登録されていません。「子どもを追加」から登録すると、月齢に合ったイベントを絞り込めます。",
                                 fontSize = 12.sp,
                                 color = KosodateColors.TextSecondary,
                                 modifier = Modifier.padding(12.dp),
@@ -246,7 +246,6 @@ fun ChildAndSettingsScreen(
                                 contentColor = KosodateColors.OnPrimary,
                             ),
                         ) {
-                            val nextDefault = ChildProfile.defaultLabelForOrder(uiState.children.size + 1)
                             Icon(
                                 imageVector = Icons.Rounded.Add,
                                 contentDescription = null,
@@ -254,7 +253,7 @@ fun ChildAndSettingsScreen(
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = "子どもを追加（初期名: $nextDefault）",
+                                text = "子どもを追加",
                                 fontSize = 14.sp,
                                 lineHeight = 18.sp,
                                 fontWeight = FontWeight.Bold,
@@ -312,7 +311,7 @@ fun ChildAndSettingsScreen(
                                 onDismissRequest = { pendingDeleteChild = null },
                                 title = {
                                     Text(
-                                        text = "お子さま情報の削除",
+                                        text = "子ども情報の削除",
                                         fontWeight = FontWeight.Bold,
                                     )
                                 },
@@ -375,7 +374,7 @@ fun ChildAndSettingsScreen(
                             modifier = Modifier.size(20.dp),
                         )
                         Text(
-                            text = "対象年齢フィルタ設定",
+                            text = "対象年齢フィルタ",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = KosodateColors.TextPrimary,
@@ -439,7 +438,7 @@ fun ChildAndSettingsScreen(
                             modifier = Modifier.size(20.dp),
                         )
                         Text(
-                            text = "前日プッシュ通知設定",
+                            text = "前日プッシュ通知",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = KosodateColors.TextPrimary,
@@ -704,7 +703,7 @@ private fun ChildProfileEditorForm(
                 .padding(14.dp)
         ) {
             Text(
-                text = if (isEditingExisting) "お子さま情報の編集" else "お子さまの新規追加",
+                text = if (isEditingExisting) "子ども情報の編集" else "子どもの新規追加",
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
                 color = KosodateColors.TextPrimary,
