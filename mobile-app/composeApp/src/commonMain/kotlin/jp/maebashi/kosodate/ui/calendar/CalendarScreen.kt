@@ -33,6 +33,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
@@ -40,6 +42,7 @@ import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -83,6 +86,7 @@ fun CalendarScreen(
     onSelectDate: (LocalDate) -> Unit,
     onSelectTag: (EventTag?) -> Unit,
     onEventClick: (CalendarEventItem) -> Unit,
+    onRefreshEvents: () -> Unit,
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -133,6 +137,8 @@ fun CalendarScreen(
         CalendarHeaderSection(
             year = displayedMonthStart.year,
             month = displayedMonthStart.monthNumber,
+            isLoading = uiState.isLoading,
+            onRefreshEvents = onRefreshEvents,
             onOpenSettings = onOpenSettings,
         )
 
@@ -140,6 +146,60 @@ fun CalendarScreen(
             selectedTag = uiState.selectedTag,
             onSelectTag = onSelectTag,
         )
+
+        if (uiState.isLoading) {
+            LinearProgressIndicator(
+                modifier = Modifier.fillMaxWidth(),
+                color = KosodateColors.Primary,
+                trackColor = KosodateColors.PrimaryContainer,
+            )
+        }
+
+        uiState.loadErrorMessage?.let { errorMsg ->
+            Surface(
+                color = Color(0xFFFDECEC),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Row(
+                        modifier = Modifier.weight(1f),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.WarningAmber,
+                            contentDescription = null,
+                            tint = KosodateColors.SundayRed,
+                            modifier = Modifier.size(16.dp),
+                        )
+                        Text(
+                            text = errorMsg,
+                            fontSize = 12.sp,
+                            lineHeight = 16.sp,
+                            color = KosodateColors.SundayRed,
+                        )
+                    }
+                    TextButton(
+                        onClick = onRefreshEvents,
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                    ) {
+                        Text(
+                            text = "再読み込み",
+                            fontSize = 12.sp,
+                            lineHeight = 16.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = KosodateColors.Primary,
+                        )
+                    }
+                }
+            }
+        }
 
         val navBarBottomPadding = WindowInsets.navigationBars
             .asPaddingValues()
@@ -203,6 +263,8 @@ fun CalendarScreen(
 private fun CalendarHeaderSection(
     year: Int,
     month: Int,
+    isLoading: Boolean,
+    onRefreshEvents: () -> Unit,
     onOpenSettings: () -> Unit,
 ) {
     Surface(
@@ -224,14 +286,26 @@ private fun CalendarHeaderSection(
                 color = KosodateColors.TextPrimary,
             )
 
-            IconButton(
-                onClick = onOpenSettings,
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Settings,
-                    contentDescription = "子ども・設定",
-                    tint = KosodateColors.TextPrimary,
-                )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(
+                    onClick = onRefreshEvents,
+                    enabled = !isLoading,
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Refresh,
+                        contentDescription = "最新イベントを再読み込み",
+                        tint = if (isLoading) KosodateColors.TextSecondary else KosodateColors.TextPrimary,
+                    )
+                }
+                IconButton(
+                    onClick = onOpenSettings,
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Settings,
+                        contentDescription = "子ども・設定",
+                        tint = KosodateColors.TextPrimary,
+                    )
+                }
             }
         }
     }

@@ -3,6 +3,7 @@ package jp.maebashi.kosodate.data
 import jp.maebashi.kosodate.domain.model.CalendarEventItem
 import jp.maebashi.kosodate.domain.model.ChildEvent
 import jp.maebashi.kosodate.domain.model.ChildProfile
+import jp.maebashi.kosodate.domain.model.EventSyncState
 import jp.maebashi.kosodate.domain.model.EventTag
 import jp.maebashi.kosodate.domain.model.ParticipationStatus
 import jp.maebashi.kosodate.domain.model.UserSettings
@@ -16,8 +17,11 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
+import kotlinx.datetime.Clock
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.todayIn
 
 /**
  * デフォルトのNo-op通知スケジューラ（テストやプレビュー用フォールバック）
@@ -38,21 +42,22 @@ object NoOpNotificationScheduler : LocalNotificationScheduler {
 }
 
 /**
- * [KosodateRepository] のインメモリ・リアクティブ実装クラス。
+ * [KosodateRepository] の実装クラス。
+ * - 本番では [remoteDataSource] から最新の実イベントのみを取得し、シードデータへのフォールバックは一切行わない
  * - [StateFlow] ベースで子どもプロフィール・ユーザー設定・イベント参加ステータス・イベント一覧を管理
  * - [AgeFilterEngine] による開催日時点の月齢フィルタリングと対象年齢不明確イベント制御
  * - [NotificationPlanner] および [LocalNotificationScheduler] と連動し、
- *   「行く (GOING)」「興味あり (INTERESTED)」のみ前日通知をスケジュールし、
- *   「未設定 (UNSET)」「行かない (NOT_GOING)」は確実にキャンセルする。
+ *   「行く (GOING)」「興味あり (INTERESTED)」のみ前日通知をスケジュールする
  */
 class KosodateRepositoryImpl(
     private val notificationScheduler: LocalNotificationScheduler = NoOpNotificationScheduler,
-    initialEvents: List<ChildEvent> = MaebashiSeedDataSource.getSeedEvents(MaebashiSeedDataSource.DEFAULT_REFERENCE_DATE),
-    initialChildren: List<ChildProfile> = MaebashiSeedDataSource.getDefaultChildren(MaebashiSeedDataSource.DEFAULT_REFERENCE_DATE),
+    private val remoteDataSource: EventRemoteDataSource? = null,
+    initialEvents: List<ChildEvent> = emptyList(),
+    initialChildren: List<ChildProfile> = emptyList(),
     initialSettings: UserSettings = UserSettings(),
     initialStatuses: Map<String, ParticipationStatus> = emptyMap(),
     private val todayProvider: () -> LocalDate = {
-        MaebashiSeedDataSource.DEFAULT_REFERENCE_DATE
+        Clock.System.todayIn(TimeZone.of("Asia/Tokyo"))
     },
 ) : KosodateRepository {
 
@@ -69,6 +74,29 @@ class KosodateRepositoryImpl(
 
     private val _allEventsFlow = MutableStateFlow(initialEvents)
     override val allEventsFlow: StateFlow<List<ChildEvent>> = _allEventsFlow.asStateFlow()
+
+    private val _syncStateFlow = MutableStateFlow<EventSyncState>(
+        if (initialEvents.isNotEmpty()) EventSyncState.Loaded() else EventSyncState.Idle
+    )
+    override val syncStateFlow: StateFlow<EventSyncState> = _syncStateFlow.asStateFlow()
+
+    override suspend fun refreshEvents() {
+        val dataSource = remoteDataSource ?: return
+        _syncStateFlow.value = EventSyncState.Loading
+
+        dataSource.fetchEvents()
+            .onSuccess { feed ->
+                _allEventsFlow.value = feed.events
+                _syncStateFlow.value = EventSyncState.Loaded(generatedAt = feed.generatedAt)
+                resyncActiveNotifications(today = todayProvider())
+            }
+            .onFailure {
+                // 【重要】取得失敗時にシードデータへフォールバックしない（嘘の情報を表示しないため）
+                _syncStateFlow.value = EventSyncState.Error(
+                    message = "イベント情報を取得できませんでした。通信環境を確認して再読み込みしてください。"
+                )
+            }
+    }
 
     override fun observeFilteredEvents(
         year: Int,
@@ -163,11 +191,8 @@ class KosodateRepositoryImpl(
         _settingsFlow.value = normalizedSettings
 
         if (!normalizedSettings.pushEnabled) {
-            // プッシュ通知がOFFになった場合は全てのローカル通知予約をキャンセル
             notificationScheduler.cancelAllNotifications()
         } else {
-            // プッシュ通知がONになった（または時刻等が変更された）場合は、
-            // 現在 GOING / INTERESTED のイベントのみ再スケジュールし、それ以外はキャンセル
             resyncActiveNotifications(today = todayProvider())
         }
     }
@@ -205,9 +230,6 @@ class KosodateRepositoryImpl(
         )
     }
 
-    /**
-     * 現在の全イベント・ステータス・子どもプロフィール・設定に基づきローカル通知を再同期する
-     */
     private fun resyncActiveNotifications(today: LocalDate) {
         val settings = _settingsFlow.value
         if (!settings.pushEnabled) {

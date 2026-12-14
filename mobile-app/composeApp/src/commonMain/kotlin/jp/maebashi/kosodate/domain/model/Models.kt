@@ -132,3 +132,13 @@ data class CalendarEventItem(
     val status: ParticipationStatus,
     val matchedChildLabels: List<String>,
 )
+
+/**
+ * 実イベントデータのネットワーク同期状態
+ */
+sealed interface EventSyncState {
+    data object Idle : EventSyncState
+    data object Loading : EventSyncState
+    data class Loaded(val generatedAt: String? = null) : EventSyncState
+    data class Error(val message: String) : EventSyncState
+}

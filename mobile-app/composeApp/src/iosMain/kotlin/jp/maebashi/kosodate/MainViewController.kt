@@ -3,6 +3,7 @@ package jp.maebashi.kosodate
 import androidx.compose.runtime.remember
 import androidx.compose.ui.window.ComposeUIViewController
 import jp.maebashi.kosodate.data.KosodateRepositoryImpl
+import jp.maebashi.kosodate.data.KtorEventRemoteDataSource
 import jp.maebashi.kosodate.platform.IosExternalUrlLauncher
 import jp.maebashi.kosodate.platform.IosLocalNotificationScheduler
 import jp.maebashi.kosodate.ui.MaebashiKosodateApp
@@ -17,6 +18,7 @@ fun MainViewController(): UIViewController = ComposeUIViewController {
     val repository = remember {
         KosodateRepositoryImpl(
             notificationScheduler = notificationScheduler,
+            remoteDataSource = KtorEventRemoteDataSource(),
         )
     }
 

@@ -48,6 +48,7 @@ fun MaebashiKosodateApp(
                     onSelectDate = viewModel::selectDate,
                     onSelectTag = viewModel::selectTag,
                     onEventClick = viewModel::openEventDetail,
+                    onRefreshEvents = viewModel::refreshEvents,
                     onOpenSettings = {
                         viewModel.clearValidationMessage()
                         currentDestination = AppDestination.SETTINGS

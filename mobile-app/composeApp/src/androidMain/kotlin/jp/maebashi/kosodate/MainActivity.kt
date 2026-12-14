@@ -9,6 +9,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.remember
 import jp.maebashi.kosodate.data.KosodateRepositoryImpl
+import jp.maebashi.kosodate.data.KtorEventRemoteDataSource
 import jp.maebashi.kosodate.platform.AndroidExternalUrlLauncher
 import jp.maebashi.kosodate.platform.AndroidLocalNotificationScheduler
 import jp.maebashi.kosodate.ui.MaebashiKosodateApp
@@ -45,6 +46,7 @@ class MainActivity : ComponentActivity() {
             val repository = remember {
                 KosodateRepositoryImpl(
                     notificationScheduler = notificationScheduler,
+                    remoteDataSource = KtorEventRemoteDataSource(),
                 )
             }
 

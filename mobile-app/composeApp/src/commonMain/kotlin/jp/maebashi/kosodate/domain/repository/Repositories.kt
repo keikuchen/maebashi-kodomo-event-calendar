@@ -3,6 +3,7 @@ package jp.maebashi.kosodate.domain.repository
 import jp.maebashi.kosodate.domain.model.CalendarEventItem
 import jp.maebashi.kosodate.domain.model.ChildEvent
 import jp.maebashi.kosodate.domain.model.ChildProfile
+import jp.maebashi.kosodate.domain.model.EventSyncState
 import jp.maebashi.kosodate.domain.model.EventTag
 import jp.maebashi.kosodate.domain.model.ParticipationStatus
 import jp.maebashi.kosodate.domain.model.UserSettings
@@ -17,6 +18,12 @@ interface KosodateRepository {
     val settingsFlow: Flow<UserSettings>
     val statusesFlow: Flow<Map<String, ParticipationStatus>>
     val allEventsFlow: Flow<List<ChildEvent>>
+    val syncStateFlow: Flow<EventSyncState>
+
+    /**
+     * リモートから最新の実イベントデータを再取得する
+     */
+    suspend fun refreshEvents()
 
     /**
      * 子どもの年齢設定・対象年齢不明確イベントON/OFF・タグフィルタを反映したイベント一覧ストリーム

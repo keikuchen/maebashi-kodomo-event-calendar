@@ -2,9 +2,9 @@ package jp.maebashi.kosodate.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import jp.maebashi.kosodate.data.MaebashiSeedDataSource
 import jp.maebashi.kosodate.domain.model.CalendarEventItem
 import jp.maebashi.kosodate.domain.model.ChildProfile
+import jp.maebashi.kosodate.domain.model.EventSyncState
 import jp.maebashi.kosodate.domain.model.EventTag
 import jp.maebashi.kosodate.domain.model.ParticipationStatus
 import jp.maebashi.kosodate.domain.model.UserSettings
@@ -22,8 +22,10 @@ import kotlinx.coroutines.launch
 import kotlinx.datetime.Clock
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
 import kotlinx.datetime.minus
 import kotlinx.datetime.plus
+import kotlinx.datetime.todayIn
 
 /**
  * カレンダー画面・設定画面で共有するUI状態
@@ -39,7 +41,13 @@ data class KosodateUiState(
     val monthlyEvents: List<CalendarEventItem> = emptyList(),
     val selectedEventForSheet: CalendarEventItem? = null,
     val validationMessage: String? = null,
+    val syncState: EventSyncState = EventSyncState.Idle,
 ) {
+    val isLoading: Boolean
+        get() = syncState is EventSyncState.Loading
+
+    val loadErrorMessage: String?
+        get() = (syncState as? EventSyncState.Error)?.message
     /**
      * 日付ごとの対象イベント一覧マップ（カレンダーグリッドの件数・ドット表示用）
      */
@@ -74,7 +82,7 @@ private data class CalendarFilterControlState(
 class KosodateViewModel(
     private val repository: KosodateRepository,
     private val urlLauncher: ExternalUrlLauncher,
-    private val today: LocalDate = MaebashiSeedDataSource.DEFAULT_REFERENCE_DATE,
+    private val today: LocalDate = Clock.System.todayIn(TimeZone.of("Asia/Tokyo")),
 ) : ViewModel() {
 
     private val controlState = MutableStateFlow(
@@ -87,6 +95,10 @@ class KosodateViewModel(
             validationMessage = null,
         )
     )
+
+    init {
+        refreshEvents()
+    }
 
     private val monthlyEventsFlow = controlState.flatMapLatest { control ->
         repository.observeFilteredEvents(
@@ -101,7 +113,8 @@ class KosodateViewModel(
         repository.childrenFlow,
         repository.settingsFlow,
         monthlyEventsFlow,
-    ) { control, children, settings, monthlyEvents ->
+        repository.syncStateFlow,
+    ) { control, children, settings, monthlyEvents, syncState ->
         val sheetEvent = control.selectedEventIdForSheet?.let { targetId ->
             monthlyEvents.firstOrNull { it.event.id == targetId }
         }
@@ -116,6 +129,7 @@ class KosodateViewModel(
             monthlyEvents = monthlyEvents,
             selectedEventForSheet = sheetEvent,
             validationMessage = control.validationMessage,
+            syncState = syncState,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -127,6 +141,15 @@ class KosodateViewModel(
             selectedDate = today,
         ),
     )
+
+    /**
+     * リモートから最新の実イベントデータを再取得する
+     */
+    fun refreshEvents() {
+        viewModelScope.launch {
+            repository.refreshEvents()
+        }
+    }
 
     /**
      * 指定した年月へ移動する（カレンダー横スワイプ等）
