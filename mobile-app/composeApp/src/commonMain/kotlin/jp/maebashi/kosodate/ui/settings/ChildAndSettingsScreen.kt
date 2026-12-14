@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import jp.maebashi.kosodate.domain.model.ChildProfile
 import jp.maebashi.kosodate.platform.PlatformBirthDatePickerDialog
+import jp.maebashi.kosodate.platform.rememberOpenOssLicensesAction
 import jp.maebashi.kosodate.ui.theme.KosodateColors
 import jp.maebashi.kosodate.ui.viewmodel.KosodateUiState
 import jp.maebashi.kosodate.ui.viewmodel.KosodateViewModel
@@ -84,6 +85,7 @@ fun ChildAndSettingsScreen(
     var selectedBirthDate by remember { mutableStateOf(LocalDate(uiState.today.year - 1, 4, 1)) }
     var showBirthDatePicker by remember { mutableStateOf(false) }
     var pendingDeleteChild by remember { mutableStateOf<ChildProfile?>(null) }
+    val openOssLicenses = rememberOpenOssLicensesAction()
 
     Column(
         modifier = modifier
@@ -464,6 +466,46 @@ fun ChildAndSettingsScreen(
                             }
                         }
                     }
+                }
+            }
+
+            // 4. アプリ情報・オープンソースライセンスセクション
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = KosodateColors.Surface),
+                elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+                shape = RoundedCornerShape(14.dp),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(14.dp))
+                        .clickable(onClick = openOssLicenses)
+                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "📄 オープンソースライセンス",
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = KosodateColors.TextPrimary,
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = "本アプリで使用しているオープンソースソフトウェアのライセンス情報を表示します",
+                            fontSize = 12.sp,
+                            color = KosodateColors.TextSecondary,
+                            lineHeight = 17.sp,
+                        )
+                    }
+                    Text(
+                        text = "›",
+                        fontSize = 20.sp,
+                        color = KosodateColors.TextSecondary,
+                        modifier = Modifier.padding(start = 8.dp),
+                    )
                 }
             }
 

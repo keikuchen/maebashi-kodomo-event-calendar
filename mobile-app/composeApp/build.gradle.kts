@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinSerialization)
+    id("com.google.android.gms.oss-licenses-plugin")
 }
 
 kotlin {
@@ -54,6 +55,8 @@ kotlin {
         androidMain.dependencies {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
+            implementation(libs.androidx.appcompat)
+            implementation(libs.play.services.oss.licenses)
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
