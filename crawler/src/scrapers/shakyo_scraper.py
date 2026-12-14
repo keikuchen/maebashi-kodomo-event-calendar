@@ -90,16 +90,15 @@ def extract_time_range(rule_text: str) -> tuple[Optional[str], Optional[str]]:
         end = _parse_single_time(ampm2, h2, m2, default_pm=infer_pm)
         return start, end
 
-    # パターン2: 「時」「分」表記 (例: 午前10時〜11時30分, 午後1時30分〜3時)
+    # パターン2: 「時」「分」表記 (例: 午前10時〜11時30分, 午後1時30分〜3時, 10時から16時)
     jp_time_pattern = re.compile(
-        r"(午前|午後)?\s*(\d{1,2})\s*時\s*(?:(\d{1,2})\s*分|半)?\s*(?:〜|から|-)\s*(午前|午後)?\s*(\d{1,2})\s*時\s*(?:(\d{1,2})\s*分|(半))?"
+        r"(午前|午後)?\s*(\d{1,2})\s*時\s*(?:(\d{1,2})\s*分|(半))?\s*(?:〜|から|-)\s*(午前|午後)?\s*(\d{1,2})\s*時\s*(?:(\d{1,2})\s*分|(半))?"
     )
     m = jp_time_pattern.search(norm)
     if m:
-        ampm1, h1, m1, ampm2, h2, m2, half2 = m.groups()
+        ampm1, h1, m1, half1, ampm2, h2, m2, half2 = m.groups()
         # 「10時半」のような表記対応
-        before_range = norm[m.start() : norm.find("〜", m.start())]
-        if m1 is None and "半" in before_range:
+        if m1 is None and half1 == "半":
             m1 = "30"
         if m2 is None and half2 == "半":
             m2 = "30"
@@ -114,6 +113,14 @@ def extract_time_range(rule_text: str) -> tuple[Optional[str], Optional[str]]:
     single_colon = re.search(r"(午前|午後)?\s*(\d{1,2})\s*:\s*(\d{2})", norm)
     if single_colon:
         ampm1, h1, m1 = single_colon.groups()
+        return _parse_single_time(ampm1, h1, m1), None
+
+    # パターン4: 単一の「時」「分」表記 (例: 10時〜, 午前10時30分〜)
+    single_jp = re.search(r"(午前|午後)?\s*(\d{1,2})\s*時\s*(?:(\d{1,2})\s*分|(半))?", norm)
+    if single_jp:
+        ampm1, h1, m1, half1 = single_jp.groups()
+        if m1 is None and half1 == "半":
+            m1 = "30"
         return _parse_single_time(ampm1, h1, m1), None
 
     return None, None
