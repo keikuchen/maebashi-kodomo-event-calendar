@@ -1,0 +1,110 @@
+package jp.maebashi.kosodate.ui
+
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import jp.maebashi.kosodate.domain.repository.ExternalUrlLauncher
+import jp.maebashi.kosodate.domain.repository.KosodateRepository
+import jp.maebashi.kosodate.ui.calendar.CalendarScreen
+import jp.maebashi.kosodate.ui.calendar.EventDetailSheet
+import jp.maebashi.kosodate.ui.settings.ChildAndSettingsScreen
+import jp.maebashi.kosodate.ui.theme.KosodateColors
+import jp.maebashi.kosodate.ui.theme.KosodateTheme
+import jp.maebashi.kosodate.ui.viewmodel.KosodateViewModel
+
+private enum class AppDestination {
+    CALENDAR,
+    SETTINGS,
+}
+
+/**
+ * 前橋市子育てイベントカレンダー ルート Composable（ViewModel渡し）
+ */
+@Composable
+fun MaebashiKosodateApp(
+    viewModel: KosodateViewModel,
+    modifier: Modifier = Modifier,
+) {
+    val uiState by viewModel.uiState.collectAsState()
+    var currentDestination by remember { mutableStateOf(AppDestination.CALENDAR) }
+
+    KosodateTheme {
+        Surface(
+            modifier = modifier
+                .fillMaxSize()
+                .safeDrawingPadding(),
+            color = KosodateColors.Background,
+        ) {
+            when (currentDestination) {
+                AppDestination.CALENDAR -> {
+                    CalendarScreen(
+                        uiState = uiState,
+                        onPreviousMonth = viewModel::previousMonth,
+                        onNextMonth = viewModel::nextMonth,
+                        onSelectDate = viewModel::selectDate,
+                        onSelectTag = viewModel::selectTag,
+                        onEventClick = viewModel::openEventDetail,
+                        onToggleStatus = viewModel::toggleEventStatus,
+                        onOpenSettings = {
+                            viewModel.clearValidationMessage()
+                            currentDestination = AppDestination.SETTINGS
+                        },
+                    )
+
+                    uiState.selectedEventForSheet?.let { detailItem ->
+                        EventDetailSheet(
+                            item = detailItem,
+                            onDismiss = viewModel::closeEventDetail,
+                            onToggleStatus = viewModel::toggleEventStatus,
+                            onOpenUrl = viewModel::openEventUrl,
+                        )
+                    }
+                }
+
+                AppDestination.SETTINGS -> {
+                    ChildAndSettingsScreen(
+                        uiState = uiState,
+                        onBackToCalendar = {
+                            viewModel.clearValidationMessage()
+                            currentDestination = AppDestination.CALENDAR
+                        },
+                        onSaveChild = viewModel::saveChildProfile,
+                        onDeleteChild = viewModel::deleteChildProfile,
+                        onClearValidationMessage = viewModel::clearValidationMessage,
+                        onToggleIncludeAmbiguousAge = viewModel::setIncludeAmbiguousAge,
+                        onTogglePushEnabled = viewModel::setPushEnabled,
+                        onUpdateNotificationTime = viewModel::updateNotificationTime,
+                    )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * リポジトリとURLランチャーから直接起動するオーバーロード
+ */
+@Composable
+fun MaebashiKosodateApp(
+    repository: KosodateRepository,
+    urlLauncher: ExternalUrlLauncher,
+    modifier: Modifier = Modifier,
+) {
+    val viewModel = remember(repository, urlLauncher) {
+        KosodateViewModel(
+            repository = repository,
+            urlLauncher = urlLauncher,
+        )
+    }
+    MaebashiKosodateApp(
+        viewModel = viewModel,
+        modifier = modifier,
+    )
+}

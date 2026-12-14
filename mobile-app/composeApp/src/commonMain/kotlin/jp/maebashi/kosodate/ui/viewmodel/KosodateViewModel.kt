@@ -1,0 +1,355 @@
+package jp.maebashi.kosodate.ui.viewmodel
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import jp.maebashi.kosodate.data.MaebashiSeedDataSource
+import jp.maebashi.kosodate.domain.model.CalendarEventItem
+import jp.maebashi.kosodate.domain.model.ChildProfile
+import jp.maebashi.kosodate.domain.model.EventTag
+import jp.maebashi.kosodate.domain.model.ParticipationStatus
+import jp.maebashi.kosodate.domain.model.UserSettings
+import jp.maebashi.kosodate.domain.repository.ExternalUrlLauncher
+import jp.maebashi.kosodate.domain.repository.KosodateRepository
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.datetime.Clock
+import kotlinx.datetime.DatePeriod
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.minus
+import kotlinx.datetime.plus
+
+/**
+ * カレンダー画面・設定画面で共有するUI状態
+ */
+data class KosodateUiState(
+    val today: LocalDate,
+    val currentYear: Int,
+    val currentMonth: Int,
+    val selectedDate: LocalDate,
+    val selectedTag: EventTag? = null,
+    val children: List<ChildProfile> = emptyList(),
+    val settings: UserSettings = UserSettings(),
+    val monthlyEvents: List<CalendarEventItem> = emptyList(),
+    val selectedEventForSheet: CalendarEventItem? = null,
+    val validationMessage: String? = null,
+) {
+    /**
+     * 日付ごとの対象イベント一覧マップ（カレンダーグリッドの件数・ドット表示用）
+     */
+    val eventsByDate: Map<LocalDate, List<CalendarEventItem>>
+        get() = monthlyEvents.groupBy { it.event.eventDate }
+
+    /**
+     * 現在選択中の日付のイベント一覧（開始時刻順）
+     */
+    val selectedDateEvents: List<CalendarEventItem>
+        get() = eventsByDate[selectedDate]
+            ?.sortedWith(compareBy({ it.event.startTime }, { it.event.title }))
+            .orEmpty()
+
+    /**
+     * 新規で子どもを追加する際の初期提案ラベル（「第一子」「第二子」…）
+     */
+    val suggestedNextChildLabel: String
+        get() = ChildProfile.defaultLabelForOrder(children.size + 1)
+}
+
+private data class CalendarFilterControlState(
+    val currentYear: Int,
+    val currentMonth: Int,
+    val selectedDate: LocalDate,
+    val selectedTag: EventTag? = null,
+    val selectedEventIdForSheet: String? = null,
+    val validationMessage: String? = null,
+)
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class KosodateViewModel(
+    private val repository: KosodateRepository,
+    private val urlLauncher: ExternalUrlLauncher,
+    private val today: LocalDate = MaebashiSeedDataSource.DEFAULT_REFERENCE_DATE,
+) : ViewModel() {
+
+    private val controlState = MutableStateFlow(
+        CalendarFilterControlState(
+            currentYear = today.year,
+            currentMonth = today.monthNumber,
+            selectedDate = today,
+            selectedTag = null,
+            selectedEventIdForSheet = null,
+            validationMessage = null,
+        )
+    )
+
+    private val monthlyEventsFlow = controlState.flatMapLatest { control ->
+        repository.observeFilteredEvents(
+            year = control.currentYear,
+            month = control.currentMonth,
+            selectedTag = control.selectedTag,
+        )
+    }
+
+    val uiState: StateFlow<KosodateUiState> = combine(
+        controlState,
+        repository.childrenFlow,
+        repository.settingsFlow,
+        monthlyEventsFlow,
+    ) { control, children, settings, monthlyEvents ->
+        val sheetEvent = control.selectedEventIdForSheet?.let { targetId ->
+            monthlyEvents.firstOrNull { it.event.id == targetId }
+        }
+        KosodateUiState(
+            today = today,
+            currentYear = control.currentYear,
+            currentMonth = control.currentMonth,
+            selectedDate = control.selectedDate,
+            selectedTag = control.selectedTag,
+            children = children.sortedBy { it.sortOrder },
+            settings = settings,
+            monthlyEvents = monthlyEvents,
+            selectedEventForSheet = sheetEvent,
+            validationMessage = control.validationMessage,
+        )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = KosodateUiState(
+            today = today,
+            currentYear = today.year,
+            currentMonth = today.monthNumber,
+            selectedDate = today,
+        ),
+    )
+
+    /**
+     * 前月へ移動する
+     */
+    fun previousMonth() {
+        controlState.update { current ->
+            val firstOfCurrent = LocalDate(current.currentYear, current.currentMonth, 1)
+            val prevMonthFirst = firstOfCurrent.minus(DatePeriod(months = 1))
+            current.copy(
+                currentYear = prevMonthFirst.year,
+                currentMonth = prevMonthFirst.monthNumber,
+                selectedDate = prevMonthFirst,
+                selectedEventIdForSheet = null,
+            )
+        }
+    }
+
+    /**
+     * 次月へ移動する
+     */
+    fun nextMonth() {
+        controlState.update { current ->
+            val firstOfCurrent = LocalDate(current.currentYear, current.currentMonth, 1)
+            val nextMonthFirst = firstOfCurrent.plus(DatePeriod(months = 1))
+            current.copy(
+                currentYear = nextMonthFirst.year,
+                currentMonth = nextMonthFirst.monthNumber,
+                selectedDate = nextMonthFirst,
+                selectedEventIdForSheet = null,
+            )
+        }
+    }
+
+    /**
+     * カレンダー上の日付を選択する
+     */
+    fun selectDate(date: LocalDate) {
+        controlState.update { current ->
+            current.copy(
+                currentYear = date.year,
+                currentMonth = date.monthNumber,
+                selectedDate = date,
+            )
+        }
+    }
+
+    /**
+     * 5つの単一単語タグフィルタを切り替える（同じタグを再タップ、またはnull指定で全件表示）
+     */
+    fun selectTag(tag: EventTag?) {
+        controlState.update { current ->
+            val nextTag = if (tag != null && current.selectedTag == tag) null else tag
+            current.copy(selectedTag = nextTag)
+        }
+    }
+
+    /**
+     * イベント詳細ボトムシートを開く
+     */
+    fun openEventDetail(item: CalendarEventItem) {
+        controlState.update { it.copy(selectedEventIdForSheet = item.event.id) }
+    }
+
+    /**
+     * イベント詳細ボトムシートを閉じる
+     */
+    fun closeEventDetail() {
+        controlState.update { it.copy(selectedEventIdForSheet = null) }
+    }
+
+    /**
+     * イベントに対する「行く・興味あり・行かない」ステータスを切り替える
+     * すでに同じステータスが選択されている場合は UNSET（未設定）に戻すトグル動作
+     */
+    fun toggleEventStatus(eventId: String, clickedStatus: ParticipationStatus) {
+        val currentItem = uiState.value.monthlyEvents.firstOrNull { it.event.id == eventId }
+        val currentStatus = currentItem?.status ?: ParticipationStatus.UNSET
+        val newStatus = if (currentStatus == clickedStatus) {
+            ParticipationStatus.UNSET
+        } else {
+            clickedStatus
+        }
+        viewModelScope.launch {
+            repository.updateEventStatus(
+                eventId = eventId,
+                status = newStatus,
+                today = today,
+            )
+        }
+    }
+
+    /**
+     * 子どもの新規追加・編集保存（最大6文字バリデーション＋YYYY-MM-DD形式チェック）
+     */
+    fun saveChildProfile(
+        existingId: String?,
+        rawLabel: String,
+        rawBirthDate: String,
+        onSuccess: () -> Unit = {},
+    ) {
+        val trimmedLabel = rawLabel.trim()
+        val currentChildren = uiState.value.children
+        val effectiveLabel = if (trimmedLabel.isEmpty() && existingId == null) {
+            ChildProfile.defaultLabelForOrder(currentChildren.size + 1)
+        } else {
+            trimmedLabel
+        }
+
+        if (effectiveLabel.isEmpty()) {
+            controlState.update { it.copy(validationMessage = "ラベル名を1文字以上で入力してください") }
+            return
+        }
+        if (effectiveLabel.length > ChildProfile.MAX_LABEL_LENGTH) {
+            controlState.update {
+                it.copy(
+                    validationMessage = "ラベル名は最大${ChildProfile.MAX_LABEL_LENGTH}文字までです（現在: ${effectiveLabel.length}文字）"
+                )
+            }
+            return
+        }
+
+        val parsedBirthDate = runCatching { LocalDate.parse(rawBirthDate.trim()) }.getOrNull()
+        if (parsedBirthDate == null) {
+            controlState.update {
+                it.copy(validationMessage = "生年月日は YYYY-MM-DD 形式（例: 2023-05-15）で入力してください")
+            }
+            return
+        }
+
+        val sortOrder = existingId?.let { id ->
+            currentChildren.firstOrNull { it.id == id }?.sortOrder
+        } ?: (currentChildren.maxOfOrNull { it.sortOrder }?.plus(1) ?: 0)
+
+        val childId = existingId ?: "child_${Clock.System.now().toEpochMilliseconds()}_${currentChildren.size + 1}"
+
+        val profile = ChildProfile(
+            id = childId,
+            label = effectiveLabel,
+            birthDate = parsedBirthDate,
+            sortOrder = sortOrder,
+        )
+
+        viewModelScope.launch {
+            repository.upsertChild(profile)
+            controlState.update { it.copy(validationMessage = null) }
+            onSuccess()
+        }
+    }
+
+    /**
+     * 登録済みの子どもプロフィールを削除する
+     */
+    fun deleteChildProfile(childId: String) {
+        viewModelScope.launch {
+            repository.deleteChild(childId)
+        }
+    }
+
+    /**
+     * バリデーションエラーメッセージをクリアする
+     */
+    fun clearValidationMessage() {
+        controlState.update { it.copy(validationMessage = null) }
+    }
+
+    /**
+     * 「対象年齢が不明確なイベントも取得・表示する」設定のON/OFF切り替え
+     */
+    fun setIncludeAmbiguousAge(include: Boolean) {
+        val updated = uiState.value.settings.copy(includeAmbiguousAge = include)
+        viewModelScope.launch {
+            repository.updateSettings(updated)
+        }
+    }
+
+    /**
+     * 「明日のイベント通知（行く・興味ありのみ）」のON/OFF切り替え
+     */
+    fun setPushEnabled(enabled: Boolean) {
+        val updated = uiState.value.settings.copy(pushEnabled = enabled)
+        viewModelScope.launch {
+            repository.updateSettings(updated)
+        }
+    }
+
+    /**
+     * 前日プッシュ通知の通知時刻を更新する
+     */
+    fun updateNotificationTime(hour: Int, minute: Int) {
+        val coercedHour = hour.coerceIn(0, 23)
+        val coercedMinute = minute.coerceIn(0, 59)
+        val updated = uiState.value.settings.copy(
+            notifyHour = coercedHour,
+            notifyMinute = coercedMinute,
+        )
+        viewModelScope.launch {
+            repository.updateSettings(updated)
+        }
+    }
+
+    /**
+     * 主催者URLまたはサブ媒体URLを外部ブラウザで開く
+     */
+    fun openEventUrl(url: String) {
+        if (url.isNotBlank()) {
+            urlLauncher.openUrl(url)
+        }
+    }
+
+    companion object {
+        /**
+         * 生年月日と基準日から「3歳4ヶ月」「0歳6ヶ月」のような年齢・月齢表記を生成する
+         */
+        fun formatChildAgeLabel(birthDate: LocalDate, referenceDate: LocalDate): String {
+            var totalMonths = (referenceDate.year - birthDate.year) * 12 +
+                (referenceDate.monthNumber - birthDate.monthNumber)
+            if (referenceDate.dayOfMonth < birthDate.dayOfMonth) {
+                totalMonths -= 1
+            }
+            val safeMonths = totalMonths.coerceAtLeast(0)
+            val years = safeMonths / 12
+            val months = safeMonths % 12
+            return "${years}歳${months}ヶ月"
+        }
+    }
+}

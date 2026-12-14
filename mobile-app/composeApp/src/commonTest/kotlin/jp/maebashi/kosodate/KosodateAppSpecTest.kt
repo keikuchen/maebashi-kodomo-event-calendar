@@ -1,0 +1,440 @@
+package jp.maebashi.kosodate
+
+import jp.maebashi.kosodate.data.KosodateRepositoryImpl
+import jp.maebashi.kosodate.data.MaebashiSeedDataSource
+import jp.maebashi.kosodate.domain.model.ChildEvent
+import jp.maebashi.kosodate.domain.model.ChildProfile
+import jp.maebashi.kosodate.domain.model.EventTag
+import jp.maebashi.kosodate.domain.model.ParticipationStatus
+import jp.maebashi.kosodate.domain.model.UserSettings
+import jp.maebashi.kosodate.domain.repository.LocalNotificationScheduler
+import jp.maebashi.kosodate.domain.usecase.AgeFilterEngine
+import jp.maebashi.kosodate.domain.usecase.NotificationPlanner
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.runTest
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalTime
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
+
+/**
+ * テスト用のモックローカル通知スケジューラ
+ */
+private class RecordingNotificationScheduler : LocalNotificationScheduler {
+    data class ScheduledCall(
+        val event: ChildEvent,
+        val status: ParticipationStatus,
+        val matchedChildLabels: List<String>,
+        val notifyHour: Int,
+        val notifyMinute: Int,
+        val today: LocalDate,
+    )
+
+    val activeNotifications = mutableMapOf<String, ScheduledCall>()
+    val scheduleHistory = mutableListOf<ScheduledCall>()
+    val cancelledEventIds = mutableListOf<String>()
+    var cancelAllCallCount: Int = 0
+
+    override fun scheduleDayBeforeNotification(
+        event: ChildEvent,
+        status: ParticipationStatus,
+        matchedChildLabels: List<String>,
+        notifyHour: Int,
+        notifyMinute: Int,
+        today: LocalDate,
+    ) {
+        val call = ScheduledCall(
+            event = event,
+            status = status,
+            matchedChildLabels = matchedChildLabels,
+            notifyHour = notifyHour,
+            notifyMinute = notifyMinute,
+            today = today,
+        )
+        activeNotifications[event.id] = call
+        scheduleHistory.add(call)
+    }
+
+    override fun cancelNotification(eventId: String) {
+        activeNotifications.remove(eventId)
+        cancelledEventIds.add(eventId)
+    }
+
+    override fun cancelAllNotifications() {
+        activeNotifications.clear()
+        cancelAllCallCount += 1
+    }
+}
+
+/**
+ * 前橋市子育てイベントカレンダー KMP 共通単体テストスイート
+ * - 仕様①: 前日プッシュ通知の厳格な対象制限（GOING / INTERESTED のみ通知、UNSET / NOT_GOING は通知しない）
+ * - 仕様②: 子どもの最大6文字ラベル＆デフォルト値（「第一子」「第二子」「第三子」…）
+ * - 仕様③: 複数子どもの開催日時点月齢マッチング＆対象年齢不明確イベントON/OFF
+ * - 仕様④: 5つの単一単語タグ (`動く`, `作る`, `聴く`, `見る`, `話す`) の検証とタグ別フィルタリング
+ */
+class KosodateAppSpecTest {
+
+    private val testToday = LocalDate(2026, 11, 15)
+    private val testTomorrow = LocalDate(2026, 11, 16)
+
+    // =========================================================================
+    // 仕様①: 前日プッシュ通知の厳格な対象制限
+    // =========================================================================
+
+    @Test
+    fun spec1_unsetAndNotGoingNeverScheduleNotification() = runTest {
+        val scheduler = RecordingNotificationScheduler()
+        val sampleEvent = ChildEvent(
+            id = "evt_tomorrow_test",
+            dedupKey = "test:2026-11-16:おはなし会",
+            title = "11月のおはなし会",
+            eventDate = testTomorrow,
+            startTime = LocalTime(10, 30),
+            endTime = LocalTime(11, 15),
+            venueName = "前橋市児童文化センター",
+            minAgeMonths = 0,
+            maxAgeMonths = 71,
+            isAgeAmbiguous = false,
+            tags = listOf(EventTag.LISTEN),
+            primarySourceUrl = "https://www.city.maebashi.gunma.jp/",
+        )
+        val repository = KosodateRepositoryImpl(
+            notificationScheduler = scheduler,
+            initialEvents = listOf(sampleEvent),
+            initialChildren = listOf(
+                ChildProfile(id = "c1", label = "第一子", birthDate = LocalDate(2024, 5, 1))
+            ),
+            initialSettings = UserSettings(pushEnabled = true),
+            todayProvider = { testToday },
+        )
+
+        // UNSET および NOT_GOING の shouldNotifyDayBefore フラグ自体も false であること
+        assertFalse(ParticipationStatus.UNSET.shouldNotifyDayBefore)
+        assertFalse(ParticipationStatus.NOT_GOING.shouldNotifyDayBefore)
+        assertTrue(ParticipationStatus.GOING.shouldNotifyDayBefore)
+        assertTrue(ParticipationStatus.INTERESTED.shouldNotifyDayBefore)
+
+        // UNSET に設定 -> スケジュールされず cancelNotification が呼ばれること
+        repository.updateEventStatus(sampleEvent.id, ParticipationStatus.UNSET, testToday)
+        assertTrue(scheduler.activeNotifications.isEmpty())
+        assertTrue(scheduler.scheduleHistory.isEmpty())
+        assertTrue(scheduler.cancelledEventIds.contains(sampleEvent.id))
+
+        // NOT_GOING に設定 -> スケジュールされず cancelNotification が呼ばれること
+        scheduler.cancelledEventIds.clear()
+        repository.updateEventStatus(sampleEvent.id, ParticipationStatus.NOT_GOING, testToday)
+        assertTrue(scheduler.activeNotifications.isEmpty())
+        assertTrue(scheduler.scheduleHistory.isEmpty())
+        assertTrue(scheduler.cancelledEventIds.contains(sampleEvent.id))
+    }
+
+    @Test
+    fun spec1_goingAndInterestedScheduleAndRevertingCancelsImmediately() = runTest {
+        val scheduler = RecordingNotificationScheduler()
+        val eventA = ChildEvent(
+            id = "evt_a",
+            dedupKey = "test:2026-11-16:リトミック",
+            title = "わくわくリトミック",
+            eventDate = testTomorrow,
+            startTime = LocalTime(10, 0),
+            endTime = LocalTime(11, 0),
+            venueName = "前橋すくすくこども館",
+            minAgeMonths = 0,
+            maxAgeMonths = 71,
+            tags = listOf(EventTag.MOVE, EventTag.LISTEN),
+            primarySourceUrl = "https://example.org/a",
+        )
+        val eventB = ChildEvent(
+            id = "evt_b",
+            dedupKey = "test:2026-11-16:工作",
+            title = "おやこ工作",
+            eventDate = testTomorrow,
+            startTime = LocalTime(14, 0),
+            endTime = LocalTime(15, 0),
+            venueName = "日吉児童館",
+            minAgeMonths = 0,
+            maxAgeMonths = 71,
+            tags = listOf(EventTag.MAKE),
+            primarySourceUrl = "https://example.org/b",
+        )
+
+        val repository = KosodateRepositoryImpl(
+            notificationScheduler = scheduler,
+            initialEvents = listOf(eventA, eventB),
+            initialChildren = listOf(
+                ChildProfile(id = "c1", label = "第一子", birthDate = LocalDate(2024, 5, 1))
+            ),
+            initialSettings = UserSettings(pushEnabled = true, notifyHour = 19, notifyMinute = 0),
+            todayProvider = { testToday },
+        )
+
+        // 1. GOING に変更 -> scheduleDayBeforeNotification が呼ばれること
+        repository.updateEventStatus(eventA.id, ParticipationStatus.GOING, testToday)
+        val scheduledA = scheduler.activeNotifications[eventA.id]
+        assertNotNull(scheduledA)
+        assertEquals(ParticipationStatus.GOING, scheduledA.status)
+        assertEquals(listOf("第一子"), scheduledA.matchedChildLabels)
+
+        // 2. INTERESTED に変更 -> scheduleDayBeforeNotification が呼ばれること
+        repository.updateEventStatus(eventB.id, ParticipationStatus.INTERESTED, testToday)
+        val scheduledB = scheduler.activeNotifications[eventB.id]
+        assertNotNull(scheduledB)
+        assertEquals(ParticipationStatus.INTERESTED, scheduledB.status)
+
+        // 3. eventA を UNSET に戻した瞬間に cancelNotification(eventA.id) が呼ばれること
+        scheduler.cancelledEventIds.clear()
+        repository.updateEventStatus(eventA.id, ParticipationStatus.UNSET, testToday)
+        assertFalse(scheduler.activeNotifications.containsKey(eventA.id))
+        assertTrue(scheduler.cancelledEventIds.contains(eventA.id))
+        // eventB は引き続きアクティブ
+        assertTrue(scheduler.activeNotifications.containsKey(eventB.id))
+
+        // 4. eventB を NOT_GOING に変更した瞬間に cancelNotification(eventB.id) が呼ばれること
+        scheduler.cancelledEventIds.clear()
+        repository.updateEventStatus(eventB.id, ParticipationStatus.NOT_GOING, testToday)
+        assertFalse(scheduler.activeNotifications.containsKey(eventB.id))
+        assertTrue(scheduler.cancelledEventIds.contains(eventB.id))
+    }
+
+    @Test
+    fun spec1_pushEnabledToggleCancelsAllAndReschedulesOnlyGoingAndInterested() = runTest {
+        val scheduler = RecordingNotificationScheduler()
+        val evGoing = ChildEvent(
+            id = "evt_going",
+            dedupKey = "k1",
+            title = "行くイベント",
+            eventDate = testTomorrow,
+            venueName = "前橋市子育てひろば",
+            tags = listOf(EventTag.TALK),
+            primarySourceUrl = "https://example.org/1",
+        )
+        val evInterested = ChildEvent(
+            id = "evt_interested",
+            dedupKey = "k2",
+            title = "興味ありイベント",
+            eventDate = testTomorrow,
+            venueName = "前橋市児童文化センター",
+            tags = listOf(EventTag.WATCH),
+            primarySourceUrl = "https://example.org/2",
+        )
+        val evNotGoing = ChildEvent(
+            id = "evt_not_going",
+            dedupKey = "k3",
+            title = "行かないイベント",
+            eventDate = testTomorrow,
+            venueName = "朝倉児童館",
+            tags = listOf(EventTag.MAKE),
+            primarySourceUrl = "https://example.org/3",
+        )
+        val evUnset = ChildEvent(
+            id = "evt_unset",
+            dedupKey = "k4",
+            title = "未設定イベント",
+            eventDate = testTomorrow,
+            venueName = "大友児童館",
+            tags = listOf(EventTag.MOVE),
+            primarySourceUrl = "https://example.org/4",
+        )
+
+        val repository = KosodateRepositoryImpl(
+            notificationScheduler = scheduler,
+            initialEvents = listOf(evGoing, evInterested, evNotGoing, evUnset),
+            initialChildren = emptyList(),
+            initialSettings = UserSettings(pushEnabled = true, notifyHour = 19, notifyMinute = 0),
+            todayProvider = { testToday },
+        )
+
+        repository.updateEventStatus(evGoing.id, ParticipationStatus.GOING, testToday)
+        repository.updateEventStatus(evInterested.id, ParticipationStatus.INTERESTED, testToday)
+        repository.updateEventStatus(evNotGoing.id, ParticipationStatus.NOT_GOING, testToday)
+        assertEquals(setOf("evt_going", "evt_interested"), scheduler.activeNotifications.keys)
+
+        // pushEnabled = false に変更 -> cancelAllNotifications() が呼ばれアクティブ通知が空になること
+        repository.updateSettings(UserSettings(pushEnabled = false, notifyHour = 19, notifyMinute = 0))
+        assertEquals(1, scheduler.cancelAllCallCount)
+        assertTrue(scheduler.activeNotifications.isEmpty())
+
+        // 再度 pushEnabled = true に変更 -> GOING と INTERESTED の2件のみ再予約されること
+        repository.updateSettings(UserSettings(pushEnabled = true, notifyHour = 20, notifyMinute = 0))
+        assertEquals(setOf("evt_going", "evt_interested"), scheduler.activeNotifications.keys)
+        assertEquals(20, scheduler.activeNotifications["evt_going"]?.notifyHour)
+        assertEquals(20, scheduler.activeNotifications["evt_interested"]?.notifyHour)
+
+        // NotificationPlanner.buildTomorrowNotificationPayloads でも GOING / INTERESTED のみ返ること
+        val items = repository.observeFilteredEvents(testTomorrow.year, testTomorrow.monthNumber).first()
+        val payloads = NotificationPlanner.buildTomorrowNotificationPayloads(
+            events = items,
+            settings = repository.settingsFlow.value,
+            today = testToday,
+        )
+        assertEquals(listOf("evt_going", "evt_interested"), payloads.map { it.eventId })
+    }
+
+    // =========================================================================
+    // 仕様②: 子どもの最大6文字ラベル＆デフォルト値
+    // =========================================================================
+
+    @Test
+    fun spec2_defaultLabelsAndMaxSixCharsValidation() {
+        // デフォルトラベル検証
+        assertEquals("第一子", ChildProfile.defaultLabelForOrder(1))
+        assertEquals("第二子", ChildProfile.defaultLabelForOrder(2))
+        assertEquals("第三子", ChildProfile.defaultLabelForOrder(3))
+
+        // 6文字以内のラベルは生成成功すること
+        val validLabels = listOf("第一子", "長男", "たろうくん", "あいうえおか")
+        for (label in validLabels) {
+            val child = ChildProfile(
+                id = "id_$label",
+                label = label,
+                birthDate = LocalDate(2024, 4, 1),
+            )
+            assertEquals(label, child.label)
+        }
+
+        // 7文字以上または空文字・空白のみは IllegalArgumentException がスローされること
+        val invalidLabels = listOf("あいうえおかき", "1234567", "たろうくん7文字", "", "   ")
+        for (badLabel in invalidLabels) {
+            assertFailsWith<IllegalArgumentException>("Expected IllegalArgumentException for '$badLabel'") {
+                ChildProfile(
+                    id = "bad",
+                    label = badLabel,
+                    birthDate = LocalDate(2024, 4, 1),
+                )
+            }
+        }
+    }
+
+    // =========================================================================
+    // 仕様③: 複数子どもの開催日時点月齢マッチング＆年齢不明確ON/OFF
+    // =========================================================================
+
+    @Test
+    fun spec3_siblingAgeMatchingAtEventDateAndAmbiguousToggle() = runTest {
+        val eventDate = LocalDate(2026, 11, 20)
+        // 第一子: 3歳0ヶ月 (36ヶ月)、第二子: 0歳6ヶ月 (6ヶ月)
+        val children = listOf(
+            ChildProfile(
+                id = "c1",
+                label = "第一子",
+                birthDate = LocalDate(2023, 11, 20),
+                sortOrder = 0,
+            ),
+            ChildProfile(
+                id = "c2",
+                label = "第二子",
+                birthDate = LocalDate(2026, 5, 20),
+                sortOrder = 1,
+            ),
+        )
+
+        assertEquals(36, AgeFilterEngine.calculateAgeMonthsAtDate(children[0].birthDate, eventDate))
+        assertEquals(6, AgeFilterEngine.calculateAgeMonthsAtDate(children[1].birthDate, eventDate))
+
+        // 0〜35ヶ月向けイベント -> ["第二子"] のみ
+        val toddlerEvent = ChildEvent(
+            id = "evt_0_35",
+            dedupKey = "k_0_35",
+            title = "0〜2歳児おやこのひろば",
+            eventDate = eventDate,
+            venueName = "前橋市立第二保育所",
+            minAgeMonths = 0,
+            maxAgeMonths = 35,
+            isAgeAmbiguous = false,
+            tags = listOf(EventTag.MAKE),
+            primarySourceUrl = "https://example.org/toddler",
+        )
+        // 0〜71ヶ月向けイベント -> ["第一子", "第二子"] 両方
+        val allPreschoolEvent = ChildEvent(
+            id = "evt_0_71",
+            dedupKey = "k_0_71",
+            title = "未就学児プラネタリウム",
+            eventDate = eventDate,
+            venueName = "前橋市児童文化センター",
+            minAgeMonths = 0,
+            maxAgeMonths = 71,
+            isAgeAmbiguous = false,
+            tags = listOf(EventTag.WATCH),
+            primarySourceUrl = "https://example.org/preschool",
+        )
+        // 年齢不明確イベント (isAgeAmbiguous = true)
+        val ambiguousEvent = ChildEvent(
+            id = "evt_ambiguous",
+            dedupKey = "k_amb",
+            title = "まえばし親子マルシェ",
+            eventDate = eventDate,
+            venueName = "前橋中央イベント広場",
+            minAgeMonths = null,
+            maxAgeMonths = null,
+            isAgeAmbiguous = true,
+            tags = listOf(EventTag.TALK),
+            primarySourceUrl = "https://example.org/amb",
+        )
+
+        val repository = KosodateRepositoryImpl(
+            initialEvents = listOf(toddlerEvent, allPreschoolEvent, ambiguousEvent),
+            initialChildren = children,
+            initialSettings = UserSettings(includeAmbiguousAge = true),
+            todayProvider = { eventDate },
+        )
+
+        // includeAmbiguousAge = true のとき: 3件すべて取得され、ラベルが正しく付与されること
+        val itemsWithAmbiguous = repository.observeFilteredEvents(2026, 11).first()
+        assertEquals(3, itemsWithAmbiguous.size)
+        val mapWithAmb = itemsWithAmbiguous.associateBy { it.event.id }
+        assertEquals(listOf("第二子"), mapWithAmb["evt_0_35"]?.matchedChildLabels)
+        assertEquals(listOf("第一子", "第二子"), mapWithAmb["evt_0_71"]?.matchedChildLabels)
+        assertTrue(mapWithAmb.containsKey("evt_ambiguous"))
+
+        // includeAmbiguousAge = false に変更したとき: ambiguousEvent が除外されること
+        repository.updateSettings(UserSettings(includeAmbiguousAge = false))
+        val itemsWithoutAmbiguous = repository.observeFilteredEvents(2026, 11).first()
+        assertEquals(2, itemsWithoutAmbiguous.size)
+        assertFalse(itemsWithoutAmbiguous.any { it.event.id == "evt_ambiguous" })
+    }
+
+    // =========================================================================
+    // 仕様④: 5つの単一単語タグ (`動く`, `作る`, `聴く`, `見る`, `話す`)
+    // =========================================================================
+
+    @Test
+    fun spec4_fiveSingleWordTagsAndTagFiltering() = runTest {
+        val allowedLabels = setOf("動く", "作る", "聴く", "見る", "話す")
+        assertEquals(allowedLabels, EventTag.entries.map { it.label }.toSet())
+
+        val refDate = LocalDate(2026, 11, 10)
+        val seedEvents = MaebashiSeedDataSource.getSeedEvents(refDate)
+        assertTrue(seedEvents.isNotEmpty())
+
+        // 全シードイベントが5つの単一単語タグのいずれかを持ち、空リストや中黒（・）を含まないこと
+        for (ev in seedEvents) {
+            assertTrue(ev.tags.isNotEmpty(), "Event '${ev.title}' must have at least 1 tag")
+            for (tag in ev.tags) {
+                assertTrue(tag.label in allowedLabels)
+                assertFalse(tag.label.contains("・"))
+            }
+        }
+
+        val repository = KosodateRepositoryImpl(
+            initialEvents = seedEvents,
+            initialChildren = emptyList(),
+            initialSettings = UserSettings(includeAmbiguousAge = true),
+            todayProvider = { refDate },
+        )
+
+        val allItems = repository.observeFilteredEvents(refDate.year, refDate.monthNumber, null).first()
+        assertEquals(seedEvents.size, allItems.size)
+
+        // 5つのタグそれぞれでフィルタリングが正しく機能すること
+        for (tag in EventTag.entries) {
+            val filtered = repository.observeFilteredEvents(refDate.year, refDate.monthNumber, tag).first()
+            assertTrue(filtered.isNotEmpty(), "Expected at least 1 seed event for tag ${tag.label}")
+            assertTrue(filtered.all { item -> tag in item.event.tags })
+        }
+    }
+}

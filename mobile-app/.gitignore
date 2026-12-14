@@ -1,0 +1,53 @@
+# Gradle & Build outputs
+.gradle/
+.kotlin/
+build/
+**/build/
+.gradle-build/
+
+# Local configuration files (SDK path, secret keys, environment settings)
+local.properties
+
+# Android Studio & IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+captures/
+
+# Android build outputs & binaries
+*.apk
+*.aab
+*.aar
+*.ap_
+*.dex
+*.class
+bin/
+gen/
+out/
+
+# NDK / Native build outputs
+.externalNativeBuild/
+.cxx/
+cmake-build-*/
+
+# OS / System files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Key files, keystores & secrets
+*.keystore
+*.jks
+*.p12
+*.pem
+google-services.json
+
+# iOS / Xcode build outputs (Kotlin Multiplatform)
+DerivedData/
+.swiftpm/
+xcuserdata/

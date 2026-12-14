@@ -1,0 +1,102 @@
+# ==============================================================================
+# Secrets, Credentials & Environment Variables (NEVER commit these)
+# ==============================================================================
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.p8
+*.pem
+*.key
+*.cer
+*.certSigningRequest
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+*service-account*.json
+*credentials*.json
+local.properties
+
+# ==============================================================================
+# Python (crawler/)
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+htmlcov/
+.coverage
+
+# ==============================================================================
+# Gradle, Kotlin & Android (mobile-app/)
+# ==============================================================================
+.gradle/
+.kotlin/
+build/
+**/build/
+.gradle-build/
+*.apk
+*.aab
+*.aar
+*.ap_
+*.dex
+*.class
+bin/
+gen/
+out/
+captures/
+.externalNativeBuild/
+.cxx/
+cmake-build-*/
+
+# ==============================================================================
+# iOS / Xcode (mobile-app/iosApp/)
+# ==============================================================================
+DerivedData/
+.swiftpm/
+xcuserdata/
+*.xcuserstate
+*.moved-aside
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# ==============================================================================
+# IDEs & Editors
+# ==============================================================================
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# ==============================================================================
+# OS / System Files
+# ==============================================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
