@@ -261,6 +261,7 @@ private fun TagFilterBar(
                 Text(
                     text = "すべて",
                     fontSize = 13.sp,
+                    lineHeight = 16.sp,
                     fontWeight = if (selectedTag == null) FontWeight.Bold else FontWeight.Normal,
                 )
             },
@@ -287,6 +288,7 @@ private fun TagFilterBar(
                     Text(
                         text = tag.label,
                         fontSize = 13.sp,
+                        lineHeight = 16.sp,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                     )
                 },
@@ -423,6 +425,7 @@ private fun StatusLegendDot(
         Text(
             text = label,
             fontSize = 11.sp,
+            lineHeight = 14.sp,
             color = KosodateColors.TextSecondary,
         )
     }
@@ -515,9 +518,10 @@ private fun CalendarDayCell(
                 Text(
                     text = "${eventCount}件",
                     fontSize = 10.sp,
+                    lineHeight = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = if (isSelected) KosodateColors.OnPrimary else KosodateColors.TextSecondary,
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp),
+                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
                 )
             }
         } else {
@@ -652,6 +656,7 @@ private fun CalendarEventCard(
                     Text(
                         text = formatTimeRange(event.startTime, event.endTime),
                         fontSize = 13.sp,
+                        lineHeight = 16.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = KosodateColors.Primary,
                     )
@@ -679,6 +684,7 @@ private fun CalendarEventCard(
                                 text = statusStyle.label,
                                 color = statusStyle.textColor,
                                 fontSize = 12.sp,
+                                lineHeight = 15.sp,
                                 fontWeight = FontWeight.Bold,
                             )
                         }
@@ -714,6 +720,7 @@ private fun CalendarEventCard(
                 Text(
                     text = event.venueName,
                     fontSize = 13.sp,
+                    lineHeight = 16.sp,
                     color = KosodateColors.TextSecondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -734,13 +741,15 @@ private fun CalendarEventCard(
                         Surface(
                             color = KosodateColors.ChildBadgeBg,
                             shape = RoundedCornerShape(6.dp),
+                            modifier = Modifier.align(Alignment.CenterVertically),
                         ) {
                             Text(
                                 text = "[$childLabel]",
                                 color = KosodateColors.ChildBadgeText,
                                 fontSize = 11.sp,
+                                lineHeight = 14.sp,
                                 fontWeight = FontWeight.Bold,
-                                modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                             )
                         }
                     }
@@ -750,13 +759,15 @@ private fun CalendarEventCard(
                     Surface(
                         color = KosodateColors.AmbiguousAgeBadgeBg,
                         shape = RoundedCornerShape(6.dp),
+                        modifier = Modifier.align(Alignment.CenterVertically),
                     ) {
                         Text(
                             text = "[年齢指定なし]",
                             color = KosodateColors.AmbiguousAgeBadgeText,
                             fontSize = 11.sp,
+                            lineHeight = 14.sp,
                             fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                         )
                     }
                 }
@@ -767,11 +778,12 @@ private fun CalendarEventCard(
                     Surface(
                         color = tagStyle.containerColor,
                         shape = RoundedCornerShape(6.dp),
+                        modifier = Modifier.align(Alignment.CenterVertically),
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(3.dp),
-                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                         ) {
                             Icon(
                                 imageVector = tagStyle.icon,
@@ -783,6 +795,7 @@ private fun CalendarEventCard(
                                 text = tag.label,
                                 color = tagStyle.accentColor,
                                 fontSize = 11.sp,
+                                lineHeight = 14.sp,
                                 fontWeight = FontWeight.Bold,
                             )
                         }

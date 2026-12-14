@@ -256,6 +256,7 @@ fun ChildAndSettingsScreen(
                             Text(
                                 text = "子どもを追加（初期名: $nextDefault）",
                                 fontSize = 14.sp,
+                                lineHeight = 18.sp,
                                 fontWeight = FontWeight.Bold,
                             )
                         }
@@ -510,6 +511,7 @@ fun ChildAndSettingsScreen(
                             Text(
                                 text = formattedTime,
                                 fontSize = 16.sp,
+                                lineHeight = 20.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = KosodateColors.TextPrimary,
                             )
@@ -526,6 +528,7 @@ fun ChildAndSettingsScreen(
                                 Text(
                                     text = "選択する",
                                     fontSize = 13.sp,
+                                    lineHeight = 16.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     color = KosodateColors.Primary,
                                 )
@@ -579,6 +582,7 @@ fun ChildAndSettingsScreen(
                             Text(
                                 text = "オープンソースライセンス",
                                 fontSize = 14.sp,
+                                lineHeight = 18.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = KosodateColors.TextPrimary,
                             )
@@ -639,14 +643,16 @@ private fun RegisteredChildRow(
                             text = "[${child.label}]",
                             color = KosodateColors.ChildBadgeText,
                             fontSize = 13.sp,
+                            lineHeight = 16.sp,
                             fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                         )
                     }
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = ageText,
                         fontSize = 14.sp,
+                        lineHeight = 18.sp,
                         fontWeight = FontWeight.Bold,
                         color = KosodateColors.TextPrimary,
                     )
@@ -768,6 +774,7 @@ private fun ChildProfileEditorForm(
                 Text(
                     text = formatJapaneseDate(birthDate),
                     fontSize = 15.sp,
+                    lineHeight = 19.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = KosodateColors.TextPrimary,
                 )
@@ -784,6 +791,7 @@ private fun ChildProfileEditorForm(
                     Text(
                         text = "選択する",
                         fontSize = 13.sp,
+                        lineHeight = 16.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = KosodateColors.Primary,
                     )
@@ -805,6 +813,7 @@ private fun ChildProfileEditorForm(
                     Text(
                         text = validationMessage,
                         fontSize = 12.sp,
+                        lineHeight = 16.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = KosodateColors.SundayRed,
                     )

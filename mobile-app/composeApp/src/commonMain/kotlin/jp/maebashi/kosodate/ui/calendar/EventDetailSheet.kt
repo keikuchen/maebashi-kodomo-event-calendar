@@ -104,11 +104,13 @@ fun EventDetailSheet(
                 Surface(
                     color = reservationBg,
                     shape = RoundedCornerShape(8.dp),
+                    modifier = Modifier.align(Alignment.CenterVertically),
                 ) {
                     Text(
                         text = reservationText,
                         color = reservationTextColor,
                         fontSize = 12.sp,
+                        lineHeight = 15.sp,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                     )
@@ -119,6 +121,7 @@ fun EventDetailSheet(
                     Surface(
                         color = style.containerColor,
                         shape = RoundedCornerShape(8.dp),
+                        modifier = Modifier.align(Alignment.CenterVertically),
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -135,6 +138,7 @@ fun EventDetailSheet(
                                 text = tag.label,
                                 color = style.accentColor,
                                 fontSize = 12.sp,
+                                lineHeight = 15.sp,
                                 fontWeight = FontWeight.Bold,
                             )
                         }
@@ -197,13 +201,15 @@ fun EventDetailSheet(
                                 Surface(
                                     color = KosodateColors.ChildBadgeBg,
                                     shape = RoundedCornerShape(6.dp),
+                                    modifier = Modifier.align(Alignment.CenterVertically),
                                 ) {
                                     Text(
                                         text = "対象: [$childLabel]",
                                         color = KosodateColors.ChildBadgeText,
                                         fontSize = 12.sp,
+                                        lineHeight = 15.sp,
                                         fontWeight = FontWeight.Bold,
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                                     )
                                 }
                             }
@@ -212,13 +218,15 @@ fun EventDetailSheet(
                             Surface(
                                 color = KosodateColors.AmbiguousAgeBadgeBg,
                                 shape = RoundedCornerShape(6.dp),
+                                modifier = Modifier.align(Alignment.CenterVertically),
                             ) {
                                 Text(
                                     text = "[年齢指定なし]",
                                     color = KosodateColors.AmbiguousAgeBadgeText,
                                     fontSize = 12.sp,
+                                    lineHeight = 15.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                                 )
                             }
                         }
@@ -297,6 +305,7 @@ fun EventDetailSheet(
                             Text(
                                 text = style.label,
                                 fontSize = 13.sp,
+                                lineHeight = 16.sp,
                                 maxLines = 1,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                             )
@@ -336,6 +345,7 @@ fun EventDetailSheet(
                 Text(
                     text = "イベント主催者のページを開く（外部サイト）",
                     fontSize = 14.sp,
+                    lineHeight = 18.sp,
                     fontWeight = FontWeight.Bold,
                 )
             }
@@ -369,6 +379,7 @@ fun EventDetailSheet(
                         Text(
                             text = "$mediaLabel を開く",
                             fontSize = 13.sp,
+                            lineHeight = 17.sp,
                             color = KosodateColors.Primary,
                         )
                     }
@@ -410,19 +421,21 @@ private fun DetailRow(
             contentDescription = null,
             tint = KosodateColors.TextSecondary,
             modifier = Modifier
-                .padding(top = 2.dp)
+                .padding(top = 1.dp)
                 .size(16.dp),
         )
         Spacer(modifier = Modifier.width(6.dp))
         Text(
             text = "$label：",
             fontSize = 13.sp,
+            lineHeight = 18.sp,
             fontWeight = FontWeight.SemiBold,
             color = KosodateColors.TextSecondary,
         )
         Text(
             text = value,
             fontSize = 13.sp,
+            lineHeight = 18.sp,
             color = KosodateColors.TextPrimary,
             fontWeight = FontWeight.Medium,
             modifier = Modifier.weight(1f),

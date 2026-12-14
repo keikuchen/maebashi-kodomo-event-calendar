@@ -10,10 +10,12 @@ import androidx.compose.material.icons.rounded.Forum
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.LineHeightStyle
 import jp.maebashi.kosodate.domain.model.EventTag
 import jp.maebashi.kosodate.domain.model.ParticipationStatus
 
@@ -158,12 +160,38 @@ private val LightColorScheme = lightColorScheme(
     onSurfaceVariant = KosodateColors.TextSecondary,
 )
 
+private val CenteredLineHeightStyle = LineHeightStyle(
+    alignment = LineHeightStyle.Alignment.Center,
+    trim = LineHeightStyle.Trim.Both,
+)
+
+private val DefaultTypography = Typography()
+
+private val KosodateTypography = Typography(
+    displayLarge = DefaultTypography.displayLarge.copy(lineHeightStyle = CenteredLineHeightStyle),
+    displayMedium = DefaultTypography.displayMedium.copy(lineHeightStyle = CenteredLineHeightStyle),
+    displaySmall = DefaultTypography.displaySmall.copy(lineHeightStyle = CenteredLineHeightStyle),
+    headlineLarge = DefaultTypography.headlineLarge.copy(lineHeightStyle = CenteredLineHeightStyle),
+    headlineMedium = DefaultTypography.headlineMedium.copy(lineHeightStyle = CenteredLineHeightStyle),
+    headlineSmall = DefaultTypography.headlineSmall.copy(lineHeightStyle = CenteredLineHeightStyle),
+    titleLarge = DefaultTypography.titleLarge.copy(lineHeightStyle = CenteredLineHeightStyle),
+    titleMedium = DefaultTypography.titleMedium.copy(lineHeightStyle = CenteredLineHeightStyle),
+    titleSmall = DefaultTypography.titleSmall.copy(lineHeightStyle = CenteredLineHeightStyle),
+    bodyLarge = DefaultTypography.bodyLarge.copy(lineHeightStyle = CenteredLineHeightStyle),
+    bodyMedium = DefaultTypography.bodyMedium.copy(lineHeightStyle = CenteredLineHeightStyle),
+    bodySmall = DefaultTypography.bodySmall.copy(lineHeightStyle = CenteredLineHeightStyle),
+    labelLarge = DefaultTypography.labelLarge.copy(lineHeightStyle = CenteredLineHeightStyle),
+    labelMedium = DefaultTypography.labelMedium.copy(lineHeightStyle = CenteredLineHeightStyle),
+    labelSmall = DefaultTypography.labelSmall.copy(lineHeightStyle = CenteredLineHeightStyle),
+)
+
 @Composable
 fun KosodateTheme(
     content: @Composable () -> Unit,
 ) {
     MaterialTheme(
         colorScheme = LightColorScheme,
+        typography = KosodateTypography,
         content = content,
     )
 }
