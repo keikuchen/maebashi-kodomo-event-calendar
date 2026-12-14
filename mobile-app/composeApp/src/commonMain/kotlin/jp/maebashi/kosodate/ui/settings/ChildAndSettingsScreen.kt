@@ -703,7 +703,9 @@ private fun ChildProfileEditorForm(
                 .padding(14.dp)
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(32.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -716,9 +718,13 @@ private fun ChildProfileEditorForm(
                 )
 
                 if (isEditingExisting && onDelete != null) {
-                    TextButton(
-                        onClick = onDelete,
-                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                    Row(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(6.dp))
+                            .clickable(onClick = onDelete)
+                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.Delete,
@@ -726,7 +732,6 @@ private fun ChildProfileEditorForm(
                             tint = KosodateColors.SundayRed,
                             modifier = Modifier.size(16.dp),
                         )
-                        Spacer(modifier = Modifier.width(4.dp))
                         Text(
                             text = "削除",
                             fontSize = 13.sp,
