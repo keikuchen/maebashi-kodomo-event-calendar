@@ -1,0 +1,60 @@
+name: Crawl Maebashi Childcare Events
+
+on:
+  schedule:
+    # 毎日 JST 08:00 (UTC 23:00) および JST 18:00 (UTC 09:00) に実行
+    - cron: "0 23 * * *"
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crawl-maebashi-events
+  cancel-in-progress: false
+
+jobs:
+  crawl-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run crawler unit tests
+        run: python3 -m unittest discover -s crawler/tests -v
+
+      - name: Crawl live Maebashi event sources
+        env:
+          PYTHONPATH: crawler
+        run: python3 -m src.export_events --output data/events.json
+
+      - name: Commit and push updated events.json if events changed
+        run: |
+          python3 - <<'EOF'
+          import json, subprocess, sys
+          try:
+              prev_raw = subprocess.check_output(["git", "show", "HEAD:data/events.json"], text=True)
+              prev_events = json.loads(prev_raw).get("events", [])
+          except Exception:
+              prev_events = None
+          with open("data/events.json", "r", encoding="utf-8") as f:
+              curr_events = json.load(f).get("events", [])
+          if prev_events == curr_events:
+              print("No changes in event entries; skipping commit.")
+              subprocess.check_call(["git", "checkout", "--", "data/events.json"])
+          else:
+              print(f"Detected event changes: {len(curr_events)} events.")
+          EOF
+          if [ -n "$(git status --porcelain data/events.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/events.json
+            git commit -m "chore(data): update Maebashi childcare events"
+            git push
+          fi
