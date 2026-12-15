@@ -142,3 +142,15 @@ sealed interface EventSyncState {
     data class Loaded(val generatedAt: String? = null) : EventSyncState
     data class Error(val message: String) : EventSyncState
 }
+
+/**
+ * イベントデータの取得先モード（Release ビルドでは常に [PRODUCTION] 固定）
+ */
+enum class EventDataSourceMode {
+    /** 本番配信データ（`data` ブランチ） */
+    PRODUCTION,
+    /** 開発・検証データ（`data-dev` ブランチ、Debug限定） */
+    DEV_BRANCH,
+    /** テスト用シードデータ（Debug限定） */
+    SEED,
+}

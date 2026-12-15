@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import jp.maebashi.kosodate.domain.model.CalendarEventItem
 import jp.maebashi.kosodate.domain.model.ChildProfile
+import jp.maebashi.kosodate.domain.model.EventDataSourceMode
 import jp.maebashi.kosodate.domain.model.EventSyncState
 import jp.maebashi.kosodate.domain.model.EventTag
 import jp.maebashi.kosodate.domain.model.ParticipationStatus
@@ -42,8 +43,8 @@ data class KosodateUiState(
     val selectedEventForSheet: CalendarEventItem? = null,
     val validationMessage: String? = null,
     val syncState: EventSyncState = EventSyncState.Idle,
-    val isDebugSeedModeAvailable: Boolean = false,
-    val isUsingDebugSeedData: Boolean = false,
+    val isDebugMenuAvailable: Boolean = false,
+    val dataSourceMode: EventDataSourceMode = EventDataSourceMode.PRODUCTION,
 ) {
     val isLoading: Boolean
         get() = syncState is EventSyncState.Loading
@@ -112,9 +113,9 @@ class KosodateViewModel(
 
     private val syncAndDebugFlow = combine(
         repository.syncStateFlow,
-        repository.isUsingDebugSeedDataFlow,
-    ) { syncState, isUsingDebugSeed ->
-        syncState to isUsingDebugSeed
+        repository.dataSourceModeFlow,
+    ) { syncState, dataSourceMode ->
+        syncState to dataSourceMode
     }
 
     val uiState: StateFlow<KosodateUiState> = combine(
@@ -123,7 +124,7 @@ class KosodateViewModel(
         repository.settingsFlow,
         monthlyEventsFlow,
         syncAndDebugFlow,
-    ) { control, children, settings, monthlyEvents, (syncState, isUsingDebugSeed) ->
+    ) { control, children, settings, monthlyEvents, (syncState, dataSourceMode) ->
         val sheetEvent = control.selectedEventIdForSheet?.let { targetId ->
             monthlyEvents.firstOrNull { it.event.id == targetId }
         }
@@ -139,8 +140,8 @@ class KosodateViewModel(
             selectedEventForSheet = sheetEvent,
             validationMessage = control.validationMessage,
             syncState = syncState,
-            isDebugSeedModeAvailable = repository.isDebugSeedModeAvailable,
-            isUsingDebugSeedData = isUsingDebugSeed,
+            isDebugMenuAvailable = repository.isDebugMenuAvailable,
+            dataSourceMode = dataSourceMode,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -150,12 +151,12 @@ class KosodateViewModel(
             currentYear = today.year,
             currentMonth = today.monthNumber,
             selectedDate = today,
-            isDebugSeedModeAvailable = repository.isDebugSeedModeAvailable,
+            isDebugMenuAvailable = repository.isDebugMenuAvailable,
         ),
     )
 
     /**
-     * リモートから最新の実イベントデータを再取得する
+     * 現在のデータ取得先から最新イベントデータを再取得する
      */
     fun refreshEvents() {
         viewModelScope.launch {
@@ -164,11 +165,11 @@ class KosodateViewModel(
     }
 
     /**
-     * Debug ビルド限定でテスト用シードデータ表示を ON/OFF 切り替える（Release では常に無視）
+     * Debug ビルド限定でデータ取得先（本番 / data-dev / シード）を切り替える（Release では常に無視）
      */
-    fun setUseDebugSeedData(enabled: Boolean) {
+    fun setDataSourceMode(mode: EventDataSourceMode) {
         viewModelScope.launch {
-            repository.setUseDebugSeedData(enabled)
+            repository.setDataSourceMode(mode)
         }
     }
 

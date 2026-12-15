@@ -23,6 +23,11 @@ fun MainViewController(
         KosodateRepositoryImpl(
             notificationScheduler = notificationScheduler,
             remoteDataSource = KtorEventRemoteDataSource(),
+            devRemoteDataSource = if (enableDebugSeedMenu) {
+                KtorEventRemoteDataSource(feedUrl = KtorEventRemoteDataSource.DEV_EVENTS_FEED_URL)
+            } else {
+                null
+            },
             debugSeedProvider = if (enableDebugSeedMenu) {
                 { today -> MaebashiSeedDataSource.getSeedEvents(today) }
             } else {

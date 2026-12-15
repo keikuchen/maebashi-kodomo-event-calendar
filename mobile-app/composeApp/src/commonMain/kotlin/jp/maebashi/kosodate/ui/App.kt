@@ -83,7 +83,7 @@ fun MaebashiKosodateApp(
                         onToggleIncludeAmbiguousAge = viewModel::setIncludeAmbiguousAge,
                         onTogglePushEnabled = viewModel::setPushEnabled,
                         onUpdateNotificationTime = viewModel::updateNotificationTime,
-                        onToggleDebugSeedData = viewModel::setUseDebugSeedData,
+                        onSelectDataSourceMode = viewModel::setDataSourceMode,
                     )
                 }
             }

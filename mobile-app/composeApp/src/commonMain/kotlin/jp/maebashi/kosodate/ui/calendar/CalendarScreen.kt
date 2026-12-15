@@ -31,6 +31,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.rounded.Refresh
@@ -60,6 +61,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import jp.maebashi.kosodate.domain.model.CalendarEventItem
+import jp.maebashi.kosodate.domain.model.EventDataSourceMode
 import jp.maebashi.kosodate.domain.model.EventTag
 import jp.maebashi.kosodate.domain.model.ParticipationStatus
 import jp.maebashi.kosodate.ui.theme.KosodateColors
@@ -147,9 +149,18 @@ fun CalendarScreen(
             onSelectTag = onSelectTag,
         )
 
-        if (uiState.isUsingDebugSeedData) {
+        if (uiState.dataSourceMode != EventDataSourceMode.PRODUCTION) {
+            val isSeed = uiState.dataSourceMode == EventDataSourceMode.SEED
+            val bannerBg = if (isSeed) KosodateColors.SecondaryContainer else KosodateColors.PrimaryContainer
+            val bannerFg = if (isSeed) KosodateColors.OnSecondaryContainer else KosodateColors.OnPrimaryContainer
+            val bannerIcon = if (isSeed) Icons.Rounded.WarningAmber else Icons.Outlined.Code
+            val bannerText = if (isSeed) {
+                "テスト用シードデータを表示中（実データではありません）"
+            } else {
+                "検証データ（data-dev）を表示中"
+            }
             Surface(
-                color = KosodateColors.SecondaryContainer,
+                color = bannerBg,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Row(
@@ -160,17 +171,17 @@ fun CalendarScreen(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.WarningAmber,
+                        imageVector = bannerIcon,
                         contentDescription = null,
-                        tint = KosodateColors.OnSecondaryContainer,
+                        tint = bannerFg,
                         modifier = Modifier.size(15.dp),
                     )
                     Text(
-                        text = "テスト用シードデータを表示中（実データではありません）",
+                        text = bannerText,
                         fontSize = 12.sp,
                         lineHeight = 16.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = KosodateColors.OnSecondaryContainer,
+                        color = bannerFg,
                     )
                 }
             }

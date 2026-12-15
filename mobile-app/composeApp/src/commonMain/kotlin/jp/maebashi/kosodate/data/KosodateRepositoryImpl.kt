@@ -3,6 +3,7 @@ package jp.maebashi.kosodate.data
 import jp.maebashi.kosodate.domain.model.CalendarEventItem
 import jp.maebashi.kosodate.domain.model.ChildEvent
 import jp.maebashi.kosodate.domain.model.ChildProfile
+import jp.maebashi.kosodate.domain.model.EventDataSourceMode
 import jp.maebashi.kosodate.domain.model.EventSyncState
 import jp.maebashi.kosodate.domain.model.EventTag
 import jp.maebashi.kosodate.domain.model.ParticipationStatus
@@ -52,6 +53,7 @@ object NoOpNotificationScheduler : LocalNotificationScheduler {
 class KosodateRepositoryImpl(
     private val notificationScheduler: LocalNotificationScheduler = NoOpNotificationScheduler,
     private val remoteDataSource: EventRemoteDataSource? = null,
+    private val devRemoteDataSource: EventRemoteDataSource? = null,
     private val debugSeedProvider: ((LocalDate) -> List<ChildEvent>)? = null,
     initialEvents: List<ChildEvent> = emptyList(),
     initialChildren: List<ChildProfile> = emptyList(),
@@ -62,14 +64,11 @@ class KosodateRepositoryImpl(
     },
 ) : KosodateRepository {
 
-    override val isDebugSeedModeAvailable: Boolean = debugSeedProvider != null
+    override val isDebugMenuAvailable: Boolean =
+        devRemoteDataSource != null || debugSeedProvider != null
 
-    private val _isUsingDebugSeedDataFlow = MutableStateFlow(false)
-    override val isUsingDebugSeedDataFlow: StateFlow<Boolean> = _isUsingDebugSeedDataFlow.asStateFlow()
-
-    private var cachedLiveEvents: List<ChildEvent> = initialEvents
-    private var cachedLiveSyncState: EventSyncState =
-        if (initialEvents.isNotEmpty()) EventSyncState.Loaded() else EventSyncState.Idle
+    private val _dataSourceModeFlow = MutableStateFlow(EventDataSourceMode.PRODUCTION)
+    override val dataSourceModeFlow: StateFlow<EventDataSourceMode> = _dataSourceModeFlow.asStateFlow()
 
     private val _childrenFlow = MutableStateFlow(
         initialChildren.sortedWith(compareBy<ChildProfile> { it.sortOrder }.thenBy { it.id })
@@ -85,63 +84,70 @@ class KosodateRepositoryImpl(
     private val _allEventsFlow = MutableStateFlow(initialEvents)
     override val allEventsFlow: StateFlow<List<ChildEvent>> = _allEventsFlow.asStateFlow()
 
-    private val _syncStateFlow = MutableStateFlow<EventSyncState>(cachedLiveSyncState)
+    private val _syncStateFlow = MutableStateFlow<EventSyncState>(
+        if (initialEvents.isNotEmpty()) EventSyncState.Loaded() else EventSyncState.Idle
+    )
     override val syncStateFlow: StateFlow<EventSyncState> = _syncStateFlow.asStateFlow()
 
     override suspend fun refreshEvents() {
-        if (_isUsingDebugSeedDataFlow.value) {
-            // テスト用シードデータ表示中はシードを現在日付で再評価する
-            val seedProvider = debugSeedProvider ?: return
-            _allEventsFlow.value = seedProvider(todayProvider())
-            _syncStateFlow.value = EventSyncState.Loaded(generatedAt = "Debug Seed")
-            resyncActiveNotifications(today = todayProvider())
-            return
+        val currentMode = _dataSourceModeFlow.value
+        when (currentMode) {
+            EventDataSourceMode.SEED -> {
+                val seedProvider = debugSeedProvider ?: return
+                _allEventsFlow.value = seedProvider(todayProvider())
+                _syncStateFlow.value = EventSyncState.Loaded(generatedAt = "Debug Seed")
+                resyncActiveNotifications(today = todayProvider())
+            }
+            EventDataSourceMode.PRODUCTION -> {
+                val dataSource = remoteDataSource ?: return
+                fetchFromRemote(expectedMode = EventDataSourceMode.PRODUCTION, dataSource = dataSource)
+            }
+            EventDataSourceMode.DEV_BRANCH -> {
+                val dataSource = devRemoteDataSource ?: return
+                fetchFromRemote(expectedMode = EventDataSourceMode.DEV_BRANCH, dataSource = dataSource)
+            }
         }
+    }
 
-        val dataSource = remoteDataSource ?: return
+    private suspend fun fetchFromRemote(
+        expectedMode: EventDataSourceMode,
+        dataSource: EventRemoteDataSource,
+    ) {
         _syncStateFlow.value = EventSyncState.Loading
 
         dataSource.fetchEvents()
             .onSuccess { feed ->
-                cachedLiveEvents = feed.events
-                cachedLiveSyncState = EventSyncState.Loaded(generatedAt = feed.generatedAt)
-                if (!_isUsingDebugSeedDataFlow.value) {
+                if (_dataSourceModeFlow.value == expectedMode) {
                     _allEventsFlow.value = feed.events
-                    _syncStateFlow.value = cachedLiveSyncState
+                    _syncStateFlow.value = EventSyncState.Loaded(generatedAt = feed.generatedAt)
                     resyncActiveNotifications(today = todayProvider())
                 }
             }
             .onFailure {
                 // 【重要】取得失敗時にシードデータへフォールバックしない（嘘の情報を表示しないため）
-                val errorState = EventSyncState.Error(
-                    message = "イベント情報を取得できませんでした。通信環境を確認して再読み込みしてください。"
-                )
-                cachedLiveSyncState = errorState
-                if (!_isUsingDebugSeedDataFlow.value) {
-                    _syncStateFlow.value = errorState
+                if (_dataSourceModeFlow.value == expectedMode) {
+                    _syncStateFlow.value = EventSyncState.Error(
+                        message = "イベント情報を取得できませんでした。通信環境を確認して再読み込みしてください。"
+                    )
                 }
             }
     }
 
-    override suspend fun setUseDebugSeedData(enabled: Boolean) {
-        // Release ビルド（debugSeedProvider == null）では絶対にシードへ切り替えない
-        val seedProvider = debugSeedProvider ?: return
-        if (_isUsingDebugSeedDataFlow.value == enabled) return
-
-        _isUsingDebugSeedDataFlow.value = enabled
-        if (enabled) {
-            _allEventsFlow.value = seedProvider(todayProvider())
-            _syncStateFlow.value = EventSyncState.Loaded(generatedAt = "Debug Seed")
-            resyncActiveNotifications(today = todayProvider())
-        } else {
-            _allEventsFlow.value = cachedLiveEvents
-            _syncStateFlow.value = cachedLiveSyncState
-            if (cachedLiveEvents.isEmpty() && remoteDataSource != null) {
-                refreshEvents()
-            } else {
-                resyncActiveNotifications(today = todayProvider())
-            }
+    override suspend fun setDataSourceMode(mode: EventDataSourceMode) {
+        // Release ビルド（devRemoteDataSource == null && debugSeedProvider == null）では絶対に本番以外へ切り替えない
+        when (mode) {
+            EventDataSourceMode.DEV_BRANCH -> if (devRemoteDataSource == null) return
+            EventDataSourceMode.SEED -> if (debugSeedProvider == null) return
+            EventDataSourceMode.PRODUCTION -> Unit
         }
+        if (_dataSourceModeFlow.value == mode) return
+
+        _dataSourceModeFlow.value = mode
+        // モード切替時は別ソースの古いイベントが残らないようクリアしてから取得する
+        if (mode != EventDataSourceMode.SEED) {
+            _allEventsFlow.value = emptyList()
+        }
+        refreshEvents()
     }
 
     override fun observeFilteredEvents(

@@ -13,6 +13,7 @@ import jp.maebashi.kosodate.data.KtorEventRemoteDataSource
 import jp.maebashi.kosodate.platform.AndroidExternalUrlLauncher
 import jp.maebashi.kosodate.platform.AndroidLocalNotificationScheduler
 import jp.maebashi.kosodate.platform.provideAndroidDebugSeedProvider
+import jp.maebashi.kosodate.platform.provideAndroidDevRemoteDataSource
 import jp.maebashi.kosodate.ui.MaebashiKosodateApp
 
 /**
@@ -48,6 +49,7 @@ class MainActivity : ComponentActivity() {
                 KosodateRepositoryImpl(
                     notificationScheduler = notificationScheduler,
                     remoteDataSource = KtorEventRemoteDataSource(),
+                    devRemoteDataSource = provideAndroidDevRemoteDataSource(),
                     debugSeedProvider = provideAndroidDebugSeedProvider(),
                 )
             }

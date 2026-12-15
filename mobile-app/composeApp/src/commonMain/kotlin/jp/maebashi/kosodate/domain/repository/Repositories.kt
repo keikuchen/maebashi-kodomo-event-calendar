@@ -3,6 +3,7 @@ package jp.maebashi.kosodate.domain.repository
 import jp.maebashi.kosodate.domain.model.CalendarEventItem
 import jp.maebashi.kosodate.domain.model.ChildEvent
 import jp.maebashi.kosodate.domain.model.ChildProfile
+import jp.maebashi.kosodate.domain.model.EventDataSourceMode
 import jp.maebashi.kosodate.domain.model.EventSyncState
 import jp.maebashi.kosodate.domain.model.EventTag
 import jp.maebashi.kosodate.domain.model.ParticipationStatus
@@ -21,21 +22,21 @@ interface KosodateRepository {
     val syncStateFlow: Flow<EventSyncState>
 
     /**
-     * Debug ビルド限定の開発者メニュー（シードデータ切替）が利用可能かどうか。
-     * Release ビルドでは常に false となり、シードデータ経路は完全に遮断される。
+     * Debug ビルド限定の開発者メニュー（data-dev / シードデータ切替）が利用可能かどうか。
+     * Release ビルドでは常に false となり、検証・シード経路は完全に遮断される。
      */
-    val isDebugSeedModeAvailable: Boolean
-    val isUsingDebugSeedDataFlow: Flow<Boolean>
+    val isDebugMenuAvailable: Boolean
+    val dataSourceModeFlow: Flow<EventDataSourceMode>
 
     /**
-     * リモートから最新の実イベントデータを再取得する
+     * 現在のデータ取得先から最新イベントデータを再取得する
      */
     suspend fun refreshEvents()
 
     /**
-     * Debug ビルド限定でテスト用シードデータ表示を ON/OFF 切り替える（Release では常に無視）
+     * Debug ビルド限定でデータ取得先（本番 / data-dev / シード）を切り替える（Release では常に無視）
      */
-    suspend fun setUseDebugSeedData(enabled: Boolean)
+    suspend fun setDataSourceMode(mode: EventDataSourceMode)
 
     /**
      * 子どもの年齢設定・対象年齢不明確イベントON/OFF・タグフィルタを反映したイベント一覧ストリーム

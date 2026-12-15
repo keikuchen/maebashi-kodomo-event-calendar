@@ -6,6 +6,7 @@ import jp.maebashi.kosodate.data.KosodateRepositoryImpl
 import jp.maebashi.kosodate.data.MaebashiSeedDataSource
 import jp.maebashi.kosodate.domain.model.ChildEvent
 import jp.maebashi.kosodate.domain.model.ChildProfile
+import jp.maebashi.kosodate.domain.model.EventDataSourceMode
 import jp.maebashi.kosodate.domain.model.EventSyncState
 import jp.maebashi.kosodate.domain.model.EventTag
 import jp.maebashi.kosodate.domain.model.ParticipationStatus
@@ -442,84 +443,102 @@ class KosodateAppSpecTest {
     }
 
     // =========================================================================
-    // 仕様⑤: 本番 (Release) 構成でのシード完全遮断＆通信失敗時の非フォールバック
+    // 仕様⑤: 本番 (Release) 構成での検証データ・シード完全遮断＆通信失敗時の非フォールバック
     // =========================================================================
 
     @Test
-    fun spec5_releaseConfigNeverExposesSeedDataEvenOnNetworkFailure() = runTest {
+    fun spec5_releaseConfigNeverExposesDevOrSeedDataEvenOnNetworkFailure() = runTest {
         val failingRemote = object : EventRemoteDataSource {
             override suspend fun fetchEvents(): Result<EventsFeedResponse> =
                 Result.failure(RuntimeException("Network offline"))
         }
 
-        // Release 構成: debugSeedProvider = null
+        // Release 構成: devRemoteDataSource = null, debugSeedProvider = null
         val releaseRepo = KosodateRepositoryImpl(
             remoteDataSource = failingRemote,
+            devRemoteDataSource = null,
             debugSeedProvider = null,
             todayProvider = { testToday },
         )
 
-        assertFalse(releaseRepo.isDebugSeedModeAvailable)
-        assertFalse(releaseRepo.isUsingDebugSeedDataFlow.first())
+        assertFalse(releaseRepo.isDebugMenuAvailable)
+        assertEquals(EventDataSourceMode.PRODUCTION, releaseRepo.dataSourceModeFlow.first())
 
         // 通信失敗時もシードデータへフォールバックせず、空一覧＆Error状態になること
         releaseRepo.refreshEvents()
         assertTrue(releaseRepo.allEventsFlow.first().isEmpty())
         assertTrue(releaseRepo.syncStateFlow.first() is EventSyncState.Error)
 
-        // Release 構成で setUseDebugSeedData(true) を呼んでも完全に無視されること
-        releaseRepo.setUseDebugSeedData(true)
-        assertFalse(releaseRepo.isUsingDebugSeedDataFlow.first())
+        // Release 構成で DEV_BRANCH / SEED を指定しても完全に無視されること
+        releaseRepo.setDataSourceMode(EventDataSourceMode.DEV_BRANCH)
+        assertEquals(EventDataSourceMode.PRODUCTION, releaseRepo.dataSourceModeFlow.first())
+        assertTrue(releaseRepo.allEventsFlow.first().isEmpty())
+
+        releaseRepo.setDataSourceMode(EventDataSourceMode.SEED)
+        assertEquals(EventDataSourceMode.PRODUCTION, releaseRepo.dataSourceModeFlow.first())
         assertTrue(releaseRepo.allEventsFlow.first().isEmpty())
     }
 
     // =========================================================================
-    // 仕様⑥: Debug 構成ではデフォルト実データ、1タップ切替でシード⇄実データ切替可能
+    // 仕様⑥: Debug 構成ではデフォルト本番、切替で data ⇄ data-dev ⇄ シードへ安全切替
     // =========================================================================
 
     @Test
-    fun spec6_debugConfigDefaultsToLiveAndTogglesSeedCleanly() = runTest {
-        val liveEvent = ChildEvent(
-            id = "live_real_event_1",
-            dedupKey = "live:2026-11-15:実イベント",
-            title = "前橋市 実在イベント",
+    fun spec6_debugConfigDefaultsToProdAndSwitchesDevAndSeedCleanly() = runTest {
+        val prodEvent = ChildEvent(
+            id = "prod_real_event_1",
+            dedupKey = "prod:2026-11-15:本番イベント",
+            title = "前橋市 本番実イベント",
             eventDate = testToday,
             venueName = "前橋市子育てひろば",
             tags = listOf(EventTag.TALK),
             primarySourceUrl = "https://kosodate-hiroba.jp/",
         )
-        val liveRemote = object : EventRemoteDataSource {
+        val devEvent = ChildEvent(
+            id = "dev_real_event_1",
+            dedupKey = "dev:2026-11-15:検証イベント",
+            title = "前橋市 data-dev 検証イベント",
+            eventDate = testToday,
+            venueName = "前橋中央イベント広場",
+            tags = listOf(EventTag.MOVE),
+            primarySourceUrl = "https://www.igoo.info/events/event/7770/",
+        )
+        val prodRemote = object : EventRemoteDataSource {
             override suspend fun fetchEvents(): Result<EventsFeedResponse> =
-                Result.success(
-                    EventsFeedResponse(
-                        generatedAt = "2026-11-15T08:00:00+09:00",
-                        events = listOf(liveEvent),
-                    )
-                )
+                Result.success(EventsFeedResponse(generatedAt = "prod", events = listOf(prodEvent)))
+        }
+        val devRemote = object : EventRemoteDataSource {
+            override suspend fun fetchEvents(): Result<EventsFeedResponse> =
+                Result.success(EventsFeedResponse(generatedAt = "dev", events = listOf(devEvent)))
         }
 
         val debugRepo = KosodateRepositoryImpl(
-            remoteDataSource = liveRemote,
+            remoteDataSource = prodRemote,
+            devRemoteDataSource = devRemote,
             debugSeedProvider = { today -> MaebashiSeedDataSource.getSeedEvents(today) },
             todayProvider = { testToday },
         )
 
-        assertTrue(debugRepo.isDebugSeedModeAvailable)
-        // Debug でもデフォルトは実データ（OFF）
-        assertFalse(debugRepo.isUsingDebugSeedDataFlow.first())
+        assertTrue(debugRepo.isDebugMenuAvailable)
+        assertEquals(EventDataSourceMode.PRODUCTION, debugRepo.dataSourceModeFlow.first())
 
         debugRepo.refreshEvents()
-        assertEquals(listOf(liveEvent), debugRepo.allEventsFlow.first())
+        assertEquals(listOf(prodEvent), debugRepo.allEventsFlow.first())
 
-        // 開発者メニューで ON → シードデータに切り替わる
-        debugRepo.setUseDebugSeedData(true)
-        assertTrue(debugRepo.isUsingDebugSeedDataFlow.first())
+        // 検証データ（data-dev）へ切替
+        debugRepo.setDataSourceMode(EventDataSourceMode.DEV_BRANCH)
+        assertEquals(EventDataSourceMode.DEV_BRANCH, debugRepo.dataSourceModeFlow.first())
+        assertEquals(listOf(devEvent), debugRepo.allEventsFlow.first())
+
+        // テスト用シードデータへ切替
+        debugRepo.setDataSourceMode(EventDataSourceMode.SEED)
+        assertEquals(EventDataSourceMode.SEED, debugRepo.dataSourceModeFlow.first())
         assertTrue(debugRepo.allEventsFlow.first().size > 1)
-        assertFalse(debugRepo.allEventsFlow.first().any { it.id == liveEvent.id })
+        assertFalse(debugRepo.allEventsFlow.first().any { it.id == prodEvent.id || it.id == devEvent.id })
 
-        // OFF に戻す → 実データに即戻る
-        debugRepo.setUseDebugSeedData(false)
-        assertFalse(debugRepo.isUsingDebugSeedDataFlow.first())
-        assertEquals(listOf(liveEvent), debugRepo.allEventsFlow.first())
+        // 本番データへ戻す
+        debugRepo.setDataSourceMode(EventDataSourceMode.PRODUCTION)
+        assertEquals(EventDataSourceMode.PRODUCTION, debugRepo.dataSourceModeFlow.first())
+        assertEquals(listOf(prodEvent), debugRepo.allEventsFlow.first())
     }
 }

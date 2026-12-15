@@ -45,6 +45,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
@@ -62,6 +64,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import jp.maebashi.kosodate.domain.model.ChildProfile
+import jp.maebashi.kosodate.domain.model.EventDataSourceMode
 import jp.maebashi.kosodate.platform.PlatformBirthDatePickerDialog
 import jp.maebashi.kosodate.platform.PlatformTimePickerDialog
 import jp.maebashi.kosodate.platform.rememberOpenOssLicensesAction
@@ -89,7 +92,7 @@ fun ChildAndSettingsScreen(
     onToggleIncludeAmbiguousAge: (Boolean) -> Unit,
     onTogglePushEnabled: (Boolean) -> Unit,
     onUpdateNotificationTime: (hour: Int, minute: Int) -> Unit,
-    onToggleDebugSeedData: (Boolean) -> Unit = {},
+    onSelectDataSourceMode: (EventDataSourceMode) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     var isEditorOpen by remember { mutableStateOf(false) }
@@ -608,8 +611,8 @@ fun ChildAndSettingsScreen(
                 }
             }
 
-            // 5. Debug ビルド限定：開発者メニュー（Release ビルドでは isDebugSeedModeAvailable が常に false）
-            if (uiState.isDebugSeedModeAvailable) {
+            // 5. Debug ビルド限定：開発者メニュー（Release ビルドでは isDebugMenuAvailable が常に false）
+            if (uiState.isDebugMenuAvailable) {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(containerColor = KosodateColors.Surface),
@@ -638,37 +641,77 @@ fun ChildAndSettingsScreen(
                                 color = KosodateColors.TextPrimary,
                             )
                         }
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = "データ取得先を切り替えられます（本番リリースビルドでは表示されません）。",
+                            fontSize = 12.sp,
+                            color = KosodateColors.TextSecondary,
+                            lineHeight = 17.sp,
+                        )
+                        Spacer(modifier = Modifier.height(10.dp))
 
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = "テスト用シードデータを使う",
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = KosodateColors.TextPrimary,
-                                )
-                                Spacer(modifier = Modifier.height(2.dp))
-                                Text(
-                                    text = "OFF（既定）は前橋市の実データを取得します。ONにすると端末の今日・明日基準のテスト用データへ切り替えます（本番リリースでは表示されません）。",
-                                    fontSize = 12.sp,
-                                    color = KosodateColors.TextSecondary,
-                                    lineHeight = 17.sp,
-                                )
+                        val options = listOf(
+                            Triple(
+                                EventDataSourceMode.PRODUCTION,
+                                "本番データ（data）",
+                                "通常運用の実データ（既定）",
+                            ),
+                            Triple(
+                                EventDataSourceMode.DEV_BRANCH,
+                                "検証データ（data-dev）",
+                                "開発ブランチで更新した実データの確認用",
+                            ),
+                            Triple(
+                                EventDataSourceMode.SEED,
+                                "テスト用シード",
+                                "端末の今日・明日基準のテスト用データ",
+                            ),
+                        )
+
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            options.forEach { (mode, title, subtitle) ->
+                                val selected = uiState.dataSourceMode == mode
+                                Surface(
+                                    color = if (selected) KosodateColors.PrimaryContainer else KosodateColors.Background,
+                                    shape = RoundedCornerShape(10.dp),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .clickable { onSelectDataSourceMode(mode) },
+                                ) {
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(horizontal = 10.dp, vertical = 8.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                    ) {
+                                        RadioButton(
+                                            selected = selected,
+                                            onClick = { onSelectDataSourceMode(mode) },
+                                            colors = RadioButtonDefaults.colors(
+                                                selectedColor = KosodateColors.Primary,
+                                                unselectedColor = KosodateColors.TextSecondary,
+                                            ),
+                                        )
+                                        Spacer(modifier = Modifier.width(6.dp))
+                                        Column(modifier = Modifier.weight(1f)) {
+                                            Text(
+                                                text = title,
+                                                fontSize = 14.sp,
+                                                lineHeight = 18.sp,
+                                                fontWeight = FontWeight.SemiBold,
+                                                color = KosodateColors.TextPrimary,
+                                            )
+                                            Text(
+                                                text = subtitle,
+                                                fontSize = 12.sp,
+                                                lineHeight = 16.sp,
+                                                color = KosodateColors.TextSecondary,
+                                            )
+                                        }
+                                    }
+                                }
                             }
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Switch(
-                                checked = uiState.isUsingDebugSeedData,
-                                onCheckedChange = onToggleDebugSeedData,
-                                colors = SwitchDefaults.colors(
-                                    checkedThumbColor = KosodateColors.OnSecondary,
-                                    checkedTrackColor = KosodateColors.Secondary,
-                                ),
-                            )
                         }
                     }
                 }
