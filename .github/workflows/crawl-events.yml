@@ -2,7 +2,8 @@ name: Crawl Maebashi Childcare Events
 
 on:
   schedule:
-    # 毎日 JST 08:00 (UTC 23:00) および JST 18:00 (UTC 09:00) に実行
+    # GitHub Actions の仕様上、schedule（定期実行）はデフォルトブランチ (main) でのみ実行される
+    # 毎日 JST 08:00 (UTC 23:00) および JST 18:00 (UTC 09:00) に本番 data ブランチを更新
     - cron: "0 23 * * *"
     - cron: "0 9 * * *"
   workflow_dispatch:
@@ -11,14 +12,16 @@ permissions:
   contents: write
 
 concurrency:
-  group: crawl-maebashi-events
+  group: crawl-maebashi-events-${{ github.ref == 'refs/heads/main' && 'data' || 'data-dev' }}
   cancel-in-progress: false
 
 jobs:
   crawl-and-publish:
     runs-on: ubuntu-latest
+    env:
+      TARGET_DATA_BRANCH: ${{ github.ref == 'refs/heads/main' && 'data' || 'data-dev' }}
     steps:
-      - name: Checkout repository
+      - name: Checkout code branch
         uses: actions/checkout@v4
 
       - name: Set up Python
@@ -32,29 +35,43 @@ jobs:
       - name: Crawl live Maebashi event sources
         env:
           PYTHONPATH: crawler
-        run: python3 -m src.export_events --output data/events.json
+        run: python3 -m src.export_events --output /tmp/events.json
 
-      - name: Commit and push updated events.json if events changed
+      - name: Publish events.json to target data branch
         run: |
-          python3 - <<'EOF'
-          import json, subprocess, sys
+          set -euo pipefail
+          DATA_DIR="/tmp/data-worktree"
+          rm -rf "$DATA_DIR"
+
+          if git ls-remote --exit-code --heads origin "$TARGET_DATA_BRANCH" >/dev/null 2>&1; then
+            git fetch origin "$TARGET_DATA_BRANCH":"refs/remotes/origin/$TARGET_DATA_BRANCH" --depth=1
+            git worktree add -B "$TARGET_DATA_BRANCH" "$DATA_DIR" "origin/$TARGET_DATA_BRANCH"
+          else
+            git worktree add --orphan -b "$TARGET_DATA_BRANCH" "$DATA_DIR"
+          fi
+
+          python3 - "$DATA_DIR/events.json" "/tmp/events.json" <<'EOF'
+          import json, shutil, sys
+          prev_path, next_path = sys.argv[1], sys.argv[2]
           try:
-              prev_raw = subprocess.check_output(["git", "show", "HEAD:data/events.json"], text=True)
-              prev_events = json.loads(prev_raw).get("events", [])
+              with open(prev_path, "r", encoding="utf-8") as f:
+                  prev_events = json.load(f).get("events", [])
           except Exception:
               prev_events = None
-          with open("data/events.json", "r", encoding="utf-8") as f:
+          with open(next_path, "r", encoding="utf-8") as f:
               curr_events = json.load(f).get("events", [])
           if prev_events == curr_events:
               print("No changes in event entries; skipping commit.")
-              subprocess.check_call(["git", "checkout", "--", "data/events.json"])
           else:
               print(f"Detected event changes: {len(curr_events)} events.")
+              shutil.copyfile(next_path, prev_path)
           EOF
-          if [ -n "$(git status --porcelain data/events.json)" ]; then
+
+          cd "$DATA_DIR"
+          if [ -n "$(git status --porcelain events.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/events.json
-            git commit -m "chore(data): update Maebashi childcare events"
-            git push
+            git add events.json
+            git commit -m "chore($TARGET_DATA_BRANCH): update Maebashi childcare events"
+            git push origin "$TARGET_DATA_BRANCH"
           fi
