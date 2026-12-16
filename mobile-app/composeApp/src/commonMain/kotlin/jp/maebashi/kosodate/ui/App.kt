@@ -12,6 +12,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import jp.maebashi.kosodate.domain.repository.ExternalUrlLauncher
 import jp.maebashi.kosodate.domain.repository.KosodateRepository
+import jp.maebashi.kosodate.platform.PlatformForegroundObserver
 import jp.maebashi.kosodate.platform.PlatformSwipeBackContainer
 import jp.maebashi.kosodate.ui.calendar.CalendarScreen
 import jp.maebashi.kosodate.ui.calendar.EventDetailSheet
@@ -35,6 +36,8 @@ fun MaebashiKosodateApp(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     var currentDestination by remember { mutableStateOf(AppDestination.CALENDAR) }
+
+    PlatformForegroundObserver(onForeground = viewModel::onAppForegrounded)
 
     KosodateTheme {
         Surface(
@@ -84,6 +87,7 @@ fun MaebashiKosodateApp(
                         onTogglePushEnabled = viewModel::setPushEnabled,
                         onUpdateNotificationTime = viewModel::updateNotificationTime,
                         onSelectDataSourceMode = viewModel::setDataSourceMode,
+                        onForceRefreshEvents = viewModel::refreshEvents,
                     )
                 }
             }

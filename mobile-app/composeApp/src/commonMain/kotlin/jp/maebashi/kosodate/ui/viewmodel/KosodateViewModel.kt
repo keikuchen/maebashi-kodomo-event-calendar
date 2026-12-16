@@ -73,6 +73,7 @@ data class KosodateUiState(
 }
 
 private data class CalendarFilterControlState(
+    val today: LocalDate,
     val currentYear: Int,
     val currentMonth: Int,
     val selectedDate: LocalDate,
@@ -85,14 +86,19 @@ private data class CalendarFilterControlState(
 class KosodateViewModel(
     private val repository: KosodateRepository,
     private val urlLauncher: ExternalUrlLauncher,
-    private val today: LocalDate = Clock.System.todayIn(TimeZone.of("Asia/Tokyo")),
+    private val todayProvider: () -> LocalDate = {
+        Clock.System.todayIn(TimeZone.of("Asia/Tokyo"))
+    },
 ) : ViewModel() {
+
+    private val initialToday: LocalDate = todayProvider()
 
     private val controlState = MutableStateFlow(
         CalendarFilterControlState(
-            currentYear = today.year,
-            currentMonth = today.monthNumber,
-            selectedDate = today,
+            today = initialToday,
+            currentYear = initialToday.year,
+            currentMonth = initialToday.monthNumber,
+            selectedDate = initialToday,
             selectedTag = null,
             selectedEventIdForSheet = null,
             validationMessage = null,
@@ -129,7 +135,7 @@ class KosodateViewModel(
             monthlyEvents.firstOrNull { it.event.id == targetId }
         }
         KosodateUiState(
-            today = today,
+            today = control.today,
             currentYear = control.currentYear,
             currentMonth = control.currentMonth,
             selectedDate = control.selectedDate,
@@ -147,20 +153,48 @@ class KosodateViewModel(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = KosodateUiState(
-            today = today,
-            currentYear = today.year,
-            currentMonth = today.monthNumber,
-            selectedDate = today,
+            today = initialToday,
+            currentYear = initialToday.year,
+            currentMonth = initialToday.monthNumber,
+            selectedDate = initialToday,
             isDebugMenuAvailable = repository.isDebugMenuAvailable,
         ),
     )
 
     /**
-     * 現在のデータ取得先から最新イベントデータを再取得する
+     * 現在のデータ取得先から最新イベントデータを強制再取得する（初回・エラー時再試行・開発者メニュー用）
      */
     fun refreshEvents() {
         viewModelScope.launch {
             repository.refreshEvents()
+        }
+    }
+
+    /**
+     * バックグラウンドからのフォアグラウンド復帰時に呼び出す。
+     * - 日付を跨いでいた場合は「今日」表示を最新日へ同期する
+     * - 前回取得から一定時間経過または定期更新時刻（JST 08:05 / 18:05）を跨いだ場合のみサイレント再取得する
+     */
+    fun onAppForegrounded() {
+        val latestToday = todayProvider()
+        controlState.update { current ->
+            if (latestToday == current.today) {
+                current
+            } else {
+                val wasOnOldToday = current.selectedDate == current.today
+                val wasOnOldTodayMonth =
+                    current.currentYear == current.today.year &&
+                        current.currentMonth == current.today.monthNumber
+                current.copy(
+                    today = latestToday,
+                    currentYear = if (wasOnOldToday && wasOnOldTodayMonth) latestToday.year else current.currentYear,
+                    currentMonth = if (wasOnOldToday && wasOnOldTodayMonth) latestToday.monthNumber else current.currentMonth,
+                    selectedDate = if (wasOnOldToday) latestToday else current.selectedDate,
+                )
+            }
+        }
+        viewModelScope.launch {
+            repository.refreshEventsIfStale()
         }
     }
 
@@ -181,8 +215,8 @@ class KosodateViewModel(
             if (current.currentYear == year && current.currentMonth == month) {
                 current
             } else {
-                val targetDate = if (year == today.year && month == today.monthNumber) {
-                    today
+                val targetDate = if (year == current.today.year && month == current.today.monthNumber) {
+                    current.today
                 } else {
                     LocalDate(year, month, 1)
                 }
@@ -281,7 +315,7 @@ class KosodateViewModel(
             repository.updateEventStatus(
                 eventId = eventId,
                 status = newStatus,
-                today = today,
+                today = controlState.value.today,
             )
         }
     }

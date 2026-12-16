@@ -34,7 +34,6 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -139,8 +138,6 @@ fun CalendarScreen(
         CalendarHeaderSection(
             year = displayedMonthStart.year,
             month = displayedMonthStart.monthNumber,
-            isLoading = uiState.isLoading,
-            onRefreshEvents = onRefreshEvents,
             onOpenSettings = onOpenSettings,
         )
 
@@ -303,8 +300,6 @@ fun CalendarScreen(
 private fun CalendarHeaderSection(
     year: Int,
     month: Int,
-    isLoading: Boolean,
-    onRefreshEvents: () -> Unit,
     onOpenSettings: () -> Unit,
 ) {
     Surface(
@@ -326,26 +321,14 @@ private fun CalendarHeaderSection(
                 color = KosodateColors.TextPrimary,
             )
 
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(
-                    onClick = onRefreshEvents,
-                    enabled = !isLoading,
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Refresh,
-                        contentDescription = "最新イベントを再読み込み",
-                        tint = if (isLoading) KosodateColors.TextSecondary else KosodateColors.TextPrimary,
-                    )
-                }
-                IconButton(
-                    onClick = onOpenSettings,
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Settings,
-                        contentDescription = "子ども・設定",
-                        tint = KosodateColors.TextPrimary,
-                    )
-                }
+            IconButton(
+                onClick = onOpenSettings,
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Settings,
+                    contentDescription = "設定",
+                    tint = KosodateColors.TextPrimary,
+                )
             }
         }
     }

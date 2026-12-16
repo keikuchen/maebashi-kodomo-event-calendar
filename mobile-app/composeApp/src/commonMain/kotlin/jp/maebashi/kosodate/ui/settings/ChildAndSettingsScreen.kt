@@ -33,6 +33,7 @@ import androidx.compose.material.icons.outlined.FilterAlt
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -93,6 +94,7 @@ fun ChildAndSettingsScreen(
     onTogglePushEnabled: (Boolean) -> Unit,
     onUpdateNotificationTime: (hour: Int, minute: Int) -> Unit,
     onSelectDataSourceMode: (EventDataSourceMode) -> Unit = {},
+    onForceRefreshEvents: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     var isEditorOpen by remember { mutableStateOf(false) }
@@ -712,6 +714,28 @@ fun ChildAndSettingsScreen(
                                     }
                                 }
                             }
+                        }
+
+                        Spacer(modifier = Modifier.height(10.dp))
+                        OutlinedButton(
+                            onClick = onForceRefreshEvents,
+                            enabled = !uiState.isLoading,
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(10.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Refresh,
+                                contentDescription = null,
+                                tint = KosodateColors.Primary,
+                                modifier = Modifier.size(16.dp),
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = if (uiState.isLoading) "取得中..." else "選択中のソースから今すぐ再取得",
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = KosodateColors.Primary,
+                            )
                         }
                     }
                 }

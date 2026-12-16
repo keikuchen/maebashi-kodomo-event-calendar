@@ -19,10 +19,14 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.datetime.Clock
+import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import kotlinx.datetime.todayIn
+import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.minutes
 
 /**
  * デフォルトのNo-op通知スケジューラ（テストやプレビュー用フォールバック）
@@ -60,8 +64,9 @@ class KosodateRepositoryImpl(
     initialSettings: UserSettings = UserSettings(),
     initialStatuses: Map<String, ParticipationStatus> = emptyMap(),
     private val todayProvider: () -> LocalDate = {
-        Clock.System.todayIn(TimeZone.of("Asia/Tokyo"))
+        Clock.System.todayIn(JST_TIME_ZONE)
     },
+    private val nowProvider: () -> Instant = { Clock.System.now() },
 ) : KosodateRepository {
 
     override val isDebugMenuAvailable: Boolean =
@@ -69,6 +74,9 @@ class KosodateRepositoryImpl(
 
     private val _dataSourceModeFlow = MutableStateFlow(EventDataSourceMode.PRODUCTION)
     override val dataSourceModeFlow: StateFlow<EventDataSourceMode> = _dataSourceModeFlow.asStateFlow()
+
+    private var lastSuccessFetchAt: Instant? = null
+    private var inFlightMode: EventDataSourceMode? = null
 
     private val _childrenFlow = MutableStateFlow(
         initialChildren.sortedWith(compareBy<ChildProfile> { it.sortOrder }.thenBy { it.id })
@@ -90,6 +98,27 @@ class KosodateRepositoryImpl(
     override val syncStateFlow: StateFlow<EventSyncState> = _syncStateFlow.asStateFlow()
 
     override suspend fun refreshEvents() {
+        performRefresh(silent = false)
+    }
+
+    override suspend fun refreshEventsIfStale() {
+        val currentMode = _dataSourceModeFlow.value
+        if (currentMode == EventDataSourceMode.SEED) {
+            performRefresh(silent = true)
+            return
+        }
+        if (inFlightMode == currentMode) return
+
+        val now = nowProvider()
+        val hasExistingEvents = _allEventsFlow.value.isNotEmpty()
+        if (hasExistingEvents && !isFeedStale(lastSuccessFetchAt, now)) {
+            return
+        }
+        // すでに表示中のデータがある場合は画面を消さず裏で静かに更新する
+        performRefresh(silent = hasExistingEvents)
+    }
+
+    private suspend fun performRefresh(silent: Boolean) {
         val currentMode = _dataSourceModeFlow.value
         when (currentMode) {
             EventDataSourceMode.SEED -> {
@@ -100,11 +129,19 @@ class KosodateRepositoryImpl(
             }
             EventDataSourceMode.PRODUCTION -> {
                 val dataSource = remoteDataSource ?: return
-                fetchFromRemote(expectedMode = EventDataSourceMode.PRODUCTION, dataSource = dataSource)
+                fetchFromRemote(
+                    expectedMode = EventDataSourceMode.PRODUCTION,
+                    dataSource = dataSource,
+                    silent = silent,
+                )
             }
             EventDataSourceMode.DEV_BRANCH -> {
                 val dataSource = devRemoteDataSource ?: return
-                fetchFromRemote(expectedMode = EventDataSourceMode.DEV_BRANCH, dataSource = dataSource)
+                fetchFromRemote(
+                    expectedMode = EventDataSourceMode.DEV_BRANCH,
+                    dataSource = dataSource,
+                    silent = silent,
+                )
             }
         }
     }
@@ -112,25 +149,40 @@ class KosodateRepositoryImpl(
     private suspend fun fetchFromRemote(
         expectedMode: EventDataSourceMode,
         dataSource: EventRemoteDataSource,
+        silent: Boolean,
     ) {
-        _syncStateFlow.value = EventSyncState.Loading
+        if (inFlightMode == expectedMode) return
+        inFlightMode = expectedMode
+        if (!silent) {
+            _syncStateFlow.value = EventSyncState.Loading
+        }
 
-        dataSource.fetchEvents()
-            .onSuccess { feed ->
-                if (_dataSourceModeFlow.value == expectedMode) {
-                    _allEventsFlow.value = feed.events
-                    _syncStateFlow.value = EventSyncState.Loaded(generatedAt = feed.generatedAt)
-                    resyncActiveNotifications(today = todayProvider())
+        try {
+            dataSource.fetchEvents()
+                .onSuccess { feed ->
+                    if (_dataSourceModeFlow.value == expectedMode) {
+                        lastSuccessFetchAt = nowProvider()
+                        _allEventsFlow.value = feed.events
+                        _syncStateFlow.value = EventSyncState.Loaded(generatedAt = feed.generatedAt)
+                        resyncActiveNotifications(today = todayProvider())
+                    }
                 }
-            }
-            .onFailure {
-                // 【重要】取得失敗時にシードデータへフォールバックしない（嘘の情報を表示しないため）
-                if (_dataSourceModeFlow.value == expectedMode) {
-                    _syncStateFlow.value = EventSyncState.Error(
-                        message = "イベント情報を取得できませんでした。通信環境を確認して再読み込みしてください。"
-                    )
+                .onFailure {
+                    // 【重要】
+                    // - 取得失敗時にシードデータへフォールバックしない（嘘の情報を表示しないため）
+                    // - すでに取得済みのデータがある場合は _allEventsFlow を消さず更新前のデータを画面に残す
+                    // - lastSuccessFetchAt を更新しないため、次回のフォアグラウンド復帰時に自動で再試行される
+                    if (_dataSourceModeFlow.value == expectedMode && !silent) {
+                        _syncStateFlow.value = EventSyncState.Error(
+                            message = "イベント情報を取得できませんでした。通信環境を確認して再読み込みしてください。"
+                        )
+                    }
                 }
+        } finally {
+            if (inFlightMode == expectedMode) {
+                inFlightMode = null
             }
+        }
     }
 
     override suspend fun setDataSourceMode(mode: EventDataSourceMode) {
@@ -143,6 +195,7 @@ class KosodateRepositoryImpl(
         if (_dataSourceModeFlow.value == mode) return
 
         _dataSourceModeFlow.value = mode
+        lastSuccessFetchAt = null
         // モード切替時は別ソースの古いイベントが残らないようクリアしてから取得する
         if (mode != EventDataSourceMode.SEED) {
             _allEventsFlow.value = emptyList()
@@ -310,5 +363,42 @@ class KosodateRepositoryImpl(
             settings = settings,
             today = today,
         )
+    }
+
+    companion object {
+        private val JST_TIME_ZONE = TimeZone.of("Asia/Tokyo")
+        private val AUTO_REFRESH_INTERVAL = 1.hours
+        private val MIN_SLOT_CROSS_COOLDOWN = 5.minutes
+        // GitHub Actions 定期配信（JST 08:00 / 18:00）完了を見込んだ自動鮮度チェック時刻
+        private val SCHEDULED_PUBLISH_SLOT_MINUTES = listOf(
+            8 * 60 + 5,   // JST 08:05
+            18 * 60 + 5,  // JST 18:05
+        )
+
+        /**
+         * 前回取得時刻 [lastFetchedAt] から現在時刻 [now] の間に自動再取得すべきかを判定する。
+         * - 未取得（null）または 1時間以上経過している場合: true
+         * - 最低クールダウン（5分）以上経過し、かつ JST 08:05 / 18:05 または日付を跨いだ場合: true
+         */
+        internal fun isFeedStale(lastFetchedAt: Instant?, now: Instant): Boolean {
+            if (lastFetchedAt == null) return true
+            val elapsed = now - lastFetchedAt
+            if (elapsed >= AUTO_REFRESH_INTERVAL) return true
+            if (elapsed < MIN_SLOT_CROSS_COOLDOWN) return false
+            return hasCrossedScheduledPublishSlot(lastFetchedAt, now)
+        }
+
+        private fun hasCrossedScheduledPublishSlot(lastFetchedAt: Instant, now: Instant): Boolean {
+            val lastJst = lastFetchedAt.toLocalDateTime(JST_TIME_ZONE)
+            val nowJst = now.toLocalDateTime(JST_TIME_ZONE)
+            if (nowJst.date > lastJst.date) return true
+            if (nowJst.date < lastJst.date) return false
+
+            val lastMin = lastJst.hour * 60 + lastJst.minute
+            val nowMin = nowJst.hour * 60 + nowJst.minute
+            return SCHEDULED_PUBLISH_SLOT_MINUTES.any { slot ->
+                lastMin < slot && nowMin >= slot
+            }
+        }
     }
 }

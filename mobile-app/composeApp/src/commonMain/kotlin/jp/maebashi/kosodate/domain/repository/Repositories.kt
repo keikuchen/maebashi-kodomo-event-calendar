@@ -29,9 +29,16 @@ interface KosodateRepository {
     val dataSourceModeFlow: Flow<EventDataSourceMode>
 
     /**
-     * 現在のデータ取得先から最新イベントデータを再取得する
+     * 現在のデータ取得先から最新イベントデータを強制再取得する（初回起動・エラー時再試行・開発者メニュー用）
      */
     suspend fun refreshEvents()
+
+    /**
+     * フォアグラウンド復帰時の自動鮮度チェック付き更新。
+     * 前回取得から一定時間経過または定期更新時刻（JST 08:05 / 18:05）を跨いだ場合のみサイレント再取得し、
+     * 通信失敗時は更新前のデータをそのまま維持する。
+     */
+    suspend fun refreshEventsIfStale()
 
     /**
      * Debug ビルド限定でデータ取得先（本番 / data-dev / シード）を切り替える（Release では常に無視）

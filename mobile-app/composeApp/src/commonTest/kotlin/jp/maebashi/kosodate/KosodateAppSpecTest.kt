@@ -16,6 +16,7 @@ import jp.maebashi.kosodate.domain.usecase.AgeFilterEngine
 import jp.maebashi.kosodate.domain.usecase.NotificationPlanner
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import kotlin.test.Test
@@ -540,5 +541,86 @@ class KosodateAppSpecTest {
         debugRepo.setDataSourceMode(EventDataSourceMode.PRODUCTION)
         assertEquals(EventDataSourceMode.PRODUCTION, debugRepo.dataSourceModeFlow.first())
         assertEquals(listOf(prodEvent), debugRepo.allEventsFlow.first())
+    }
+
+    // =========================================================================
+    // 仕様⑦: フォアグラウンド復帰時の自動鮮度チェック＆エラー時の前回データ保持
+    // =========================================================================
+
+    @Test
+    fun spec7_foregroundAutoRefreshPreservesExistingEventsOnFailureAndRetriesWhenStale() = runTest {
+        val initialEvent = ChildEvent(
+            id = "evt_v1",
+            dedupKey = "k:v1",
+            title = "更新前イベント",
+            eventDate = testToday,
+            venueName = "前橋市子育てひろば",
+            tags = listOf(EventTag.TALK),
+            primarySourceUrl = "https://kosodate-hiroba.jp/",
+        )
+        val updatedEvent = ChildEvent(
+            id = "evt_v2",
+            dedupKey = "k:v2",
+            title = "定期更新後の最新イベント",
+            eventDate = testToday,
+            venueName = "前橋中央イベント広場",
+            tags = listOf(EventTag.MOVE),
+            primarySourceUrl = "https://www.igoo.info/events/event/7770/",
+        )
+
+        var fetchCount = 0
+        var nextResult: Result<EventsFeedResponse> =
+            Result.success(EventsFeedResponse(generatedAt = "v1", events = listOf(initialEvent)))
+        // 2026-12-16 07:50 JST (= 2026-12-15T22:50:00Z)
+        var currentNow = Instant.parse("2026-12-15T22:50:00Z")
+
+        val controllableRemote = object : EventRemoteDataSource {
+            override suspend fun fetchEvents(): Result<EventsFeedResponse> {
+                fetchCount += 1
+                return nextResult
+            }
+        }
+
+        val repo = KosodateRepositoryImpl(
+            remoteDataSource = controllableRemote,
+            todayProvider = { testToday },
+            nowProvider = { currentNow },
+        )
+
+        // 1. 初回起動でデータ取得成功（07:50 JST）
+        repo.refreshEvents()
+        assertEquals(1, fetchCount)
+        assertEquals(listOf(initialEvent), repo.allEventsFlow.first())
+
+        // 2. 10分後（08:00 JST）にフォアグラウンド復帰 → 1時間未満かつ 08:05 スロット未到達なので通信スキップ
+        currentNow = Instant.parse("2026-12-15T23:00:00Z")
+        repo.refreshEventsIfStale()
+        assertEquals(1, fetchCount)
+
+        // 3. 08:10 JST に復帰（08:05 定期配信スロット跨ぎ）→ 自動更新が走るが通信エラー発生
+        currentNow = Instant.parse("2026-12-15T23:10:00Z")
+        nextResult = Result.failure(RuntimeException("Offline on train"))
+        repo.refreshEventsIfStale()
+        assertEquals(2, fetchCount)
+        // 【最重要】更新前のデータが消えずに画面に残り、エラーバナーで邪魔されないこと
+        assertEquals(listOf(initialEvent), repo.allEventsFlow.first())
+        assertTrue(repo.syncStateFlow.first() is EventSyncState.Loaded)
+
+        // 4. 電波復帰後の 08:12 JST に再度フォアグラウンド復帰 → 前回失敗しているため再試行され最新データへ更新
+        currentNow = Instant.parse("2026-12-15T23:12:00Z")
+        nextResult = Result.success(EventsFeedResponse(generatedAt = "v2", events = listOf(updatedEvent)))
+        repo.refreshEventsIfStale()
+        assertEquals(3, fetchCount)
+        assertEquals(listOf(updatedEvent), repo.allEventsFlow.first())
+
+        // 5. さらに 20分後（08:32 JST）に復帰 → 鮮度OKなのでスキップ
+        currentNow = Instant.parse("2026-12-15T23:32:00Z")
+        repo.refreshEventsIfStale()
+        assertEquals(3, fetchCount)
+
+        // 6. 1時間後（09:12 JST）に復帰 → TTL経過で再取得が走る
+        currentNow = Instant.parse("2026-12-16T00:12:00Z")
+        repo.refreshEventsIfStale()
+        assertEquals(4, fetchCount)
     }
 }
