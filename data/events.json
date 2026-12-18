@@ -1,39 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T23:10:34+09:00",
-  "windowStart": "2026-11-30",
-  "windowEnd": "2027-03-14",
+  "generatedAt": "2026-12-19T00:38:37+09:00",
+  "windowStart": "2026-12-05",
+  "windowEnd": "2027-03-19",
   "sourceCounts": {
     "maebashi_city_hp": 14,
     "kosodate_hiroba": 6,
-    "igoo": 9
+    "igoo": 8
   },
   "errors": [],
   "events": [
-    {
-      "id": "21069608-8742-58a3-9ac8-6144cacea7d1",
-      "facilityId": null,
-      "dedupKey": "前橋中央通り商店街:2026-12-04:any:風街夕やけマルシェ",
-      "title": "風街夕やけマルシェ",
-      "summary": "カテゴリ: くつろぐ・遊ぶ・まちなか / 会場: 前橋中央通り商店街 / 詳細はまえばし igoo のイベントページをご確認ください。",
-      "eventDate": "2026-12-04",
-      "startTime": null,
-      "endTime": null,
-      "venueName": "前橋中央通り商店街",
-      "address": null,
-      "minAgeMonths": null,
-      "maxAgeMonths": null,
-      "isAgeAmbiguous": true,
-      "targetAgeRawText": "対象年齢表記なし",
-      "requiresReservation": null,
-      "tags": [
-        "話す",
-        "動く"
-      ],
-      "primarySourceUrl": "https://www.igoo.info/events/event/7882/",
-      "subSourceUrls": [],
-      "isCancelled": false
-    },
     {
       "id": "b77dc017-1bac-5310-8d8a-df8dcb17cb7f",
       "facilityId": null,
