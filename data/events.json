@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T00:38:37+09:00",
+  "generatedAt": "2026-12-19T23:54:35+09:00",
   "windowStart": "2026-12-05",
   "windowEnd": "2027-03-19",
   "sourceCounts": {
-    "maebashi_city_hp": 14,
+    "maebashi_city_hp": 13,
     "kosodate_hiroba": 6,
     "igoo": 8
   },
@@ -219,29 +219,6 @@
         "動く"
       ],
       "primarySourceUrl": "https://www.igoo.info/events/event/7886/",
-      "subSourceUrls": [],
-      "isCancelled": false
-    },
-    {
-      "id": "97174404-6dab-5dc7-863e-83e07389bdef",
-      "facilityId": "chuo_kominkan",
-      "dedupKey": "chuo_kominkan:2026-12-19:any:対象者拡大クリスマスファミリーシ",
-      "title": "【中央公民館】対象者拡大!「クリスマスファミリーシネマ〜親子で楽しむ映画時間〜」を開催します",
-      "summary": "区分: こども・教育 / 会場: 会場:前橋シネマハウス / 事前申込が必要です。詳細は前橋市公式ページをご確認ください。",
-      "eventDate": "2026-12-19",
-      "startTime": null,
-      "endTime": null,
-      "venueName": "前橋市中央公民館",
-      "address": "前橋市本町二丁目12番1号",
-      "minAgeMonths": null,
-      "maxAgeMonths": null,
-      "isAgeAmbiguous": true,
-      "targetAgeRawText": "対象年齢表記なし",
-      "requiresReservation": true,
-      "tags": [
-        "見る"
-      ],
-      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/chuokominkan/gyomu/1/46616.html",
       "subSourceUrls": [],
       "isCancelled": false
     },
