@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T00:06:38+09:00",
-  "windowStart": "2026-12-07",
-  "windowEnd": "2027-03-21",
+  "generatedAt": "2026-12-22T03:42:40+09:00",
+  "windowStart": "2026-12-08",
+  "windowEnd": "2027-03-22",
   "sourceCounts": {
     "maebashi_city_hp": 30,
     "kosodate_hiroba": 6,
@@ -107,75 +107,6 @@
       "isCancelled": false
     },
     {
-      "id": "fd925063-93ae-55e9-9494-0a2d28ed4ad2",
-      "facilityId": "genki21_hiroba",
-      "dedupKey": "genki21_hiroba:2026-12-14:any:子育て相談",
-      "title": "子育て相談",
-      "summary": "前橋市子育てひろば(前橋プラザ元気21 3階)で開催される「子育て相談」です。詳細は公式ページをご確認ください。",
-      "eventDate": "2026-12-14",
-      "startTime": null,
-      "endTime": null,
-      "venueName": "前橋市子育てひろば",
-      "address": "前橋市本町二丁目12番1号 前橋プラザ元気21 3階",
-      "minAgeMonths": 0,
-      "maxAgeMonths": 71,
-      "isAgeAmbiguous": false,
-      "targetAgeRawText": "0歳〜未就学児と保護者",
-      "requiresReservation": null,
-      "tags": [
-        "話す"
-      ],
-      "primarySourceUrl": "https://kosodate-hiroba.jp/events/%e5%ad%90%e8%82%b2%e3%81%a6%e7%9b%b8%e8%ab%87-82/",
-      "subSourceUrls": [],
-      "isCancelled": false
-    },
-    {
-      "id": "5e633749-e722-5451-981a-3ed698b19050",
-      "facilityId": "genki21_hiroba",
-      "dedupKey": "genki21_hiroba:2026-12-17:any:親子睡眠",
-      "title": "親子睡眠講座",
-      "summary": "前橋市子育てひろば(前橋プラザ元気21 3階)で開催される「親子睡眠講座」です。詳細は公式ページをご確認ください。",
-      "eventDate": "2026-12-17",
-      "startTime": null,
-      "endTime": null,
-      "venueName": "前橋市子育てひろば",
-      "address": "前橋市本町二丁目12番1号 前橋プラザ元気21 3階",
-      "minAgeMonths": 0,
-      "maxAgeMonths": 71,
-      "isAgeAmbiguous": false,
-      "targetAgeRawText": "0歳〜未就学児と保護者",
-      "requiresReservation": null,
-      "tags": [
-        "話す"
-      ],
-      "primarySourceUrl": "https://kosodate-hiroba.jp/events/%e8%a6%aa%e5%ad%90%e7%9d%a1%e7%9c%a0%e8%ac%9b%e5%ba%a7-41/",
-      "subSourceUrls": [],
-      "isCancelled": false
-    },
-    {
-      "id": "14a35af4-b105-55c4-ae58-5e76dad3b9d9",
-      "facilityId": "genki21_hiroba",
-      "dedupKey": "genki21_hiroba:2026-12-18:any:就活出張相談",
-      "title": "就活出張相談",
-      "summary": "前橋市子育てひろば(前橋プラザ元気21 3階)で開催される「就活出張相談」です。詳細は公式ページをご確認ください。",
-      "eventDate": "2026-12-18",
-      "startTime": null,
-      "endTime": null,
-      "venueName": "前橋市子育てひろば",
-      "address": "前橋市本町二丁目12番1号 前橋プラザ元気21 3階",
-      "minAgeMonths": 0,
-      "maxAgeMonths": 71,
-      "isAgeAmbiguous": false,
-      "targetAgeRawText": "0歳〜未就学児と保護者",
-      "requiresReservation": null,
-      "tags": [
-        "話す"
-      ],
-      "primarySourceUrl": "https://kosodate-hiroba.jp/events/%e5%b0%b1%e6%b4%bb%e5%87%ba%e5%bc%b5%e7%9b%b8%e8%ab%87-16/",
-      "subSourceUrls": [],
-      "isCancelled": false
-    },
-    {
       "id": "10c0bf7f-4d58-5622-bbdf-13919cddd2db",
       "facilityId": null,
       "dedupKey": "前橋中央通り商店街:2026-12-18:any:風街夕やけマルシェクリスマスマー",
@@ -248,52 +179,6 @@
       "isCancelled": false
     },
     {
-      "id": "b40049b4-e79b-5fa0-8d0e-76be50f89f46",
-      "facilityId": "genki21_hiroba",
-      "dedupKey": "genki21_hiroba:2026-12-21:any:保育の仕事相談コーナー",
-      "title": "保育の仕事相談コーナー",
-      "summary": "前橋市子育てひろば(前橋プラザ元気21 3階)で開催される「保育の仕事相談コーナー」です。詳細は公式ページをご確認ください。",
-      "eventDate": "2026-12-21",
-      "startTime": null,
-      "endTime": null,
-      "venueName": "前橋市子育てひろば",
-      "address": "前橋市本町二丁目12番1号 前橋プラザ元気21 3階",
-      "minAgeMonths": 0,
-      "maxAgeMonths": 71,
-      "isAgeAmbiguous": false,
-      "targetAgeRawText": "0歳〜未就学児と保護者",
-      "requiresReservation": null,
-      "tags": [
-        "話す"
-      ],
-      "primarySourceUrl": "https://kosodate-hiroba.jp/events/%e4%bf%9d%e8%82%b2%e3%81%ae%e4%bb%95%e4%ba%8b%e7%9b%b8%e8%ab%87%e3%82%b3%e3%83%bc%e3%83%8a%e3%83%bc-16/",
-      "subSourceUrls": [],
-      "isCancelled": false
-    },
-    {
-      "id": "629e1460-dd03-5de6-854d-f1d3e1587dcb",
-      "facilityId": "genki21_hiroba",
-      "dedupKey": "genki21_hiroba:2026-12-21:any:子育て相談",
-      "title": "子育て相談",
-      "summary": "前橋市子育てひろば(前橋プラザ元気21 3階)で開催される「子育て相談」です。詳細は公式ページをご確認ください。",
-      "eventDate": "2026-12-21",
-      "startTime": null,
-      "endTime": null,
-      "venueName": "前橋市子育てひろば",
-      "address": "前橋市本町二丁目12番1号 前橋プラザ元気21 3階",
-      "minAgeMonths": 0,
-      "maxAgeMonths": 71,
-      "isAgeAmbiguous": false,
-      "targetAgeRawText": "0歳〜未就学児と保護者",
-      "requiresReservation": null,
-      "tags": [
-        "話す"
-      ],
-      "primarySourceUrl": "https://kosodate-hiroba.jp/events/%e5%ad%90%e8%82%b2%e3%81%a6%e7%9b%b8%e8%ab%87-83/",
-      "subSourceUrls": [],
-      "isCancelled": false
-    },
-    {
       "id": "87b9fb65-a4c2-5be3-9da3-33358e2f9d6e",
       "facilityId": null,
       "dedupKey": "前橋中央通り商店街:2026-12-25:any:風街夕やけマルシェ忘年会in中央",
@@ -341,12 +226,12 @@
       "isCancelled": false
     },
     {
-      "id": "f8f61e68-5370-5896-ab57-e768c664be2d",
+      "id": "15c6c464-628b-55c3-bab8-865c0019a19d",
       "facilityId": "genki21_hiroba",
-      "dedupKey": "genki21_hiroba:2026-12-28:any:子育て相談",
+      "dedupKey": "genki21_hiroba:2027-01-04:any:子育て相談",
       "title": "子育て相談",
       "summary": "前橋市子育てひろば(前橋プラザ元気21 3階)で開催される「子育て相談」です。詳細は公式ページをご確認ください。",
-      "eventDate": "2026-12-28",
+      "eventDate": "2027-01-04",
       "startTime": null,
       "endTime": null,
       "venueName": "前橋市子育てひろば",
@@ -359,7 +244,7 @@
       "tags": [
         "話す"
       ],
-      "primarySourceUrl": "https://kosodate-hiroba.jp/events/%e5%ad%90%e8%82%b2%e3%81%a6%e7%9b%b8%e8%ab%87-84/",
+      "primarySourceUrl": "https://kosodate-hiroba.jp/events/%e5%ad%90%e8%82%b2%e3%81%a6%e7%9b%b8%e8%ab%87-85/",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -387,6 +272,29 @@
       "isCancelled": false
     },
     {
+      "id": "40082fc0-0bd8-5e8b-bf34-8596066f97d6",
+      "facilityId": "genki21_hiroba",
+      "dedupKey": "genki21_hiroba:2027-01-15:any:就活出張相談",
+      "title": "就活出張相談",
+      "summary": "前橋市子育てひろば(前橋プラザ元気21 3階)で開催される「就活出張相談」です。詳細は公式ページをご確認ください。",
+      "eventDate": "2027-01-15",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市子育てひろば",
+      "address": "前橋市本町二丁目12番1号 前橋プラザ元気21 3階",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜未就学児と保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://kosodate-hiroba.jp/events/%e5%b0%b1%e6%b4%bb%e5%87%ba%e5%bc%b5%e7%9b%b8%e8%ab%87-17/",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "1f982af6-97b0-5fb5-bf9e-2ce94da935be",
       "facilityId": "chuo_kominkan",
       "dedupKey": "chuo_kominkan:2027-01-16:any:子育て支援みんなで守ろう子どもの",
@@ -406,6 +314,75 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/chuokominkan/gyomu/1/50977.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "f63bfb16-f399-58c9-b092-fc8eaec3184c",
+      "facilityId": "genki21_hiroba",
+      "dedupKey": "genki21_hiroba:2027-01-18:any:保育の仕事相談コーナー",
+      "title": "保育の仕事相談コーナー",
+      "summary": "前橋市子育てひろば(前橋プラザ元気21 3階)で開催される「保育の仕事相談コーナー」です。詳細は公式ページをご確認ください。",
+      "eventDate": "2027-01-18",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市子育てひろば",
+      "address": "前橋市本町二丁目12番1号 前橋プラザ元気21 3階",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜未就学児と保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://kosodate-hiroba.jp/events/%e4%bf%9d%e8%82%b2%e3%81%ae%e4%bb%95%e4%ba%8b%e7%9b%b8%e8%ab%87%e3%82%b3%e3%83%bc%e3%83%8a%e3%83%bc-17/",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "694e0d65-b463-5ac1-a235-9bcbcf1e7d00",
+      "facilityId": "genki21_hiroba",
+      "dedupKey": "genki21_hiroba:2027-01-18:any:子育て相談",
+      "title": "子育て相談",
+      "summary": "前橋市子育てひろば(前橋プラザ元気21 3階)で開催される「子育て相談」です。詳細は公式ページをご確認ください。",
+      "eventDate": "2027-01-18",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市子育てひろば",
+      "address": "前橋市本町二丁目12番1号 前橋プラザ元気21 3階",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜未就学児と保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://kosodate-hiroba.jp/events/%e5%ad%90%e8%82%b2%e3%81%a6%e7%9b%b8%e8%ab%87-86/",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "6be8ee83-9a58-5aad-8afa-beb7c063a2e3",
+      "facilityId": "genki21_hiroba",
+      "dedupKey": "genki21_hiroba:2027-01-21:any:親子睡眠",
+      "title": "親子睡眠講座",
+      "summary": "前橋市子育てひろば(前橋プラザ元気21 3階)で開催される「親子睡眠講座」です。詳細は公式ページをご確認ください。",
+      "eventDate": "2027-01-21",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市子育てひろば",
+      "address": "前橋市本町二丁目12番1号 前橋プラザ元気21 3階",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜未就学児と保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://kosodate-hiroba.jp/events/%e8%a6%aa%e5%ad%90%e7%9d%a1%e7%9c%a0%e8%ac%9b%e5%ba%a7-42/",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -452,6 +429,29 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/shimin/kyouseishakaisuishinka/gyomu/5/3/51636.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "e301dad9-2afb-5f57-ab4e-73df24294893",
+      "facilityId": "genki21_hiroba",
+      "dedupKey": "genki21_hiroba:2027-01-25:any:子育て相談",
+      "title": "子育て相談",
+      "summary": "前橋市子育てひろば(前橋プラザ元気21 3階)で開催される「子育て相談」です。詳細は公式ページをご確認ください。",
+      "eventDate": "2027-01-25",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市子育てひろば",
+      "address": "前橋市本町二丁目12番1号 前橋プラザ元気21 3階",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜未就学児と保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://kosodate-hiroba.jp/events/%e5%ad%90%e8%82%b2%e3%81%a6%e7%9b%b8%e8%ab%87-87/",
       "subSourceUrls": [],
       "isCancelled": false
     },
