@@ -194,43 +194,45 @@ fun EventDetailSheet(
                         },
                     )
 
-                    // 対象の子どものラベルバッジ一覧
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        if (item.matchedChildLabels.isNotEmpty()) {
-                            item.matchedChildLabels.forEach { childLabel ->
+                    // 対象の子どものラベルバッジ一覧（または年齢指定なしイベントのバッジ）
+                    if (item.matchedChildLabels.isNotEmpty() || event.isAgeAmbiguous) {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            if (item.matchedChildLabels.isNotEmpty()) {
+                                item.matchedChildLabels.forEach { childLabel ->
+                                    Surface(
+                                        color = KosodateColors.ChildBadgeBg,
+                                        shape = RoundedCornerShape(6.dp),
+                                        modifier = Modifier.align(Alignment.CenterVertically),
+                                    ) {
+                                        Text(
+                                            text = "対象: $childLabel",
+                                            color = KosodateColors.ChildBadgeText,
+                                            fontSize = 12.sp,
+                                            lineHeight = 15.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                        )
+                                    }
+                                }
+                            }
+                            if (event.isAgeAmbiguous) {
                                 Surface(
-                                    color = KosodateColors.ChildBadgeBg,
+                                    color = KosodateColors.AmbiguousAgeBadgeBg,
                                     shape = RoundedCornerShape(6.dp),
                                     modifier = Modifier.align(Alignment.CenterVertically),
                                 ) {
                                     Text(
-                                        text = "対象: $childLabel",
-                                        color = KosodateColors.ChildBadgeText,
+                                        text = "年齢指定なし",
+                                        color = KosodateColors.AmbiguousAgeBadgeText,
                                         fontSize = 12.sp,
                                         lineHeight = 15.sp,
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = FontWeight.SemiBold,
                                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                                     )
                                 }
-                            }
-                        }
-                        if (event.isAgeAmbiguous || item.matchedChildLabels.isEmpty()) {
-                            Surface(
-                                color = KosodateColors.AmbiguousAgeBadgeBg,
-                                shape = RoundedCornerShape(6.dp),
-                                modifier = Modifier.align(Alignment.CenterVertically),
-                            ) {
-                                Text(
-                                    text = "年齢指定なし",
-                                    color = KosodateColors.AmbiguousAgeBadgeText,
-                                    fontSize = 12.sp,
-                                    lineHeight = 15.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                                )
                             }
                         }
                     }

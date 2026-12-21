@@ -894,7 +894,7 @@ private fun CalendarEventCard(
                     }
                 }
 
-                if (event.isAgeAmbiguous || item.matchedChildLabels.isEmpty()) {
+                if (event.isAgeAmbiguous) {
                     Surface(
                         color = KosodateColors.AmbiguousAgeBadgeBg,
                         shape = RoundedCornerShape(6.dp),
