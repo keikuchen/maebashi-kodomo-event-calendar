@@ -14,6 +14,7 @@ import jp.maebashi.kosodate.domain.model.UserSettings
 import jp.maebashi.kosodate.domain.repository.LocalNotificationScheduler
 import jp.maebashi.kosodate.domain.usecase.AgeFilterEngine
 import jp.maebashi.kosodate.domain.usecase.NotificationPlanner
+import jp.maebashi.kosodate.ui.viewmodel.KosodateViewModel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.Instant
@@ -622,5 +623,37 @@ class KosodateAppSpecTest {
         currentNow = Instant.parse("2026-12-16T00:12:00Z")
         repo.refreshEventsIfStale()
         assertEquals(4, fetchCount)
+    }
+
+    // =========================================================================
+    // 仕様⑧: カレンダー閲覧可能月範囲（当月1日〜3ヶ月先の計4ヶ月）の制限
+    // =========================================================================
+
+    @Test
+    fun spec8_calendarDisplayWindowClampsToCurrentMonthThroughThreeMonthsAhead() {
+        val today = LocalDate(2026, 12, 21)
+        assertEquals(4, KosodateViewModel.TOTAL_DISPLAY_MONTHS)
+        assertEquals(LocalDate(2026, 12, 1), KosodateViewModel.minMonthStartFor(today))
+        assertEquals(LocalDate(2027, 3, 1), KosodateViewModel.maxMonthStartFor(today))
+
+        // 先月を指定 → 当月へクランプ
+        assertEquals(
+            LocalDate(2026, 12, 1),
+            KosodateViewModel.clampMonthStart(LocalDate(2026, 11, 1), today),
+        )
+        // 範囲内（翌月・3ヶ月先） → そのまま許可
+        assertEquals(
+            LocalDate(2027, 1, 1),
+            KosodateViewModel.clampMonthStart(LocalDate(2027, 1, 1), today),
+        )
+        assertEquals(
+            LocalDate(2027, 3, 1),
+            KosodateViewModel.clampMonthStart(LocalDate(2027, 3, 1), today),
+        )
+        // 4ヶ月先を指定 → 3ヶ月先へクランプ
+        assertEquals(
+            LocalDate(2027, 3, 1),
+            KosodateViewModel.clampMonthStart(LocalDate(2027, 4, 1), today),
+        )
     }
 }

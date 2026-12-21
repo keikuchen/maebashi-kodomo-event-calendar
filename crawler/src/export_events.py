@@ -13,7 +13,7 @@ from pathlib import Path
 import sys
 import uuid
 
-from .live_collectors import collect_all_live_events
+from .live_collectors import collect_all_live_events, compute_month_window
 from .models import EventTag, NormalizedEvent
 from .normalizers import deduplicate_and_merge_events
 
@@ -54,17 +54,20 @@ def serialize_event_for_app(event: NormalizedEvent) -> dict:
 def export_live_events_json(
     output_path: Path,
     reference_date: date | None = None,
-    past_days: int = 14,
-    future_days: int = 90,
+    past_months: int = 0,
+    future_months: int = 3,
 ) -> dict:
     today = reference_date or datetime.now(JST).date()
-    window_start = today - timedelta(days=past_days)
-    window_end = today + timedelta(days=future_days)
+    window_start, window_end = compute_month_window(
+        reference_date=today,
+        past_months=past_months,
+        future_months=future_months,
+    )
 
     collection = collect_all_live_events(
         reference_date=today,
-        past_days=past_days,
-        future_days=future_days,
+        past_months=past_months,
+        future_months=future_months,
     )
 
     normalized = deduplicate_and_merge_events(collection.records)
@@ -109,14 +112,14 @@ def main() -> int:
         default=Path(__file__).resolve().parents[2] / "data" / "events.json",
         help="出力先 JSON パス（デフォルト: <repo_root>/data/events.json）",
     )
-    parser.add_argument("--past-days", type=int, default=14)
-    parser.add_argument("--future-days", type=int, default=90)
+    parser.add_argument("--past-months", type=int, default=0)
+    parser.add_argument("--future-months", type=int, default=3)
     args = parser.parse_args()
 
     payload = export_live_events_json(
         output_path=args.output,
-        past_days=args.past_days,
-        future_days=args.future_days,
+        past_months=args.past_months,
+        future_months=args.future_months,
     )
     print(
         f"Exported {len(payload['events'])} real events to {args.output} "

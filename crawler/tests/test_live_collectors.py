@@ -3,6 +3,7 @@
 """
 from __future__ import annotations
 
+from datetime import date
 import os
 import sys
 import unittest
@@ -13,6 +14,7 @@ if CRAWLER_ROOT not in sys.path:
 
 from src.live_collectors import (
     _build_igoo_summary,
+    compute_month_window,
     parse_igoo_event_detail_html,
 )
 from src.scrapers.shakyo_scraper import extract_time_range
@@ -114,6 +116,30 @@ class TestIgooDetailParser(unittest.TestCase):
         summary = _build_igoo_summary(None, ["遊ぶ", "食べる"], "前橋中央イベント広場")
         self.assertIn("カテゴリ: 遊ぶ・食べる", summary)
         self.assertIn("会場: 前橋中央イベント広場", summary)
+
+
+class TestMonthWindowCalculation(unittest.TestCase):
+    def test_default_four_month_window_spans_first_to_last_day(self) -> None:
+        # 2026年12月21日基準 → 2026-12-01 〜 2027-03-31（年跨ぎ）
+        self.assertEqual(
+            compute_month_window(date(2026, 12, 21)),
+            (date(2026, 12, 1), date(2027, 3, 31)),
+        )
+        # 平年の2月末（28日）
+        self.assertEqual(
+            compute_month_window(date(2026, 11, 30)),
+            (date(2026, 11, 1), date(2027, 2, 28)),
+        )
+        # うるう年の2月末（29日）
+        self.assertEqual(
+            compute_month_window(date(2027, 11, 15)),
+            (date(2027, 11, 1), date(2028, 2, 29)),
+        )
+        # 過去月指定も可能
+        self.assertEqual(
+            compute_month_window(date(2026, 1, 10), past_months=1, future_months=3),
+            (date(2025, 12, 1), date(2026, 4, 30)),
+        )
 
 
 if __name__ == "__main__":

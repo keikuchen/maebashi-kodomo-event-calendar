@@ -70,6 +70,24 @@ data class KosodateUiState(
      */
     val suggestedNextChildLabel: String
         get() = ChildProfile.defaultLabelForOrder(children.size + 1)
+
+    /**
+     * カレンダー閲覧可能範囲の開始月（当月1日）
+     */
+    val minMonthStart: LocalDate
+        get() = KosodateViewModel.minMonthStartFor(today)
+
+    /**
+     * カレンダー閲覧可能範囲の終了月（3ヶ月先の1日）
+     */
+    val maxMonthStart: LocalDate
+        get() = KosodateViewModel.maxMonthStartFor(today)
+
+    /**
+     * カレンダーでスワイプ可能な総月数（当月〜3ヶ月先の計4ヶ月）
+     */
+    val totalDisplayMonths: Int
+        get() = KosodateViewModel.TOTAL_DISPLAY_MONTHS
 }
 
 private data class CalendarFilterControlState(
@@ -185,11 +203,30 @@ class KosodateViewModel(
                 val wasOnOldTodayMonth =
                     current.currentYear == current.today.year &&
                         current.currentMonth == current.today.monthNumber
+                val rawMonthStart = if (wasOnOldToday && wasOnOldTodayMonth) {
+                    LocalDate(latestToday.year, latestToday.monthNumber, 1)
+                } else {
+                    LocalDate(current.currentYear, current.currentMonth, 1)
+                }
+                val clampedMonthStart = clampMonthStart(rawMonthStart, latestToday)
+                val nextSelectedDate = when {
+                    wasOnOldToday -> latestToday
+                    clampedMonthStart != rawMonthStart -> {
+                        if (clampedMonthStart.year == latestToday.year &&
+                            clampedMonthStart.monthNumber == latestToday.monthNumber
+                        ) {
+                            latestToday
+                        } else {
+                            clampedMonthStart
+                        }
+                    }
+                    else -> current.selectedDate
+                }
                 current.copy(
                     today = latestToday,
-                    currentYear = if (wasOnOldToday && wasOnOldTodayMonth) latestToday.year else current.currentYear,
-                    currentMonth = if (wasOnOldToday && wasOnOldTodayMonth) latestToday.monthNumber else current.currentMonth,
-                    selectedDate = if (wasOnOldToday) latestToday else current.selectedDate,
+                    currentYear = clampedMonthStart.year,
+                    currentMonth = clampedMonthStart.monthNumber,
+                    selectedDate = nextSelectedDate,
                 )
             }
         }
@@ -208,21 +245,22 @@ class KosodateViewModel(
     }
 
     /**
-     * 指定した年月へ移動する（カレンダー横スワイプ等）
+     * 指定した年月へ移動する（当月〜3ヶ月先の取得対象範囲内へクランプ）
      */
     fun selectMonth(year: Int, month: Int) {
         controlState.update { current ->
-            if (current.currentYear == year && current.currentMonth == month) {
+            val clamped = clampMonthStart(LocalDate(year, month, 1), current.today)
+            if (current.currentYear == clamped.year && current.currentMonth == clamped.monthNumber) {
                 current
             } else {
-                val targetDate = if (year == current.today.year && month == current.today.monthNumber) {
+                val targetDate = if (clamped.year == current.today.year && clamped.monthNumber == current.today.monthNumber) {
                     current.today
                 } else {
-                    LocalDate(year, month, 1)
+                    clamped
                 }
                 current.copy(
-                    currentYear = year,
-                    currentMonth = month,
+                    currentYear = clamped.year,
+                    currentMonth = clamped.monthNumber,
                     selectedDate = targetDate,
                     selectedEventIdForSheet = null,
                 )
@@ -231,47 +269,66 @@ class KosodateViewModel(
     }
 
     /**
-     * 前月へ移動する
+     * 前月へ移動する（当月より前には移動しない）
      */
     fun previousMonth() {
         controlState.update { current ->
             val firstOfCurrent = LocalDate(current.currentYear, current.currentMonth, 1)
-            val prevMonthFirst = firstOfCurrent.minus(DatePeriod(months = 1))
-            current.copy(
-                currentYear = prevMonthFirst.year,
-                currentMonth = prevMonthFirst.monthNumber,
-                selectedDate = prevMonthFirst,
-                selectedEventIdForSheet = null,
-            )
+            val prevMonthFirst = clampMonthStart(firstOfCurrent.minus(DatePeriod(months = 1)), current.today)
+            if (prevMonthFirst.year == current.currentYear && prevMonthFirst.monthNumber == current.currentMonth) {
+                current
+            } else {
+                val targetDate = if (prevMonthFirst.year == current.today.year && prevMonthFirst.monthNumber == current.today.monthNumber) {
+                    current.today
+                } else {
+                    prevMonthFirst
+                }
+                current.copy(
+                    currentYear = prevMonthFirst.year,
+                    currentMonth = prevMonthFirst.monthNumber,
+                    selectedDate = targetDate,
+                    selectedEventIdForSheet = null,
+                )
+            }
         }
     }
 
     /**
-     * 次月へ移動する
+     * 次月へ移動する（3ヶ月先より後には移動しない）
      */
     fun nextMonth() {
         controlState.update { current ->
             val firstOfCurrent = LocalDate(current.currentYear, current.currentMonth, 1)
-            val nextMonthFirst = firstOfCurrent.plus(DatePeriod(months = 1))
-            current.copy(
-                currentYear = nextMonthFirst.year,
-                currentMonth = nextMonthFirst.monthNumber,
-                selectedDate = nextMonthFirst,
-                selectedEventIdForSheet = null,
-            )
+            val nextMonthFirst = clampMonthStart(firstOfCurrent.plus(DatePeriod(months = 1)), current.today)
+            if (nextMonthFirst.year == current.currentYear && nextMonthFirst.monthNumber == current.currentMonth) {
+                current
+            } else {
+                current.copy(
+                    currentYear = nextMonthFirst.year,
+                    currentMonth = nextMonthFirst.monthNumber,
+                    selectedDate = nextMonthFirst,
+                    selectedEventIdForSheet = null,
+                )
+            }
         }
     }
 
     /**
-     * カレンダー上の日付を選択する
+     * カレンダー上の日付を選択する（対象月範囲外の日付は無視）
      */
     fun selectDate(date: LocalDate) {
         controlState.update { current ->
-            current.copy(
-                currentYear = date.year,
-                currentMonth = date.monthNumber,
-                selectedDate = date,
-            )
+            val targetMonthStart = LocalDate(date.year, date.monthNumber, 1)
+            val clamped = clampMonthStart(targetMonthStart, current.today)
+            if (clamped != targetMonthStart) {
+                current
+            } else {
+                current.copy(
+                    currentYear = date.year,
+                    currentMonth = date.monthNumber,
+                    selectedDate = date,
+                )
+            }
         }
     }
 
@@ -439,6 +496,33 @@ class KosodateViewModel(
     }
 
     companion object {
+        /** 取得・表示対象の過去月数（0 = 当月1日から） */
+        const val CALENDAR_PAST_MONTHS: Int = 0
+
+        /** 取得・表示対象の未来月数（3 = 3ヶ月先の月末まで） */
+        const val CALENDAR_FUTURE_MONTHS: Int = 3
+
+        /** カレンダーで閲覧可能な総月数（当月〜3ヶ月先の計4ヶ月） */
+        const val TOTAL_DISPLAY_MONTHS: Int = CALENDAR_PAST_MONTHS + CALENDAR_FUTURE_MONTHS + 1
+
+        fun minMonthStartFor(today: LocalDate): LocalDate =
+            LocalDate(today.year, today.monthNumber, 1)
+                .minus(DatePeriod(months = CALENDAR_PAST_MONTHS))
+
+        fun maxMonthStartFor(today: LocalDate): LocalDate =
+            LocalDate(today.year, today.monthNumber, 1)
+                .plus(DatePeriod(months = CALENDAR_FUTURE_MONTHS))
+
+        fun clampMonthStart(targetMonthStart: LocalDate, today: LocalDate): LocalDate {
+            val minMonth = minMonthStartFor(today)
+            val maxMonth = maxMonthStartFor(today)
+            return when {
+                targetMonthStart < minMonth -> minMonth
+                targetMonthStart > maxMonth -> maxMonth
+                else -> targetMonthStart
+            }
+        }
+
         /**
          * 生年月日と基準日から「3歳4ヶ月」「0歳6ヶ月」のような年齢・月齢表記を生成する
          */

@@ -10,6 +10,7 @@
 """
 from __future__ import annotations
 
+import calendar
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from html import unescape
@@ -558,11 +559,12 @@ def collect_igoo_fullcal_json(
     detail_delay_seconds: float = 0.2,
 ) -> list[RawEventRecord]:
     """3. まえばし igoo の Event Organiser FullCalendar AJAX JSON + 詳細ページから子育て・親子向けイベントを収集"""
+    # FullCalendar の end は排他的 ([start, end)) のため、window_end 当日のイベントを取りこぼさないよう +1 日して問い合わせる
     query = urllib.parse.urlencode(
         {
             "action": "eventorganiser-fullcal",
             "start": window_start.isoformat(),
-            "end": window_end.isoformat(),
+            "end": (window_end + timedelta(days=1)).isoformat(),
         }
     )
     url = f"{IGOO_FULLCAL_BASE_URL}?{query}"
@@ -683,15 +685,41 @@ def collect_igoo_fullcal_json(
     return records
 
 
+def _shift_year_month(year: int, month: int, delta_months: int) -> tuple[int, int]:
+    total_months = year * 12 + (month - 1) + delta_months
+    shifted_year, zero_based_month = divmod(total_months, 12)
+    return shifted_year, zero_based_month + 1
+
+
+def compute_month_window(
+    reference_date: date,
+    past_months: int = 0,
+    future_months: int = 3,
+) -> tuple[date, date]:
+    """
+    基準日を含む「開始月の1日 〜 終了月の月末」の取得ウィンドウを返す。
+    既定（past_months=0, future_months=3）は「当月1日 〜 3ヶ月先の月末（計4ヶ月）」。
+    """
+    start_year, start_month = _shift_year_month(reference_date.year, reference_date.month, -past_months)
+    end_year, end_month = _shift_year_month(reference_date.year, reference_date.month, future_months)
+    window_start = date(start_year, start_month, 1)
+    last_day = calendar.monthrange(end_year, end_month)[1]
+    window_end = date(end_year, end_month, last_day)
+    return window_start, window_end
+
+
 def collect_all_live_events(
     reference_date: Optional[date] = None,
-    past_days: int = 14,
-    future_days: int = 90,
+    past_months: int = 0,
+    future_months: int = 3,
 ) -> LiveCollectionResult:
     """全ライブソースから実イベントを一括収集する（シードフォールバックなし）"""
     today = reference_date or date.today()
-    window_start = today - timedelta(days=past_days)
-    window_end = today + timedelta(days=future_days)
+    window_start, window_end = compute_month_window(
+        reference_date=today,
+        past_months=past_months,
+        future_months=future_months,
+    )
 
     result = LiveCollectionResult()
     collectors = (

@@ -73,8 +73,6 @@ import kotlinx.datetime.isoDayNumber
 import kotlinx.datetime.minus
 import kotlinx.datetime.plus
 
-private const val CALENDAR_PAGER_PAGE_COUNT = 2400
-private const val CALENDAR_PAGER_INITIAL_PAGE = CALENDAR_PAGER_PAGE_COUNT / 2
 private const val FIXED_CALENDAR_WEEKS = 6
 
 /**
@@ -91,22 +89,21 @@ fun CalendarScreen(
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val baseMonthStart = remember(uiState.today) {
-        LocalDate(uiState.today.year, uiState.today.monthNumber, 1)
-    }
-    val initialMonthOffset = remember(baseMonthStart, uiState.currentYear, uiState.currentMonth) {
-        (uiState.currentYear - baseMonthStart.year) * 12 +
-            (uiState.currentMonth - baseMonthStart.monthNumber)
+    val minMonthStart = uiState.minMonthStart
+    val totalMonths = uiState.totalDisplayMonths
+    val initialMonthOffset = remember(minMonthStart, totalMonths, uiState.currentYear, uiState.currentMonth) {
+        ((uiState.currentYear - minMonthStart.year) * 12 +
+            (uiState.currentMonth - minMonthStart.monthNumber))
+            .coerceIn(0, (totalMonths - 1).coerceAtLeast(0))
     }
     val pagerState = rememberPagerState(
-        initialPage = CALENDAR_PAGER_INITIAL_PAGE + initialMonthOffset,
-        pageCount = { CALENDAR_PAGER_PAGE_COUNT },
+        initialPage = initialMonthOffset,
+        pageCount = { totalMonths },
     )
 
     // スワイプによるページ確定時に ViewModel の表示年月を更新
-    LaunchedEffect(pagerState.settledPage) {
-        val monthOffset = pagerState.settledPage - CALENDAR_PAGER_INITIAL_PAGE
-        val settledMonthStart = baseMonthStart.plus(DatePeriod(months = monthOffset))
+    LaunchedEffect(pagerState.settledPage, minMonthStart) {
+        val settledMonthStart = minMonthStart.plus(DatePeriod(months = pagerState.settledPage))
         if (
             settledMonthStart.year != uiState.currentYear ||
             settledMonthStart.monthNumber != uiState.currentMonth
@@ -115,19 +112,18 @@ fun CalendarScreen(
         }
     }
 
-    // ViewModel 側の年月変更（例：日付直接選択など）を Pager へ同期
-    LaunchedEffect(uiState.currentYear, uiState.currentMonth) {
-        val targetOffset = (uiState.currentYear - baseMonthStart.year) * 12 +
-            (uiState.currentMonth - baseMonthStart.monthNumber)
-        val targetPage = (CALENDAR_PAGER_INITIAL_PAGE + targetOffset)
-            .coerceIn(0, CALENDAR_PAGER_PAGE_COUNT - 1)
+    // ViewModel 側の年月変更（例：日付直接選択や月跨ぎ復帰）を Pager へ同期
+    LaunchedEffect(minMonthStart, totalMonths, uiState.currentYear, uiState.currentMonth) {
+        val targetPage = ((uiState.currentYear - minMonthStart.year) * 12 +
+            (uiState.currentMonth - minMonthStart.monthNumber))
+            .coerceIn(0, (totalMonths - 1).coerceAtLeast(0))
         if (pagerState.currentPage != targetPage && !pagerState.isScrollInProgress) {
             pagerState.scrollToPage(targetPage)
         }
     }
 
-    val displayedMonthStart = baseMonthStart.plus(
-        DatePeriod(months = pagerState.currentPage - CALENDAR_PAGER_INITIAL_PAGE)
+    val displayedMonthStart = minMonthStart.plus(
+        DatePeriod(months = pagerState.currentPage)
     )
 
     Column(
@@ -251,9 +247,7 @@ fun CalendarScreen(
                     state = pagerState,
                     modifier = Modifier.fillMaxWidth(),
                 ) { page ->
-                    val pageMonthStart = baseMonthStart.plus(
-                        DatePeriod(months = page - CALENDAR_PAGER_INITIAL_PAGE)
-                    )
+                    val pageMonthStart = minMonthStart.plus(DatePeriod(months = page))
                     MonthCalendarGrid(
                         year = pageMonthStart.year,
                         month = pageMonthStart.monthNumber,
