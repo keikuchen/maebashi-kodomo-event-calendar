@@ -16,6 +16,7 @@ import jp.maebashi.kosodate.domain.model.UserSettings
 import jp.maebashi.kosodate.domain.repository.LocalNotificationScheduler
 import jp.maebashi.kosodate.domain.usecase.AgeFilterEngine
 import jp.maebashi.kosodate.domain.usecase.NotificationPlanner
+import jp.maebashi.kosodate.platform.buildCalendarExportPayload
 import jp.maebashi.kosodate.ui.viewmodel.KosodateViewModel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -815,6 +816,72 @@ class KosodateAppSpecTest {
                 generatedAt = null,
                 savedAtEpochMillis = Instant.parse("2026-12-21T09:05:00Z").toEpochMilliseconds(),
             ),
+        )
+    }
+
+    // =========================================================================
+    // 仕様⑩: OS標準カレンダー登録ペイロード生成（時刻指定あり・開始のみ・終日）
+    // =========================================================================
+
+    @Test
+    fun spec10_calendarExportPayloadHandlesTimedSingleStartAndAllDayEvents() {
+        // 1. 開始・終了時刻あり（JST 10:30〜11:30）
+        val timedEvent = ChildEvent(
+            id = "cal_timed",
+            dedupKey = "k:cal_timed",
+            title = "ベビーマッサージ",
+            summary = "親子でふれあい遊びを楽しみます。",
+            eventDate = LocalDate(2026, 12, 22),
+            startTime = LocalTime(10, 30),
+            endTime = LocalTime(11, 30),
+            venueName = "前橋市子育てひろば",
+            address = "前橋市本町二丁目12番1号",
+            tags = listOf(EventTag.MOVE),
+            primarySourceUrl = "https://kosodate-hiroba.jp/events/test/",
+        )
+        val timedPayload = buildCalendarExportPayload(timedEvent)
+        assertFalse(timedPayload.isAllDay)
+        assertEquals("ベビーマッサージ", timedPayload.title)
+        assertEquals("前橋市子育てひろば（前橋市本町二丁目12番1号）", timedPayload.location)
+        assertTrue(timedPayload.notes.contains("親子でふれあい遊び"))
+        assertTrue(timedPayload.notes.contains("https://kosodate-hiroba.jp/events/test/"))
+        assertEquals(
+            Instant.parse("2026-12-22T01:30:00Z").toEpochMilliseconds(),
+            timedPayload.startEpochMillis,
+        )
+        assertEquals(
+            Instant.parse("2026-12-22T02:30:00Z").toEpochMilliseconds(),
+            timedPayload.endEpochMillis,
+        )
+
+        // 2. 開始時刻のみ（終了未指定 → 開始＋1時間を自動設定）
+        val startOnlyEvent = timedEvent.copy(
+            id = "cal_start_only",
+            startTime = LocalTime(14, 0),
+            endTime = null,
+        )
+        val startOnlyPayload = buildCalendarExportPayload(startOnlyEvent)
+        assertFalse(startOnlyPayload.isAllDay)
+        assertEquals(
+            startOnlyPayload.startEpochMillis + 60L * 60L * 1000L,
+            startOnlyPayload.endEpochMillis,
+        )
+
+        // 3. 時刻未指定（終日イベント → Android CalendarContract 準拠で UTC 00:00 〜 翌日 00:00）
+        val allDayEvent = timedEvent.copy(
+            id = "cal_all_day",
+            startTime = null,
+            endTime = null,
+        )
+        val allDayPayload = buildCalendarExportPayload(allDayEvent)
+        assertTrue(allDayPayload.isAllDay)
+        assertEquals(
+            Instant.parse("2026-12-22T00:00:00Z").toEpochMilliseconds(),
+            allDayPayload.startEpochMillis,
+        )
+        assertEquals(
+            Instant.parse("2026-12-23T00:00:00Z").toEpochMilliseconds(),
+            allDayPayload.endEpochMillis,
         )
     }
 }

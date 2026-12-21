@@ -20,6 +20,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.outlined.CalendarToday
 import androidx.compose.material.icons.outlined.ChildCare
+import androidx.compose.material.icons.outlined.EditCalendar
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material3.Button
@@ -44,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import jp.maebashi.kosodate.domain.model.CalendarEventItem
 import jp.maebashi.kosodate.domain.model.ParticipationStatus
+import jp.maebashi.kosodate.platform.rememberAddToCalendarAction
 import jp.maebashi.kosodate.ui.theme.KosodateColors
 import jp.maebashi.kosodate.ui.theme.visualStyle
 import kotlinx.datetime.isoDayNumber
@@ -63,6 +65,7 @@ fun EventDetailSheet(
     onOpenUrl: (String) -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val addToCalendar = rememberAddToCalendarAction()
     val event = item.event
     val weekNames = listOf("月", "火", "水", "木", "金", "土", "日")
     val dayOfWeekLabel = weekNames[(event.eventDate.dayOfWeek.isoDayNumber - 1).coerceIn(0, 6)]
@@ -344,6 +347,33 @@ fun EventDetailSheet(
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
                     text = "イベント主催者のページを開く（外部サイト）",
+                    fontSize = 14.sp,
+                    lineHeight = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            // OS標準カレンダー等へ予定を追加するボタン
+            OutlinedButton(
+                onClick = { addToCalendar(event) },
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp),
+                border = BorderStroke(1.dp, KosodateColors.Primary),
+                colors = ButtonDefaults.outlinedButtonColors(
+                    contentColor = KosodateColors.Primary,
+                ),
+                contentPadding = PaddingValues(vertical = 12.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.EditCalendar,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = "カレンダーに追加",
                     fontSize = 14.sp,
                     lineHeight = 18.sp,
                     fontWeight = FontWeight.Bold,

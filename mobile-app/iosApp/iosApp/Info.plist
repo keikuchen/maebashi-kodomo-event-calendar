@@ -37,5 +37,9 @@
 	<string>Light</string>
 	<key>NSUserNotificationUsageDescription</key>
 	<string>前日に子育てイベントの通知を送信します</string>
+	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+	<string>選択した子育てイベントをカレンダーに登録するために使用します</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>選択した子育てイベントをカレンダーに登録するために使用します</string>
 </dict>
 </plist>
