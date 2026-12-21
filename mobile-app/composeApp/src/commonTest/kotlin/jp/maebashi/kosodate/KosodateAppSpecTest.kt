@@ -1,5 +1,7 @@
 package jp.maebashi.kosodate
 
+import jp.maebashi.kosodate.data.CachedEventsSnapshot
+import jp.maebashi.kosodate.data.EventCacheStorage
 import jp.maebashi.kosodate.data.EventRemoteDataSource
 import jp.maebashi.kosodate.data.EventsFeedResponse
 import jp.maebashi.kosodate.data.KosodateRepositoryImpl
@@ -571,7 +573,12 @@ class KosodateAppSpecTest {
 
         var fetchCount = 0
         var nextResult: Result<EventsFeedResponse> =
-            Result.success(EventsFeedResponse(generatedAt = "v1", events = listOf(initialEvent)))
+            Result.success(
+                EventsFeedResponse(
+                    generatedAt = "2026-12-16T07:45:00+09:00",
+                    events = listOf(initialEvent),
+                )
+            )
         // 2026-12-16 07:50 JST (= 2026-12-15T22:50:00Z)
         var currentNow = Instant.parse("2026-12-15T22:50:00Z")
 
@@ -603,16 +610,24 @@ class KosodateAppSpecTest {
         nextResult = Result.failure(RuntimeException("Offline on train"))
         repo.refreshEventsIfStale()
         assertEquals(2, fetchCount)
-        // 【最重要】更新前のデータが消えずに画面に残り、エラーバナーで邪魔されないこと
+        // 【最重要】更新前のデータが消えずに画面に残り、更新日時つき黄バナー（StaleCacheWarning）に切り替わること
         assertEquals(listOf(initialEvent), repo.allEventsFlow.first())
-        assertTrue(repo.syncStateFlow.first() is EventSyncState.Loaded)
+        val warningState = repo.syncStateFlow.first()
+        assertTrue(warningState is EventSyncState.StaleCacheWarning)
+        assertEquals("2026/12/16 07:45", warningState.lastUpdatedDisplayText)
 
-        // 4. 電波復帰後の 08:12 JST に再度フォアグラウンド復帰 → 前回失敗しているため再試行され最新データへ更新
+        // 4. 電波復帰後の 08:12 JST に再度フォアグラウンド復帰 → 前回失敗しているため再試行され最新データへ更新・黄バナー解除
         currentNow = Instant.parse("2026-12-15T23:12:00Z")
-        nextResult = Result.success(EventsFeedResponse(generatedAt = "v2", events = listOf(updatedEvent)))
+        nextResult = Result.success(
+            EventsFeedResponse(
+                generatedAt = "2026-12-16T08:02:00+09:00",
+                events = listOf(updatedEvent),
+            )
+        )
         repo.refreshEventsIfStale()
         assertEquals(3, fetchCount)
         assertEquals(listOf(updatedEvent), repo.allEventsFlow.first())
+        assertTrue(repo.syncStateFlow.first() is EventSyncState.Loaded)
 
         // 5. さらに 20分後（08:32 JST）に復帰 → 鮮度OKなのでスキップ
         currentNow = Instant.parse("2026-12-15T23:32:00Z")
@@ -654,6 +669,152 @@ class KosodateAppSpecTest {
         assertEquals(
             LocalDate(2027, 3, 1),
             KosodateViewModel.clampMonthStart(LocalDate(2027, 4, 1), today),
+        )
+    }
+
+    // =========================================================================
+    // 仕様⑨: ローカルキャッシュ起動即時表示・全件洗い替え・赤/黄バナー切替＆ソース分離
+    // =========================================================================
+
+    @Test
+    fun spec9_localCacheStartupDisplayAsyncReplaceAndBannerRules() = runTest {
+        val inMemoryCache = mutableMapOf<EventDataSourceMode, CachedEventsSnapshot>()
+        val fakeStorage = object : EventCacheStorage {
+            override fun load(mode: EventDataSourceMode): CachedEventsSnapshot? = inMemoryCache[mode]
+            override fun save(mode: EventDataSourceMode, snapshot: CachedEventsSnapshot) {
+                if (mode != EventDataSourceMode.SEED) {
+                    inMemoryCache[mode] = snapshot
+                }
+            }
+        }
+
+        val today = LocalDate(2026, 12, 21)
+        val cachedEvent = ChildEvent(
+            id = "cached_1",
+            dedupKey = "k:cached_1",
+            title = "キャッシュ済みイベント",
+            eventDate = LocalDate(2026, 12, 25),
+            venueName = "前橋市子育てひろば",
+            tags = listOf(EventTag.TALK),
+            primarySourceUrl = "https://kosodate-hiroba.jp/",
+        )
+        val freshEvent = ChildEvent(
+            id = "fresh_1",
+            dedupKey = "k:fresh_1",
+            title = "最新取得イベント",
+            eventDate = LocalDate(2027, 1, 10),
+            venueName = "前橋中央イベント広場",
+            tags = listOf(EventTag.MOVE),
+            primarySourceUrl = "https://www.igoo.info/events/event/7770/",
+        )
+        val devEvent = ChildEvent(
+            id = "dev_1",
+            dedupKey = "k:dev_1",
+            title = "検証データイベント",
+            eventDate = LocalDate(2027, 1, 12),
+            venueName = "前橋中央イベント広場",
+            tags = listOf(EventTag.MAKE),
+            primarySourceUrl = "https://www.igoo.info/events/event/7886/",
+        )
+
+        // 事前に本番キャッシュが存在する状態で起動（2026/12/21 18:00 JST 生成）
+        inMemoryCache[EventDataSourceMode.PRODUCTION] = CachedEventsSnapshot(
+            feed = EventsFeedResponse(
+                generatedAt = "2026-12-21T18:00:00+09:00",
+                events = listOf(cachedEvent),
+            ),
+            savedAtEpochMillis = Instant.parse("2026-12-21T09:05:00Z").toEpochMilliseconds(),
+        )
+
+        var prodResult: Result<EventsFeedResponse> = Result.failure(RuntimeException("Offline"))
+        val prodRemote = object : EventRemoteDataSource {
+            override suspend fun fetchEvents(): Result<EventsFeedResponse> = prodResult
+        }
+        val devRemote = object : EventRemoteDataSource {
+            override suspend fun fetchEvents(): Result<EventsFeedResponse> =
+                Result.success(
+                    EventsFeedResponse(
+                        generatedAt = "2026-12-21T19:00:00+09:00",
+                        events = listOf(devEvent),
+                    )
+                )
+        }
+
+        val repo = KosodateRepositoryImpl(
+            remoteDataSource = prodRemote,
+            devRemoteDataSource = devRemote,
+            debugSeedProvider = { d -> MaebashiSeedDataSource.getSeedEvents(d) },
+            cacheStorage = fakeStorage,
+            todayProvider = { today },
+            nowProvider = { Instant.parse("2026-12-21T11:30:00Z") }, // 20:30 JST
+        )
+
+        // 1. 起動直後（通信前）にローカルキャッシュのイベントが即座に表示されること
+        assertEquals(listOf(cachedEvent), repo.allEventsFlow.first())
+
+        // 2. 起動時の非同期取得が失敗 → キャッシュ1件以上あるので黄バナー＆キャッシュ維持
+        repo.refreshEvents()
+        assertEquals(listOf(cachedEvent), repo.allEventsFlow.first())
+        val warn = repo.syncStateFlow.first()
+        assertTrue(warn is EventSyncState.StaleCacheWarning)
+        assertEquals("2026/12/21 18:00", warn.lastUpdatedDisplayText)
+        assertEquals(listOf(cachedEvent), inMemoryCache[EventDataSourceMode.PRODUCTION]?.feed?.events)
+
+        // 3. 通信復旧して取得成功 → 画面もローカルキャッシュも全件洗い替えされ、黄バナー解除
+        prodResult = Result.success(
+            EventsFeedResponse(
+                generatedAt = "2026-12-21T20:00:00+09:00",
+                events = listOf(freshEvent),
+            )
+        )
+        repo.refreshEvents()
+        assertEquals(listOf(freshEvent), repo.allEventsFlow.first())
+        assertEquals(listOf(freshEvent), inMemoryCache[EventDataSourceMode.PRODUCTION]?.feed?.events)
+        assertTrue(repo.syncStateFlow.first() is EventSyncState.Loaded)
+
+        // 4. DEV_BRANCH・SEED へ切り替えても PRODUCTION キャッシュが汚染されないこと
+        repo.setDataSourceMode(EventDataSourceMode.DEV_BRANCH)
+        assertEquals(listOf(devEvent), repo.allEventsFlow.first())
+        assertEquals(listOf(devEvent), inMemoryCache[EventDataSourceMode.DEV_BRANCH]?.feed?.events)
+        assertEquals(listOf(freshEvent), inMemoryCache[EventDataSourceMode.PRODUCTION]?.feed?.events)
+
+        repo.setDataSourceMode(EventDataSourceMode.SEED)
+        assertFalse(inMemoryCache.containsKey(EventDataSourceMode.SEED))
+        assertEquals(listOf(freshEvent), inMemoryCache[EventDataSourceMode.PRODUCTION]?.feed?.events)
+
+        // 5. キャッシュがすべて表示対象期間外（期限切れ）の状態でオフライン失敗 → 赤バナー（Error）になること
+        val expiredCache = mutableMapOf(
+            EventDataSourceMode.PRODUCTION to CachedEventsSnapshot(
+                feed = EventsFeedResponse(
+                    generatedAt = null,
+                    events = listOf(cachedEvent.copy(eventDate = LocalDate(2026, 8, 1))),
+                ),
+                savedAtEpochMillis = Instant.parse("2026-08-01T00:00:00Z").toEpochMilliseconds(),
+            )
+        )
+        val expiredRepo = KosodateRepositoryImpl(
+            remoteDataSource = object : EventRemoteDataSource {
+                override suspend fun fetchEvents(): Result<EventsFeedResponse> =
+                    Result.failure(RuntimeException("Offline"))
+            },
+            cacheStorage = object : EventCacheStorage {
+                override fun load(mode: EventDataSourceMode) = expiredCache[mode]
+                override fun save(mode: EventDataSourceMode, snapshot: CachedEventsSnapshot) {
+                    expiredCache[mode] = snapshot
+                }
+            },
+            todayProvider = { today },
+        )
+        expiredRepo.refreshEvents()
+        assertTrue(expiredRepo.syncStateFlow.first() is EventSyncState.Error)
+
+        // 6. generatedAt が null の場合は savedAtEpochMillis が JST 24時間表記へフォールバックすること
+        assertEquals(
+            "2026/12/21 18:05",
+            KosodateRepositoryImpl.formatUpdatedAtJst(
+                generatedAt = null,
+                savedAtEpochMillis = Instant.parse("2026-12-21T09:05:00Z").toEpochMilliseconds(),
+            ),
         )
     }
 }

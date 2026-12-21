@@ -19,10 +19,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.datetime.Clock
+import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
 import kotlinx.datetime.todayIn
 import kotlin.time.Duration.Companion.hours
@@ -59,6 +61,7 @@ class KosodateRepositoryImpl(
     private val remoteDataSource: EventRemoteDataSource? = null,
     private val devRemoteDataSource: EventRemoteDataSource? = null,
     private val debugSeedProvider: ((LocalDate) -> List<ChildEvent>)? = null,
+    private val cacheStorage: EventCacheStorage = NoOpEventCacheStorage,
     initialEvents: List<ChildEvent> = emptyList(),
     initialChildren: List<ChildProfile> = emptyList(),
     initialSettings: UserSettings = UserSettings(),
@@ -75,8 +78,13 @@ class KosodateRepositoryImpl(
     private val _dataSourceModeFlow = MutableStateFlow(EventDataSourceMode.PRODUCTION)
     override val dataSourceModeFlow: StateFlow<EventDataSourceMode> = _dataSourceModeFlow.asStateFlow()
 
+    private var currentCachedSnapshot: CachedEventsSnapshot? =
+        if (initialEvents.isEmpty()) cacheStorage.load(EventDataSourceMode.PRODUCTION) else null
     private var lastSuccessFetchAt: Instant? = null
     private var inFlightMode: EventDataSourceMode? = null
+
+    private val startupEvents: List<ChildEvent> =
+        if (initialEvents.isNotEmpty()) initialEvents else currentCachedSnapshot?.feed?.events.orEmpty()
 
     private val _childrenFlow = MutableStateFlow(
         initialChildren.sortedWith(compareBy<ChildProfile> { it.sortOrder }.thenBy { it.id })
@@ -89,11 +97,15 @@ class KosodateRepositoryImpl(
     private val _statusesFlow = MutableStateFlow(initialStatuses)
     override val statusesFlow: StateFlow<Map<String, ParticipationStatus>> = _statusesFlow.asStateFlow()
 
-    private val _allEventsFlow = MutableStateFlow(initialEvents)
+    private val _allEventsFlow = MutableStateFlow(startupEvents)
     override val allEventsFlow: StateFlow<List<ChildEvent>> = _allEventsFlow.asStateFlow()
 
     private val _syncStateFlow = MutableStateFlow<EventSyncState>(
-        if (initialEvents.isNotEmpty()) EventSyncState.Loaded() else EventSyncState.Idle
+        when {
+            initialEvents.isNotEmpty() -> EventSyncState.Loaded()
+            currentCachedSnapshot != null -> EventSyncState.Loaded(generatedAt = currentCachedSnapshot?.feed?.generatedAt)
+            else -> EventSyncState.Idle
+        }
     )
     override val syncStateFlow: StateFlow<EventSyncState> = _syncStateFlow.asStateFlow()
 
@@ -110,12 +122,15 @@ class KosodateRepositoryImpl(
         if (inFlightMode == currentMode) return
 
         val now = nowProvider()
-        val hasExistingEvents = _allEventsFlow.value.isNotEmpty()
-        if (hasExistingEvents && !isFeedStale(lastSuccessFetchAt, now)) {
+        val hasDisplayableEvents = hasEventsInDisplayWindow(_allEventsFlow.value, todayProvider())
+        val hasWarningOrError =
+            _syncStateFlow.value is EventSyncState.StaleCacheWarning ||
+                _syncStateFlow.value is EventSyncState.Error
+        if (hasDisplayableEvents && !hasWarningOrError && !isFeedStale(lastSuccessFetchAt, now)) {
             return
         }
         // すでに表示中のデータがある場合は画面を消さず裏で静かに更新する
-        performRefresh(silent = hasExistingEvents)
+        performRefresh(silent = hasDisplayableEvents)
     }
 
     private suspend fun performRefresh(silent: Boolean) {
@@ -161,7 +176,15 @@ class KosodateRepositoryImpl(
             dataSource.fetchEvents()
                 .onSuccess { feed ->
                     if (_dataSourceModeFlow.value == expectedMode) {
-                        lastSuccessFetchAt = nowProvider()
+                        val now = nowProvider()
+                        val snapshot = CachedEventsSnapshot(
+                            feed = feed,
+                            savedAtEpochMillis = now.toEpochMilliseconds(),
+                        )
+                        // 最新取得成功時のみローカルストレージを全件洗い替えする
+                        cacheStorage.save(expectedMode, snapshot)
+                        currentCachedSnapshot = snapshot
+                        lastSuccessFetchAt = now
                         _allEventsFlow.value = feed.events
                         _syncStateFlow.value = EventSyncState.Loaded(generatedAt = feed.generatedAt)
                         resyncActiveNotifications(today = todayProvider())
@@ -170,12 +193,28 @@ class KosodateRepositoryImpl(
                 .onFailure {
                     // 【重要】
                     // - 取得失敗時にシードデータへフォールバックしない（嘘の情報を表示しないため）
-                    // - すでに取得済みのデータがある場合は _allEventsFlow を消さず更新前のデータを画面に残す
+                    // - ローカルキャッシュは上書きせず、既存イベントを画面に残したまま状態バナーを切り替える
+                    //   - 表示対象期間（当月〜3ヶ月先）にイベントが1件以上ある → 黄バナー（更新日時つき）
+                    //   - 表示対象期間のイベントが0件 → 赤バナー
                     // - lastSuccessFetchAt を更新しないため、次回のフォアグラウンド復帰時に自動で再試行される
-                    if (_dataSourceModeFlow.value == expectedMode && !silent) {
-                        _syncStateFlow.value = EventSyncState.Error(
-                            message = "イベント情報を取得できませんでした。通信環境を確認して再読み込みしてください。"
+                    if (_dataSourceModeFlow.value == expectedMode) {
+                        val hasDisplayableEvents = hasEventsInDisplayWindow(
+                            events = _allEventsFlow.value,
+                            today = todayProvider(),
                         )
+                        if (hasDisplayableEvents) {
+                            val updatedText = formatUpdatedAtJst(
+                                generatedAt = currentCachedSnapshot?.feed?.generatedAt,
+                                savedAtEpochMillis = currentCachedSnapshot?.savedAtEpochMillis,
+                            )
+                            _syncStateFlow.value = EventSyncState.StaleCacheWarning(
+                                lastUpdatedDisplayText = updatedText,
+                            )
+                        } else {
+                            _syncStateFlow.value = EventSyncState.Error(
+                                message = "イベント情報を取得できませんでした。通信環境を確認して再読み込みしてください。"
+                            )
+                        }
                     }
                 }
         } finally {
@@ -196,9 +235,13 @@ class KosodateRepositoryImpl(
 
         _dataSourceModeFlow.value = mode
         lastSuccessFetchAt = null
-        // モード切替時は別ソースの古いイベントが残らないようクリアしてから取得する
+        // モード切替時は切替先ソース専用のキャッシュを読み込んでから最新取得する（他ソースのキャッシュとは完全分離）
         if (mode != EventDataSourceMode.SEED) {
-            _allEventsFlow.value = emptyList()
+            val cached = cacheStorage.load(mode)
+            currentCachedSnapshot = cached
+            _allEventsFlow.value = cached?.feed?.events.orEmpty()
+        } else {
+            currentCachedSnapshot = null
         }
         refreshEvents()
     }
@@ -399,6 +442,47 @@ class KosodateRepositoryImpl(
             return SCHEDULED_PUBLISH_SLOT_MINUTES.any { slot ->
                 lastMin < slot && nowMin >= slot
             }
+        }
+
+        /**
+         * 現在のカレンダー表示対象期間（当月1日〜3ヶ月先の月末）内に有効なイベントが1件以上存在するかを判定する
+         */
+        internal fun hasEventsInDisplayWindow(
+            events: List<ChildEvent>,
+            today: LocalDate,
+        ): Boolean {
+            if (events.isEmpty()) return false
+            val windowStart = LocalDate(today.year, today.monthNumber, 1)
+            val afterEndMonthStart = windowStart.plus(DatePeriod(months = 4))
+            return events.any { event ->
+                !event.isCancelled &&
+                    event.eventDate >= windowStart &&
+                    event.eventDate < afterEndMonthStart
+            }
+        }
+
+        /**
+         * `events.json` の `generatedAt`（優先）または端末保存時刻から、
+         * JST 24時間表記の `yyyy/MM/dd HH:mm` 文字列を生成する
+         */
+        internal fun formatUpdatedAtJst(
+            generatedAt: String?,
+            savedAtEpochMillis: Long?,
+        ): String? {
+            val instant = generatedAt
+                ?.trim()
+                ?.takeIf { it.isNotEmpty() }
+                ?.let { runCatching { Instant.parse(it) }.getOrNull() }
+                ?: savedAtEpochMillis?.let { Instant.fromEpochMilliseconds(it) }
+                ?: return null
+
+            val jst = instant.toLocalDateTime(JST_TIME_ZONE)
+            val yyyy = jst.year.toString().padStart(4, '0')
+            val mm = jst.monthNumber.toString().padStart(2, '0')
+            val dd = jst.dayOfMonth.toString().padStart(2, '0')
+            val hh = jst.hour.toString().padStart(2, '0')
+            val min = jst.minute.toString().padStart(2, '0')
+            return "$yyyy/$mm/$dd $hh:$min"
         }
     }
 }

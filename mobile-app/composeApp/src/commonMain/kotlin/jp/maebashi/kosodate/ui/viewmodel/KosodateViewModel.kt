@@ -51,6 +51,15 @@ data class KosodateUiState(
 
     val loadErrorMessage: String?
         get() = (syncState as? EventSyncState.Error)?.message
+
+    val staleCacheWarningMessage: String?
+        get() = (syncState as? EventSyncState.StaleCacheWarning)?.let { warning ->
+            if (!warning.lastUpdatedDisplayText.isNullOrBlank()) {
+                "データ更新に失敗しました。情報が古い可能性があります。更新日時: ${warning.lastUpdatedDisplayText}"
+            } else {
+                "データ更新に失敗しました。情報が古い可能性があります。"
+            }
+        }
     /**
      * 日付ごとの対象イベント一覧マップ（カレンダーグリッドの件数・ドット表示用）
      */

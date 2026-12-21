@@ -234,6 +234,54 @@ fun CalendarScreen(
             }
         }
 
+        uiState.staleCacheWarningMessage?.let { warningMsg ->
+            val warningBg = Color(0xFFFFF8E1)
+            val warningFg = Color(0xFF7D5A00)
+            Surface(
+                color = warningBg,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Row(
+                        modifier = Modifier.weight(1f),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.WarningAmber,
+                            contentDescription = null,
+                            tint = warningFg,
+                            modifier = Modifier.size(16.dp),
+                        )
+                        Text(
+                            text = warningMsg,
+                            fontSize = 12.sp,
+                            lineHeight = 16.sp,
+                            color = warningFg,
+                        )
+                    }
+                    TextButton(
+                        onClick = onRefreshEvents,
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                    ) {
+                        Text(
+                            text = "再試行",
+                            fontSize = 12.sp,
+                            lineHeight = 16.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = warningFg,
+                        )
+                    }
+                }
+            }
+        }
+
         val navBarBottomPadding = WindowInsets.navigationBars
             .asPaddingValues()
             .calculateBottomPadding()
