@@ -45,9 +45,10 @@ class KosodateUiScreenshotTest {
     @get:Rule
     val composeTestRule = createComposeRule()
 
+    // Base と Head を同一ランナー上で比較するため、1文字の変更や 1dp のアイコンズレも確実に検知できるよう閾値は 0 に設定
     private val screenshotOptions = RoborazziOptions(
         compareOptions = RoborazziOptions.CompareOptions(
-            changeThreshold = 0.005f,
+            changeThreshold = 0.0f,
         ),
     )
 
