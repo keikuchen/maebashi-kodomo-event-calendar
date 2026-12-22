@@ -35,11 +35,11 @@ jobs:
     name: Android Tests, Release Check & Roborazzi UI Diff
     runs-on: ubuntu-latest
     steps:
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -57,7 +57,7 @@ jobs:
           if grep -q "roborazzi" mobile-app/composeApp/build.gradle.kts; then
             echo "Roborazzi detected on base commit; recording baseline screenshots..."
             chmod +x mobile-app/gradlew
-            mobile-app/gradlew -p mobile-app :composeApp:recordRoborazziDebug
+            mobile-app/gradlew -p mobile-app :composeApp:recordRoborazziDebug --stacktrace
             if compgen -G "mobile-app/composeApp/build/outputs/roborazzi/*.png" > /dev/null; then
               cp mobile-app/composeApp/build/outputs/roborazzi/*.png /tmp/roborazzi-baseline/
             fi
@@ -82,7 +82,7 @@ jobs:
         run: |
           set -euo pipefail
           chmod +x mobile-app/gradlew
-          mobile-app/gradlew -p mobile-app :composeApp:compareRoborazziDebug :composeApp:assembleRelease
+          mobile-app/gradlew -p mobile-app :composeApp:compareRoborazziDebug :composeApp:assembleRelease --stacktrace
 
       - name: Publish Roborazzi diff images and build PR comment
         run: |
