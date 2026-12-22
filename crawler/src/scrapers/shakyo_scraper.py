@@ -34,8 +34,10 @@ DEFAULT_SHAKYO_URL = "https://www.mae-shakyo.or.jp/child/salon/"
 
 
 def _normalize_rule_text(text: str) -> str:
-    """全角英数字・記号をNFKC正規化し、波ダッシュやハイフン類を統一する"""
+    """全角英数字・記号をNFKC正規化し、正午表記や波ダッシュ・ハイフン類を統一する"""
     norm = unicodedata.normalize("NFKC", text)
+    # 「正午」を時刻レンジ抽出できるよう「12時00分」へ正規化
+    norm = norm.replace("正午", "12時00分")
     # 各種波ダッシュ・長音・チルダ・ハイフンを「〜」に統一（時刻範囲抽出用）
     norm = re.sub(r"[~～〜〰﹣－—–−]", "〜", norm)
     return norm.strip()
@@ -91,8 +93,9 @@ def extract_time_range(rule_text: str) -> tuple[Optional[str], Optional[str]]:
         return start, end
 
     # パターン2: 「時」「分」表記 (例: 午前10時〜11時30分, 午後1時30分〜3時, 10時から16時)
+    # 「2時間30分」のような所要時間を時刻として誤認しないよう (?!間) を付ける
     jp_time_pattern = re.compile(
-        r"(午前|午後)?\s*(\d{1,2})\s*時\s*(?:(\d{1,2})\s*分|(半))?\s*(?:〜|から|-)\s*(午前|午後)?\s*(\d{1,2})\s*時\s*(?:(\d{1,2})\s*分|(半))?"
+        r"(午前|午後)?\s*(\d{1,2})\s*時(?!間)\s*(?:(\d{1,2})\s*分|(半))?\s*(?:〜|から|-)\s*(午前|午後)?\s*(\d{1,2})\s*時(?!間)\s*(?:(\d{1,2})\s*分|(半))?"
     )
     m = jp_time_pattern.search(norm)
     if m:
@@ -115,8 +118,8 @@ def extract_time_range(rule_text: str) -> tuple[Optional[str], Optional[str]]:
         ampm1, h1, m1 = single_colon.groups()
         return _parse_single_time(ampm1, h1, m1), None
 
-    # パターン4: 単一の「時」「分」表記 (例: 10時〜, 午前10時30分〜)
-    single_jp = re.search(r"(午前|午後)?\s*(\d{1,2})\s*時\s*(?:(\d{1,2})\s*分|(半))?", norm)
+    # パターン4: 単一の「時」「分」表記 (例: 10時〜, 午前10時30分〜 / 「2時間」等の所要時間は除外)
+    single_jp = re.search(r"(午前|午後)?\s*(\d{1,2})\s*時(?!間)\s*(?:(\d{1,2})\s*分|(半))?", norm)
     if single_jp:
         ampm1, h1, m1, half1 = single_jp.groups()
         if m1 is None and half1 == "半":
