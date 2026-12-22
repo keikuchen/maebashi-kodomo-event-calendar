@@ -62,10 +62,11 @@ class KosodateRepositoryImpl(
     private val devRemoteDataSource: EventRemoteDataSource? = null,
     private val debugSeedProvider: ((LocalDate) -> List<ChildEvent>)? = null,
     private val cacheStorage: EventCacheStorage = NoOpEventCacheStorage,
+    private val userStateStorage: UserStateStorage = NoOpUserStateStorage,
     initialEvents: List<ChildEvent> = emptyList(),
-    initialChildren: List<ChildProfile> = emptyList(),
-    initialSettings: UserSettings = UserSettings(),
-    initialStatuses: Map<String, ParticipationStatus> = emptyMap(),
+    initialChildren: List<ChildProfile>? = null,
+    initialSettings: UserSettings? = null,
+    initialStatuses: Map<String, ParticipationStatus>? = null,
     private val todayProvider: () -> LocalDate = {
         Clock.System.todayIn(JST_TIME_ZONE)
     },
@@ -78,6 +79,8 @@ class KosodateRepositoryImpl(
     private val _dataSourceModeFlow = MutableStateFlow(EventDataSourceMode.PRODUCTION)
     override val dataSourceModeFlow: StateFlow<EventDataSourceMode> = _dataSourceModeFlow.asStateFlow()
 
+    private val persistedUserState: PersistedUserState? = userStateStorage.load()
+
     private var currentCachedSnapshot: CachedEventsSnapshot? =
         if (initialEvents.isEmpty()) cacheStorage.load(EventDataSourceMode.PRODUCTION) else null
     private var lastSuccessFetchAt: Instant? = null
@@ -86,15 +89,24 @@ class KosodateRepositoryImpl(
     private val startupEvents: List<ChildEvent> =
         if (initialEvents.isNotEmpty()) initialEvents else currentCachedSnapshot?.feed?.events.orEmpty()
 
-    private val _childrenFlow = MutableStateFlow(
-        initialChildren.sortedWith(compareBy<ChildProfile> { it.sortOrder }.thenBy { it.id })
-    )
+    private val startupChildren: List<ChildProfile> =
+        (initialChildren ?: persistedUserState?.children.orEmpty())
+            .sortedWith(compareBy<ChildProfile> { it.sortOrder }.thenBy { it.id })
+
+    private val startupSettings: UserSettings =
+        initialSettings ?: persistedUserState?.settings ?: UserSettings()
+
+    private val startupStatuses: Map<String, ParticipationStatus> =
+        (initialStatuses ?: persistedUserState?.statuses.orEmpty())
+            .filterValues { it != ParticipationStatus.UNSET }
+
+    private val _childrenFlow = MutableStateFlow(startupChildren)
     override val childrenFlow: StateFlow<List<ChildProfile>> = _childrenFlow.asStateFlow()
 
-    private val _settingsFlow = MutableStateFlow(initialSettings)
+    private val _settingsFlow = MutableStateFlow(startupSettings)
     override val settingsFlow: StateFlow<UserSettings> = _settingsFlow.asStateFlow()
 
-    private val _statusesFlow = MutableStateFlow(initialStatuses)
+    private val _statusesFlow = MutableStateFlow(startupStatuses)
     override val statusesFlow: StateFlow<Map<String, ParticipationStatus>> = _statusesFlow.asStateFlow()
 
     private val _allEventsFlow = MutableStateFlow(startupEvents)
@@ -317,6 +329,7 @@ class KosodateRepositoryImpl(
                 .mapIndexed { idx, item -> item.copy(sortOrder = idx) }
         }
 
+        persistCurrentUserState()
         resyncActiveNotifications(today = todayProvider())
     }
 
@@ -328,6 +341,7 @@ class KosodateRepositoryImpl(
                 .mapIndexed { idx, item -> item.copy(sortOrder = idx) }
         }
 
+        persistCurrentUserState()
         resyncActiveNotifications(today = todayProvider())
     }
 
@@ -337,6 +351,7 @@ class KosodateRepositoryImpl(
             notifyMinute = settings.notifyMinute.coerceIn(0, 59),
         )
         _settingsFlow.value = normalizedSettings
+        persistCurrentUserState()
 
         if (!normalizedSettings.pushEnabled) {
             notificationScheduler.cancelAllNotifications()
@@ -351,8 +366,13 @@ class KosodateRepositoryImpl(
         today: LocalDate,
     ) {
         _statusesFlow.update { currentMap ->
-            currentMap + (eventId to status)
+            if (status == ParticipationStatus.UNSET) {
+                currentMap - eventId
+            } else {
+                currentMap + (eventId to status)
+            }
         }
+        persistCurrentUserState()
 
         val event = _allEventsFlow.value.firstOrNull { it.id == eventId }
         if (event == null) {
@@ -375,6 +395,17 @@ class KosodateRepositoryImpl(
             matchedChildLabels = matchedLabels,
             settings = currentSettings,
             today = today,
+        )
+    }
+
+    private fun persistCurrentUserState() {
+        val cleanedStatuses = _statusesFlow.value.filterValues { it != ParticipationStatus.UNSET }
+        userStateStorage.save(
+            PersistedUserState(
+                children = _childrenFlow.value,
+                settings = _settingsFlow.value,
+                statuses = cleanedStatuses,
+            )
         )
     }
 

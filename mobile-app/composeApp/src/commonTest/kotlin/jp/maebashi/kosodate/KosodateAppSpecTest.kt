@@ -6,6 +6,9 @@ import jp.maebashi.kosodate.data.EventRemoteDataSource
 import jp.maebashi.kosodate.data.EventsFeedResponse
 import jp.maebashi.kosodate.data.KosodateRepositoryImpl
 import jp.maebashi.kosodate.data.MaebashiSeedDataSource
+import jp.maebashi.kosodate.data.PersistedUserState
+import jp.maebashi.kosodate.data.UserStateCodec
+import jp.maebashi.kosodate.data.UserStateStorage
 import jp.maebashi.kosodate.domain.model.ChildEvent
 import jp.maebashi.kosodate.domain.model.ChildProfile
 import jp.maebashi.kosodate.domain.model.EventDataSourceMode
@@ -883,5 +886,87 @@ class KosodateAppSpecTest {
             Instant.parse("2026-12-23T00:00:00Z").toEpochMilliseconds(),
             allDayPayload.endEpochMillis,
         )
+    }
+
+    // =========================================================================
+    // 仕様⑪: 子ども情報・設定・参加ステータスの永続化＆アプリ再起動後の復元 (#7)
+    // =========================================================================
+
+    @Test
+    fun spec11_userStatePersistenceRestoresChildrenSettingsAndStatusesAcrossRestarts() = runTest {
+        var persistedRawJson: String? = null
+        val roundTripJsonStorage = object : UserStateStorage {
+            override fun load(): PersistedUserState? = persistedRawJson?.let { UserStateCodec.decode(it) }
+            override fun save(state: PersistedUserState) {
+                persistedRawJson = UserStateCodec.encode(state)
+            }
+        }
+
+        val sampleEvent = ChildEvent(
+            id = "evt_persist_1",
+            dedupKey = "k:persist_1",
+            title = "親子リトミック",
+            eventDate = testTomorrow,
+            venueName = "前橋市子育てひろば",
+            tags = listOf(EventTag.LISTEN),
+            primarySourceUrl = "https://kosodate-hiroba.jp/",
+        )
+        val sampleEvent2 = sampleEvent.copy(id = "evt_persist_2", dedupKey = "k:persist_2")
+
+        // 1回目起動: 子ども2人追加→1人編集→1人削除、設定変更、ステータス更新（UNSET戻し含む）
+        val firstSessionRepo = KosodateRepositoryImpl(
+            userStateStorage = roundTripJsonStorage,
+            initialEvents = listOf(sampleEvent, sampleEvent2),
+            todayProvider = { testToday },
+        )
+        firstSessionRepo.upsertChild(
+            ChildProfile(id = "c1", label = "第一子", birthDate = LocalDate(2023, 5, 10), sortOrder = 0)
+        )
+        firstSessionRepo.upsertChild(
+            ChildProfile(id = "c2", label = "第二子", birthDate = LocalDate(2026, 2, 1), sortOrder = 1)
+        )
+        firstSessionRepo.upsertChild(
+            ChildProfile(id = "c1", label = "たろう", birthDate = LocalDate(2023, 5, 10), sortOrder = 0)
+        )
+        firstSessionRepo.updateSettings(
+            UserSettings(
+                includeAmbiguousAge = false,
+                pushEnabled = false,
+                notifyHour = 20,
+                notifyMinute = 30,
+            )
+        )
+        firstSessionRepo.updateEventStatus("evt_persist_1", ParticipationStatus.GOING, testToday)
+        firstSessionRepo.updateEventStatus("evt_persist_2", ParticipationStatus.INTERESTED, testToday)
+        // UNSET に戻したエントリは保存マップから除去されること
+        firstSessionRepo.updateEventStatus("evt_persist_2", ParticipationStatus.UNSET, testToday)
+        firstSessionRepo.deleteChild("c2")
+
+        assertTrue(persistedRawJson != null)
+
+        // 2回目起動（アプリ再起動をシミュレート: 新しい Repository インスタンスを生成）
+        val restartedRepo = KosodateRepositoryImpl(
+            userStateStorage = roundTripJsonStorage,
+            initialEvents = listOf(sampleEvent, sampleEvent2),
+            todayProvider = { testToday },
+        )
+
+        val restoredChildren = restartedRepo.childrenFlow.first()
+        assertEquals(1, restoredChildren.size)
+        assertEquals("c1", restoredChildren[0].id)
+        assertEquals("たろう", restoredChildren[0].label)
+        assertEquals(LocalDate(2023, 5, 10), restoredChildren[0].birthDate)
+
+        val restoredSettings = restartedRepo.settingsFlow.first()
+        assertEquals(false, restoredSettings.includeAmbiguousAge)
+        assertEquals(false, restoredSettings.pushEnabled)
+        assertEquals(20, restoredSettings.notifyHour)
+        assertEquals(30, restoredSettings.notifyMinute)
+
+        val restoredStatuses = restartedRepo.statusesFlow.first()
+        assertEquals(mapOf("evt_persist_1" to ParticipationStatus.GOING), restoredStatuses)
+
+        // 破損した JSON を読み込んでもクラッシュせず安全に null へフォールバックすること
+        assertEquals(null, UserStateCodec.decode("{broken json"))
     }
 }
