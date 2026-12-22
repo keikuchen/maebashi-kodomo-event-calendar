@@ -9,6 +9,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.remember
 import jp.maebashi.kosodate.data.AndroidEventCacheStorage
+import jp.maebashi.kosodate.data.AndroidUserStateStorage
 import jp.maebashi.kosodate.data.KosodateRepositoryImpl
 import jp.maebashi.kosodate.data.KtorEventRemoteDataSource
 import jp.maebashi.kosodate.platform.AndroidExternalUrlLauncher
@@ -53,6 +54,7 @@ class MainActivity : ComponentActivity() {
                     devRemoteDataSource = provideAndroidDevRemoteDataSource(),
                     debugSeedProvider = provideAndroidDebugSeedProvider(),
                     cacheStorage = AndroidEventCacheStorage(appContext),
+                    userStateStorage = AndroidUserStateStorage(appContext),
                 )
             }
 

@@ -3,6 +3,7 @@ package jp.maebashi.kosodate
 import androidx.compose.runtime.remember
 import androidx.compose.ui.window.ComposeUIViewController
 import jp.maebashi.kosodate.data.IosEventCacheStorage
+import jp.maebashi.kosodate.data.IosUserStateStorage
 import jp.maebashi.kosodate.data.KosodateRepositoryImpl
 import jp.maebashi.kosodate.data.KtorEventRemoteDataSource
 import jp.maebashi.kosodate.data.MaebashiSeedDataSource
@@ -35,6 +36,7 @@ fun MainViewController(
                 null
             },
             cacheStorage = IosEventCacheStorage(),
+            userStateStorage = IosUserStateStorage(),
         )
     }
 
