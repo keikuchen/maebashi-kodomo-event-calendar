@@ -1,0 +1,129 @@
+name: PR CI & Roborazzi UI Diff
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: pr-ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  crawler-tests:
+    name: Crawler Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR head
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run crawler unit tests
+        run: python3 -m unittest discover -s crawler/tests -v
+
+  android-test-and-roborazzi:
+    name: Android Tests, Release Check & Roborazzi UI Diff
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Checkout PR base to record baseline screenshots
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+
+      - name: Record baseline screenshots on base commit (if Roborazzi is configured)
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/roborazzi-baseline
+          mkdir -p /tmp/roborazzi-baseline
+          if grep -q "roborazzi" mobile-app/composeApp/build.gradle.kts; then
+            echo "Roborazzi detected on base commit; recording baseline screenshots..."
+            chmod +x mobile-app/gradlew
+            mobile-app/gradlew -p mobile-app :composeApp:recordRoborazziDebug --stacktrace
+            if compgen -G "mobile-app/composeApp/build/outputs/roborazzi/*.png" > /dev/null; then
+              cp mobile-app/composeApp/build/outputs/roborazzi/*.png /tmp/roborazzi-baseline/
+            fi
+          else
+            echo "Base commit does not have Roborazzi yet; all PR screenshots will be reported as newly added."
+          fi
+
+      - name: Checkout PR head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Restore baseline screenshots into build output directory
+        run: |
+          set -euo pipefail
+          mkdir -p mobile-app/composeApp/build/outputs/roborazzi
+          if compgen -G "/tmp/roborazzi-baseline/*.png" > /dev/null; then
+            cp /tmp/roborazzi-baseline/*.png mobile-app/composeApp/build/outputs/roborazzi/
+          fi
+
+      - name: Run Android unit tests, Roborazzi comparison & Release build verification
+        run: |
+          set -euo pipefail
+          chmod +x mobile-app/gradlew
+          mobile-app/gradlew -p mobile-app :composeApp:compareRoborazziDebug :composeApp:assembleRelease --stacktrace
+
+      - name: Publish Roborazzi diff images and build PR comment
+        run: |
+          python3 .github/scripts/publish_roborazzi_report.py \
+            --summary-json mobile-app/composeApp/build/test-results/roborazzi/results-summary.json \
+            --comment-out /tmp/roborazzi-comment.md \
+            --repo "${{ github.repository }}" \
+            --pr-number "${{ github.event.pull_request.number }}" \
+            --head-sha "${{ github.event.pull_request.head.sha }}"
+
+      - name: Post or update PR UI diff comment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          MARKER="<!-- roborazzi-ui-diff-comment -->"
+          EXISTING_ID=$(gh api \
+            "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments" \
+            --paginate \
+            --jq ".[] | select(.body | contains(\"$MARKER\")) | .id" | head -n 1 || true)
+
+          if [ -n "$EXISTING_ID" ]; then
+            gh api \
+              --method PATCH \
+              "repos/${{ github.repository }}/issues/comments/$EXISTING_ID" \
+              -F body=@/tmp/roborazzi-comment.md >/dev/null
+            echo "Updated existing Roborazzi PR comment #$EXISTING_ID"
+          else
+            gh api \
+              --method POST \
+              "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments" \
+              -F body=@/tmp/roborazzi-comment.md >/dev/null
+            echo "Created new Roborazzi PR comment"
+          fi
+
+      - name: Upload Roborazzi screenshots artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: roborazzi-screenshots-pr-${{ github.event.pull_request.number }}
+          path: |
+            mobile-app/composeApp/build/outputs/roborazzi/
+            mobile-app/composeApp/build/test-results/roborazzi/results-summary.json
+          retention-days: 7
