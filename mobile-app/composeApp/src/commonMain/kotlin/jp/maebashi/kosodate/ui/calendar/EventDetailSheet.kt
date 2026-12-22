@@ -2,6 +2,7 @@ package jp.maebashi.kosodate.ui.calendar
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -28,6 +29,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
@@ -40,7 +42,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import jp.maebashi.kosodate.domain.model.CalendarEventItem
@@ -330,7 +334,7 @@ fun EventDetailSheet(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // 主催者ページへの外部URLリンクボタン
+            // 出典ページへの外部URLリンクボタン
             Button(
                 onClick = { onOpenUrl(event.primarySourceUrl) },
                 modifier = Modifier.fillMaxWidth(),
@@ -348,7 +352,7 @@ fun EventDetailSheet(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "イベント主催者のページを開く（外部サイト）",
+                    text = "出典ページを開く",
                     fontSize = 14.sp,
                     lineHeight = 18.sp,
                     fontWeight = FontWeight.Bold,
@@ -444,30 +448,44 @@ private fun DetailRow(
     label: String,
     value: String,
 ) {
+    // 1行目の lineHeight (18.sp) を Trim.None + Alignment.Center で固定し、
+    // アイコンも同じ高さの Box 内で中央揃えにすることで、Android / iOS 問わず1行目テキストと縦位置を一致させる
+    val rowLineHeight = 18.sp
+    val firstLineHeightDp = with(LocalDensity.current) { rowLineHeight.toDp() }
+    val rowTextStyle = LocalTextStyle.current.copy(
+        fontSize = 13.sp,
+        lineHeight = rowLineHeight,
+        lineHeightStyle = LineHeightStyle(
+            alignment = LineHeightStyle.Alignment.Center,
+            trim = LineHeightStyle.Trim.None,
+        ),
+    )
+
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.Top,
     ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = KosodateColors.TextSecondary,
-            modifier = Modifier
-                .padding(top = 1.dp)
-                .size(16.dp),
-        )
+        Box(
+            modifier = Modifier.height(firstLineHeightDp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = KosodateColors.TextSecondary,
+                modifier = Modifier.size(16.dp),
+            )
+        }
         Spacer(modifier = Modifier.width(6.dp))
         Text(
             text = "$label：",
-            fontSize = 13.sp,
-            lineHeight = 18.sp,
+            style = rowTextStyle,
             fontWeight = FontWeight.SemiBold,
             color = KosodateColors.TextSecondary,
         )
         Text(
             text = value,
-            fontSize = 13.sp,
-            lineHeight = 18.sp,
+            style = rowTextStyle,
             color = KosodateColors.TextPrimary,
             fontWeight = FontWeight.Medium,
             modifier = Modifier.weight(1f),
