@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,11 +34,21 @@ private enum class AppDestination {
 fun MaebashiKosodateApp(
     viewModel: KosodateViewModel,
     modifier: Modifier = Modifier,
+    pendingNotificationEventId: String? = null,
+    onConsumeNotificationEvent: () -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsState()
     var currentDestination by remember { mutableStateOf(AppDestination.CALENDAR) }
 
     PlatformForegroundObserver(onForeground = viewModel::onAppForegrounded)
+
+    LaunchedEffect(pendingNotificationEventId) {
+        if (!pendingNotificationEventId.isNullOrBlank()) {
+            currentDestination = AppDestination.CALENDAR
+            viewModel.openEventById(pendingNotificationEventId)
+            onConsumeNotificationEvent()
+        }
+    }
 
     KosodateTheme {
         Surface(
@@ -103,6 +114,8 @@ fun MaebashiKosodateApp(
     repository: KosodateRepository,
     urlLauncher: ExternalUrlLauncher,
     modifier: Modifier = Modifier,
+    pendingNotificationEventId: String? = null,
+    onConsumeNotificationEvent: () -> Unit = {},
 ) {
     val viewModel = remember(repository, urlLauncher) {
         KosodateViewModel(
@@ -113,5 +126,7 @@ fun MaebashiKosodateApp(
     MaebashiKosodateApp(
         viewModel = viewModel,
         modifier = modifier,
+        pendingNotificationEventId = pendingNotificationEventId,
+        onConsumeNotificationEvent = onConsumeNotificationEvent,
     )
 }

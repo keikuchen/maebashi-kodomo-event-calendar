@@ -6,18 +6,95 @@ import jp.maebashi.kosodate.domain.model.UserSettings
 import jp.maebashi.kosodate.domain.repository.ExternalUrlLauncher
 import jp.maebashi.kosodate.domain.repository.LocalNotificationScheduler
 import jp.maebashi.kosodate.domain.usecase.NotificationPlanner
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.datetime.LocalDate
+import platform.Foundation.NSCalendar
+import platform.Foundation.NSCalendarIdentifierGregorian
 import platform.Foundation.NSDateComponents
+import platform.Foundation.NSTimeZone
 import platform.Foundation.NSURL
+import platform.Foundation.localTimeZone
+import platform.Foundation.timeIntervalSinceNow
+import platform.Foundation.timeZoneWithName
 import platform.UIKit.UIApplication
 import platform.UserNotifications.UNAuthorizationOptionAlert
 import platform.UserNotifications.UNAuthorizationOptionBadge
 import platform.UserNotifications.UNAuthorizationOptionSound
 import platform.UserNotifications.UNCalendarNotificationTrigger
 import platform.UserNotifications.UNMutableNotificationContent
+import platform.UserNotifications.UNNotification
+import platform.UserNotifications.UNNotificationPresentationOptionBanner
+import platform.UserNotifications.UNNotificationPresentationOptionList
+import platform.UserNotifications.UNNotificationPresentationOptionSound
+import platform.UserNotifications.UNNotificationPresentationOptions
 import platform.UserNotifications.UNNotificationRequest
+import platform.UserNotifications.UNNotificationResponse
 import platform.UserNotifications.UNNotificationSound
 import platform.UserNotifications.UNUserNotificationCenter
+import platform.UserNotifications.UNUserNotificationCenterDelegateProtocol
+import platform.darwin.NSObject
+
+/**
+ * iOS の通知デリゲートと通知タップ時の遷移イベントIDを管理するブリッジ
+ * - `UNUserNotificationCenter.delegate` は weak 参照のため、シングルトンで強参照を保持する
+ */
+object IosNotificationBridge {
+    internal const val USER_INFO_EVENT_ID = "eventId"
+
+    private val _tappedEventId = MutableStateFlow<String?>(null)
+    val tappedEventId: StateFlow<String?> = _tappedEventId.asStateFlow()
+
+    private val delegate = IosNotificationCenterDelegate()
+    private var delegateInstalled = false
+
+    fun installDelegateIfNeeded() {
+        if (delegateInstalled) return
+        delegateInstalled = true
+        UNUserNotificationCenter.currentNotificationCenter().delegate = delegate
+    }
+
+    internal fun onNotificationTapped(eventId: String) {
+        if (eventId.isNotBlank()) {
+            _tappedEventId.value = eventId
+        }
+    }
+
+    fun consumeTappedEventId() {
+        _tappedEventId.value = null
+    }
+}
+
+private class IosNotificationCenterDelegate :
+    NSObject(),
+    UNUserNotificationCenterDelegateProtocol {
+
+    override fun userNotificationCenter(
+        center: UNUserNotificationCenter,
+        willPresentNotification: UNNotification,
+        withCompletionHandler: (UNNotificationPresentationOptions) -> Unit,
+    ) {
+        withCompletionHandler(
+            UNNotificationPresentationOptionBanner or
+                UNNotificationPresentationOptionList or
+                UNNotificationPresentationOptionSound,
+        )
+    }
+
+    override fun userNotificationCenter(
+        center: UNUserNotificationCenter,
+        didReceiveNotificationResponse: UNNotificationResponse,
+        withCompletionHandler: () -> Unit,
+    ) {
+        val eventId = didReceiveNotificationResponse.notification.request.content
+            .userInfo[IosNotificationBridge.USER_INFO_EVENT_ID] as? String
+        if (!eventId.isNullOrBlank()) {
+            IosNotificationBridge.onNotificationTapped(eventId)
+        }
+        withCompletionHandler()
+    }
+}
 
 /**
  * iOS向け外部ブラウザ起動実装（UIApplication.sharedApplication.openURL）
@@ -40,6 +117,7 @@ class IosExternalUrlLauncher : ExternalUrlLauncher {
  * - [UNUserNotificationCenter] と [UNCalendarNotificationTrigger] を利用して前日の指定時刻に予約
  * - 「行く (GOING)」「興味あり (INTERESTED)」のみ通知予約を登録
  * - 「未設定 (UNSET)」「行かない (NOT_GOING)」は確実に通知予約をキャンセル
+ * - 発火予定時刻が現在時刻以前（過去時刻）の場合は即時発火を防ぐため予約をスキップする
  */
 class IosLocalNotificationScheduler : LocalNotificationScheduler {
 
@@ -47,6 +125,10 @@ class IosLocalNotificationScheduler : LocalNotificationScheduler {
         get() = UNUserNotificationCenter.currentNotificationCenter()
 
     private var authorizationRequested = false
+
+    init {
+        IosNotificationBridge.installDelegateIfNeeded()
+    }
 
     override fun scheduleDayBeforeNotification(
         event: ChildEvent,
@@ -68,8 +150,6 @@ class IosLocalNotificationScheduler : LocalNotificationScheduler {
             return
         }
 
-        requestAuthorizationIfNeeded()
-
         val payload = NotificationPlanner.createPayload(
             event = event,
             status = status,
@@ -77,19 +157,34 @@ class IosLocalNotificationScheduler : LocalNotificationScheduler {
             settings = settings,
         )
 
-        val content = UNMutableNotificationContent().apply {
-            setTitle(payload.title)
-            setBody(payload.body)
-            setSound(UNNotificationSound.defaultSound)
-        }
-
+        val jstTimeZone = NSTimeZone.timeZoneWithName("Asia/Tokyo") ?: NSTimeZone.localTimeZone
         val dateComponents = NSDateComponents().apply {
+            timeZone = jstTimeZone
             year = payload.triggerDate.year.toLong()
             month = payload.triggerDate.monthNumber.toLong()
             day = payload.triggerDate.dayOfMonth.toLong()
             hour = payload.notifyHour.toLong()
             minute = payload.notifyMinute.toLong()
             second = 0L
+        }
+
+        // 過去時刻の通知登録による意図しない挙動をOS層でも二重ガードする
+        val gregorianCalendar = NSCalendar(calendarIdentifier = NSCalendarIdentifierGregorian).apply {
+            timeZone = jstTimeZone
+        }
+        val triggerNsDate = gregorianCalendar.dateFromComponents(dateComponents)
+        if (triggerNsDate == null || triggerNsDate.timeIntervalSinceNow <= 0.0) {
+            cancelNotification(event.id)
+            return
+        }
+
+        requestAuthorizationIfNeeded()
+
+        val content = UNMutableNotificationContent().apply {
+            setTitle(payload.title)
+            setBody(payload.body)
+            setSound(UNNotificationSound.defaultSound)
+            setUserInfo(mapOf(IosNotificationBridge.USER_INFO_EVENT_ID to event.id))
         }
 
         val trigger = UNCalendarNotificationTrigger.triggerWithDateMatchingComponents(

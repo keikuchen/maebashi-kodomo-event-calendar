@@ -132,8 +132,37 @@ class KosodateViewModel(
         )
     )
 
+    private val pendingNotificationEventId = MutableStateFlow<String?>(null)
+
     init {
         refreshEvents()
+        viewModelScope.launch {
+            combine(
+                pendingNotificationEventId,
+                repository.allEventsFlow,
+            ) { eventId, allEvents ->
+                eventId to allEvents
+            }.collect { (eventId, allEvents) ->
+                if (eventId.isNullOrBlank()) return@collect
+                val target = allEvents.firstOrNull { it.id == eventId } ?: return@collect
+                controlState.update { current ->
+                    val targetMonthStart = LocalDate(target.eventDate.year, target.eventDate.monthNumber, 1)
+                    val clampedMonth = clampMonthStart(targetMonthStart, current.today)
+                    if (clampedMonth != targetMonthStart) {
+                        current
+                    } else {
+                        current.copy(
+                            currentYear = target.eventDate.year,
+                            currentMonth = target.eventDate.monthNumber,
+                            selectedDate = target.eventDate,
+                            selectedTag = null,
+                            selectedEventIdForSheet = target.id,
+                        )
+                    }
+                }
+                pendingNotificationEventId.value = null
+            }
+        }
     }
 
     private val monthlyEventsFlow = controlState.flatMapLatest { control ->
@@ -356,6 +385,14 @@ class KosodateViewModel(
      */
     fun openEventDetail(item: CalendarEventItem) {
         controlState.update { it.copy(selectedEventIdForSheet = item.event.id) }
+    }
+
+    /**
+     * 通知タップ等から指定IDのイベントへ移動し、詳細ボトムシートを開く
+     */
+    fun openEventById(eventId: String) {
+        if (eventId.isBlank()) return
+        pendingNotificationEventId.value = eventId
     }
 
     /**

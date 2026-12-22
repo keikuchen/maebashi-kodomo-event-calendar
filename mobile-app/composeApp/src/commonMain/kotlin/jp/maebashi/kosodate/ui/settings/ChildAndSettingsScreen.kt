@@ -69,6 +69,7 @@ import jp.maebashi.kosodate.domain.model.EventDataSourceMode
 import jp.maebashi.kosodate.platform.PlatformBirthDatePickerDialog
 import jp.maebashi.kosodate.platform.PlatformTimePickerDialog
 import jp.maebashi.kosodate.platform.rememberOpenOssLicensesAction
+import jp.maebashi.kosodate.platform.rememberRequestNotificationPermissionAction
 import jp.maebashi.kosodate.ui.theme.KosodateColors
 import jp.maebashi.kosodate.ui.viewmodel.KosodateUiState
 import jp.maebashi.kosodate.ui.viewmodel.KosodateViewModel
@@ -105,6 +106,7 @@ fun ChildAndSettingsScreen(
     var showNotificationTimePicker by remember { mutableStateOf(false) }
     var pendingDeleteChild by remember { mutableStateOf<ChildProfile?>(null) }
     val openOssLicenses = rememberOpenOssLicensesAction()
+    val requestNotificationPermission = rememberRequestNotificationPermissionAction()
 
     Column(
         modifier = modifier
@@ -477,7 +479,12 @@ fun ChildAndSettingsScreen(
                         Spacer(modifier = Modifier.width(12.dp))
                         Switch(
                             checked = uiState.settings.pushEnabled,
-                            onCheckedChange = onTogglePushEnabled,
+                            onCheckedChange = { enabled ->
+                                if (enabled) {
+                                    requestNotificationPermission()
+                                }
+                                onTogglePushEnabled(enabled)
+                            },
                             colors = SwitchDefaults.colors(
                                 checkedThumbColor = KosodateColors.OnPrimary,
                                 checkedTrackColor = KosodateColors.Primary,

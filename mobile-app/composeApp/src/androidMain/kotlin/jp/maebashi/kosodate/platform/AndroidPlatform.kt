@@ -1,5 +1,6 @@
 package jp.maebashi.kosodate.platform
 
+import android.Manifest
 import android.app.AlarmManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -7,18 +8,29 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
+import jp.maebashi.kosodate.MainActivity
+import jp.maebashi.kosodate.data.AndroidEventCacheStorage
+import jp.maebashi.kosodate.data.AndroidUserStateStorage
 import jp.maebashi.kosodate.domain.model.ChildEvent
+import jp.maebashi.kosodate.domain.model.EventDataSourceMode
 import jp.maebashi.kosodate.domain.model.ParticipationStatus
 import jp.maebashi.kosodate.domain.model.UserSettings
 import jp.maebashi.kosodate.domain.repository.ExternalUrlLauncher
 import jp.maebashi.kosodate.domain.repository.LocalNotificationScheduler
+import jp.maebashi.kosodate.domain.usecase.AgeFilterEngine
 import jp.maebashi.kosodate.domain.usecase.NotificationPlanner
+import kotlinx.datetime.Clock
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import java.util.Calendar
+import java.util.TimeZone as JavaTimeZone
 
 /**
  * Android向け外部ブラウザ起動実装（Custom Tabs インテント互換の ACTION_VIEW）
@@ -86,7 +98,7 @@ class AndroidLocalNotificationScheduler(
             settings = settings,
         )
 
-        val triggerCalendar = Calendar.getInstance().apply {
+        val triggerCalendar = Calendar.getInstance(JavaTimeZone.getTimeZone("Asia/Tokyo")).apply {
             set(Calendar.YEAR, payload.triggerDate.year)
             set(Calendar.MONTH, payload.triggerDate.monthNumber - 1)
             set(Calendar.DAY_OF_MONTH, payload.triggerDate.dayOfMonth)
@@ -97,6 +109,11 @@ class AndroidLocalNotificationScheduler(
         }
 
         val triggerAtMillis = triggerCalendar.timeInMillis
+        // 過去時刻の AlarmManager 登録による即時発火を OS 層でも二重ガードする
+        if (triggerAtMillis <= System.currentTimeMillis()) {
+            cancelNotification(event.id)
+            return
+        }
         val pendingIntent = buildAlarmPendingIntent(
             context = context,
             eventId = event.id,
@@ -198,7 +215,28 @@ class DayBeforeNotificationReceiver : BroadcastReceiver() {
         val title = intent.getStringExtra(AndroidLocalNotificationScheduler.EXTRA_TITLE) ?: return
         val body = intent.getStringExtra(AndroidLocalNotificationScheduler.EXTRA_BODY) ?: return
 
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val granted = ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.POST_NOTIFICATIONS,
+            ) == PackageManager.PERMISSION_GRANTED
+            if (!granted) return
+        }
+
         AndroidLocalNotificationScheduler.ensureNotificationChannel(context)
+
+        val openEventIntent = Intent(context, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                Intent.FLAG_ACTIVITY_SINGLE_TOP
+            putExtra(AndroidLocalNotificationScheduler.EXTRA_EVENT_ID, eventId)
+        }
+        val contentPendingIntent = PendingIntent.getActivity(
+            context,
+            AndroidLocalNotificationScheduler.notificationIdFor(eventId),
+            openEventIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
 
         val notification = NotificationCompat.Builder(
             context,
@@ -208,6 +246,7 @@ class DayBeforeNotificationReceiver : BroadcastReceiver() {
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+            .setContentIntent(contentPendingIntent)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setAutoCancel(true)
             .build()
@@ -216,6 +255,55 @@ class DayBeforeNotificationReceiver : BroadcastReceiver() {
             NotificationManagerCompat.from(context).notify(
                 AndroidLocalNotificationScheduler.notificationIdFor(eventId),
                 notification,
+            )
+        }
+    }
+}
+
+/**
+ * 端末再起動 (BOOT_COMPLETED) やアプリ更新 (MY_PACKAGE_REPLACED) 後に、
+ * 永続化されたユーザー設定・参加ステータスとローカルキャッシュから
+ * AlarmManager の前日通知予約を再登録する BroadcastReceiver
+ */
+class BootCompletedNotificationReschedulerReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val action = intent.action
+        if (action != Intent.ACTION_BOOT_COMPLETED &&
+            action != Intent.ACTION_MY_PACKAGE_REPLACED
+        ) {
+            return
+        }
+
+        runCatching {
+            val appContext = context.applicationContext
+            val userState = AndroidUserStateStorage(appContext).load() ?: return
+            if (!userState.settings.pushEnabled) return
+
+            val cachedEvents = AndroidEventCacheStorage(appContext)
+                .load(EventDataSourceMode.PRODUCTION)
+                ?.feed
+                ?.events
+                .orEmpty()
+            if (cachedEvents.isEmpty()) return
+
+            val nowJst = Clock.System.now().toLocalDateTime(TimeZone.of("Asia/Tokyo"))
+            val matchedLabelsByEventId = cachedEvents.associate { event ->
+                val (_, labels) = AgeFilterEngine.evaluateEventForChildren(
+                    event = event,
+                    children = userState.children,
+                    includeAmbiguousAge = userState.settings.includeAmbiguousAge,
+                )
+                event.id to labels
+            }
+
+            NotificationPlanner.syncAllNotifications(
+                scheduler = AndroidLocalNotificationScheduler(appContext),
+                events = cachedEvents,
+                statuses = userState.statuses,
+                matchedLabelsByEventId = matchedLabelsByEventId,
+                settings = userState.settings,
+                today = nowJst.date,
+                nowTime = nowJst.time,
             )
         }
     }
