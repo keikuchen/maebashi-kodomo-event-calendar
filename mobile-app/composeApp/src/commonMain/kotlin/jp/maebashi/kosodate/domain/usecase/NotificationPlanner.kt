@@ -36,14 +36,18 @@ data class ScheduledNotificationPayload(
 object NotificationPlanner {
 
     /**
-     * 指定されたイベント・参加ステータス・ユーザー設定・現在日付に基づき、
+     * 指定されたイベント・参加ステータス・ユーザー設定・現在日付（および任意で現在時刻）に基づき、
      * 前日通知を予約すべきかどうかを厳密に判定する。
+     *
+     * - [nowTime] が指定されており、通知予定日（開催前日）が今日と一致する場合、
+     *   すでに設定時刻（`notifyHour:notifyMinute`）を過ぎていれば false を返す（過去時刻アラームの即時発火防止）。
      */
     fun shouldScheduleNotification(
         event: ChildEvent,
         status: ParticipationStatus,
         settings: UserSettings,
         today: LocalDate,
+        nowTime: LocalTime? = null,
     ): Boolean {
         // 1. プッシュ通知設定がOFFなら通知しない
         if (!settings.pushEnabled) return false
@@ -63,6 +67,16 @@ object NotificationPlanner {
 
         // 4. 開催日が今日以前（過去または当日）の場合は前日通知タイミングを過ぎているため対象外
         if (event.eventDate <= today) return false
+
+        // 5. 前日通知日（開催日 - 1日）が今日の場合、すでに通知設定時刻を過ぎていれば予約しない
+        val triggerDate = event.eventDate.minus(1, DateTimeUnit.DAY)
+        if (nowTime != null && triggerDate == today) {
+            val notifyTime = LocalTime(
+                hour = settings.notifyHour.coerceIn(0, 23),
+                minute = settings.notifyMinute.coerceIn(0, 59),
+            )
+            if (notifyTime <= nowTime) return false
+        }
 
         return true
     }
@@ -176,8 +190,16 @@ object NotificationPlanner {
         matchedChildLabels: List<String>,
         settings: UserSettings,
         today: LocalDate,
+        nowTime: LocalTime? = null,
     ) {
-        if (shouldScheduleNotification(event = event, status = status, settings = settings, today = today)) {
+        if (shouldScheduleNotification(
+                event = event,
+                status = status,
+                settings = settings,
+                today = today,
+                nowTime = nowTime,
+            )
+        ) {
             scheduler.scheduleDayBeforeNotification(
                 event = event,
                 status = status,
@@ -201,6 +223,7 @@ object NotificationPlanner {
         matchedLabelsByEventId: Map<String, List<String>>,
         settings: UserSettings,
         today: LocalDate,
+        nowTime: LocalTime? = null,
     ) {
         if (!settings.pushEnabled) {
             scheduler.cancelAllNotifications()
@@ -217,6 +240,7 @@ object NotificationPlanner {
                 matchedChildLabels = matchedLabels,
                 settings = settings,
                 today = today,
+                nowTime = nowTime,
             )
         }
     }

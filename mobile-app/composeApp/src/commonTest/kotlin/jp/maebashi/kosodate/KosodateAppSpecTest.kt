@@ -93,6 +93,8 @@ class KosodateAppSpecTest {
 
     private val testToday = LocalDate(2026, 11, 15)
     private val testTomorrow = LocalDate(2026, 11, 16)
+    // 2026-11-15 10:00 JST (= 2026-11-15T01:00:00Z): 19:00 前日通知時刻より前の安定したテスト基準時刻
+    private val testTodayMorningJst = Instant.parse("2026-11-15T01:00:00Z")
 
     // =========================================================================
     // 仕様①: 前日プッシュ通知の厳格な対象制限
@@ -123,6 +125,7 @@ class KosodateAppSpecTest {
             ),
             initialSettings = UserSettings(pushEnabled = true),
             todayProvider = { testToday },
+            nowProvider = { testTodayMorningJst },
         )
 
         // UNSET および NOT_GOING の shouldNotifyDayBefore フラグ自体も false であること
@@ -183,6 +186,7 @@ class KosodateAppSpecTest {
             ),
             initialSettings = UserSettings(pushEnabled = true, notifyHour = 19, notifyMinute = 0),
             todayProvider = { testToday },
+            nowProvider = { testTodayMorningJst },
         )
 
         // 1. GOING に変更 -> scheduleDayBeforeNotification が呼ばれること
@@ -259,6 +263,7 @@ class KosodateAppSpecTest {
             initialChildren = emptyList(),
             initialSettings = UserSettings(pushEnabled = true, notifyHour = 19, notifyMinute = 0),
             todayProvider = { testToday },
+            nowProvider = { testTodayMorningJst },
         )
 
         repository.updateEventStatus(evGoing.id, ParticipationStatus.GOING, testToday)
@@ -968,5 +973,91 @@ class KosodateAppSpecTest {
 
         // 破損した JSON を読み込んでもクラッシュせず安全に null へフォールバックすること
         assertEquals(null, UserStateCodec.decode("{broken json"))
+    }
+
+    // =========================================================================
+    // 仕様⑫: 前日通知の設定時刻を過ぎた過去アラームの即時発火防止 (#10)
+    // =========================================================================
+
+    @Test
+    fun spec12_pastTriggerTimeNeverSchedulesImmediateAlarm() = runTest {
+        val tomorrowEvent = ChildEvent(
+            id = "evt_tomorrow_late",
+            dedupKey = "k:tomorrow_late",
+            title = "明日のリトミック",
+            eventDate = testTomorrow, // 2026-11-16 → 前日通知日は 2026-11-15
+            venueName = "前橋市子育てひろば",
+            tags = listOf(EventTag.LISTEN),
+            primarySourceUrl = "https://kosodate-hiroba.jp/",
+        )
+        val dayAfterTomorrowEvent = ChildEvent(
+            id = "evt_day_after_tomorrow",
+            dedupKey = "k:day_after_tomorrow",
+            title = "明後日の工作教室",
+            eventDate = LocalDate(2026, 11, 17), // 前日通知日は 2026-11-16
+            venueName = "前橋市児童文化センター",
+            tags = listOf(EventTag.MAKE),
+            primarySourceUrl = "https://www.city.maebashi.gunma.jp/",
+        )
+        val settings1900 = UserSettings(pushEnabled = true, notifyHour = 19, notifyMinute = 0)
+
+        // 18:59 時点: 明日イベントの19:00通知はまだ未来なので予約対象
+        assertTrue(
+            NotificationPlanner.shouldScheduleNotification(
+                event = tomorrowEvent,
+                status = ParticipationStatus.GOING,
+                settings = settings1900,
+                today = testToday,
+                nowTime = LocalTime(18, 59),
+            )
+        )
+        // 19:00 ちょうど・21:00 時点: すでに設定時刻を過ぎているため予約対象外
+        assertFalse(
+            NotificationPlanner.shouldScheduleNotification(
+                event = tomorrowEvent,
+                status = ParticipationStatus.GOING,
+                settings = settings1900,
+                today = testToday,
+                nowTime = LocalTime(19, 0),
+            )
+        )
+        assertFalse(
+            NotificationPlanner.shouldScheduleNotification(
+                event = tomorrowEvent,
+                status = ParticipationStatus.INTERESTED,
+                settings = settings1900,
+                today = testToday,
+                nowTime = LocalTime(21, 0),
+            )
+        )
+        // 21:00 時点でも明後日イベント（前日通知日は明日）は予約対象
+        assertTrue(
+            NotificationPlanner.shouldScheduleNotification(
+                event = dayAfterTomorrowEvent,
+                status = ParticipationStatus.GOING,
+                settings = settings1900,
+                today = testToday,
+                nowTime = LocalTime(21, 0),
+            )
+        )
+
+        // Repository 経由で 21:00 JST に登録した場合: 明日イベントはスケジュールされず cancel、明後日イベントのみ予約されること
+        val scheduler = RecordingNotificationScheduler()
+        // 2026-11-15 21:00 JST (= 2026-11-15T12:00:00Z)
+        val lateNightJst = Instant.parse("2026-11-15T12:00:00Z")
+        val repo = KosodateRepositoryImpl(
+            notificationScheduler = scheduler,
+            initialEvents = listOf(tomorrowEvent, dayAfterTomorrowEvent),
+            initialSettings = settings1900,
+            todayProvider = { testToday },
+            nowProvider = { lateNightJst },
+        )
+
+        repo.updateEventStatus(tomorrowEvent.id, ParticipationStatus.GOING, testToday)
+        assertFalse(scheduler.activeNotifications.containsKey(tomorrowEvent.id))
+        assertTrue(scheduler.cancelledEventIds.contains(tomorrowEvent.id))
+
+        repo.updateEventStatus(dayAfterTomorrowEvent.id, ParticipationStatus.GOING, testToday)
+        assertTrue(scheduler.activeNotifications.containsKey(dayAfterTomorrowEvent.id))
     }
 }

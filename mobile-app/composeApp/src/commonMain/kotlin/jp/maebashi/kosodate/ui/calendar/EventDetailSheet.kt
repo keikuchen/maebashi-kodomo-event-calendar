@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.sp
 import jp.maebashi.kosodate.domain.model.CalendarEventItem
 import jp.maebashi.kosodate.domain.model.ParticipationStatus
 import jp.maebashi.kosodate.platform.rememberAddToCalendarAction
+import jp.maebashi.kosodate.platform.rememberRequestNotificationPermissionAction
 import jp.maebashi.kosodate.ui.theme.KosodateColors
 import jp.maebashi.kosodate.ui.theme.visualStyle
 import kotlinx.datetime.isoDayNumber
@@ -70,6 +71,7 @@ fun EventDetailSheet(
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val addToCalendar = rememberAddToCalendarAction()
+    val requestNotificationPermission = rememberRequestNotificationPermissionAction()
     val event = item.event
     val weekNames = listOf("月", "火", "水", "木", "金", "土", "日")
     val dayOfWeekLabel = weekNames[(event.eventDate.dayOfWeek.isoDayNumber - 1).coerceIn(0, 6)]
@@ -287,7 +289,12 @@ fun EventDetailSheet(
                     val style = targetStatus.visualStyle()
                     val isSelected = item.status == targetStatus
                     OutlinedButton(
-                        onClick = { onToggleStatus(event.id, targetStatus) },
+                        onClick = {
+                            if (!isSelected && targetStatus.shouldNotifyDayBefore) {
+                                requestNotificationPermission()
+                            }
+                            onToggleStatus(event.id, targetStatus)
+                        },
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(10.dp),
                         contentPadding = PaddingValues(vertical = 10.dp, horizontal = 4.dp),

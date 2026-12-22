@@ -388,6 +388,7 @@ class KosodateRepositoryImpl(
             includeAmbiguousAge = currentSettings.includeAmbiguousAge,
         )
 
+        val currentTime = nowProvider().toLocalDateTime(JST_TIME_ZONE).time
         NotificationPlanner.syncSingleEventNotification(
             scheduler = notificationScheduler,
             event = event,
@@ -395,6 +396,7 @@ class KosodateRepositoryImpl(
             matchedChildLabels = matchedLabels,
             settings = currentSettings,
             today = today,
+            nowTime = currentTime,
         )
     }
 
@@ -429,6 +431,7 @@ class KosodateRepositoryImpl(
             event.id to labels
         }
 
+        val currentTime = nowProvider().toLocalDateTime(JST_TIME_ZONE).time
         NotificationPlanner.syncAllNotifications(
             scheduler = notificationScheduler,
             events = events,
@@ -436,6 +439,7 @@ class KosodateRepositoryImpl(
             matchedLabelsByEventId = matchedLabelsByEventId,
             settings = settings,
             today = today,
+            nowTime = currentTime,
         )
     }
 
