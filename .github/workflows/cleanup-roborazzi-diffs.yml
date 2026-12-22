@@ -1,0 +1,46 @@
+name: Cleanup Roborazzi Diff Images
+
+on:
+  pull_request:
+    types: [closed]
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+
+      - name: Remove PR diff folder from roborazzi-diffs branch
+        run: |
+          set -euo pipefail
+          DIFF_BRANCH="roborazzi-diffs"
+          PR_DIR="pr-${{ github.event.pull_request.number }}"
+          if ! git ls-remote --exit-code --heads origin "$DIFF_BRANCH" >/dev/null 2>&1; then
+            echo "Branch $DIFF_BRANCH does not exist; nothing to clean."
+            exit 0
+          fi
+
+          WORKTREE="/tmp/roborazzi-cleanup"
+          rm -rf "$WORKTREE"
+          git fetch origin "$DIFF_BRANCH:refs/remotes/origin/$DIFF_BRANCH" --depth=1
+          git worktree add -B "$DIFF_BRANCH" "$WORKTREE" "origin/$DIFF_BRANCH"
+          cd "$WORKTREE"
+          if [ -d "$PR_DIR" ]; then
+            rm -rf "$PR_DIR"
+            git add -A
+            if [ -n "$(git status --porcelain)" ]; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git commit -m "chore(roborazzi): clean up diff images for closed PR #${{ github.event.pull_request.number }}"
+              git push origin "$DIFF_BRANCH"
+            fi
+          fi

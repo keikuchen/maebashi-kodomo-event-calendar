@@ -1,0 +1,335 @@
+package jp.maebashi.kosodate.ui
+
+import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import com.github.takahirom.roborazzi.RoborazziOptions
+import com.github.takahirom.roborazzi.captureRoboImage
+import jp.maebashi.kosodate.domain.model.CalendarEventItem
+import jp.maebashi.kosodate.domain.model.ChildEvent
+import jp.maebashi.kosodate.domain.model.ChildProfile
+import jp.maebashi.kosodate.domain.model.EventDataSourceMode
+import jp.maebashi.kosodate.domain.model.EventSyncState
+import jp.maebashi.kosodate.domain.model.EventTag
+import jp.maebashi.kosodate.domain.model.ParticipationStatus
+import jp.maebashi.kosodate.domain.model.UserSettings
+import jp.maebashi.kosodate.ui.calendar.CalendarScreen
+import jp.maebashi.kosodate.ui.calendar.EventDetailSheet
+import jp.maebashi.kosodate.ui.settings.ChildAndSettingsScreen
+import jp.maebashi.kosodate.ui.theme.KosodateTheme
+import jp.maebashi.kosodate.ui.viewmodel.KosodateUiState
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalTime
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/**
+ * 主要画面のビジュアルリグレッション検知（Roborazzi）テスト。
+ * Pixel 6 相当の画面サイズ（412x915dp / 420dpi）＋日本語ロケールでレンダリングし、
+ * PR 前後の UI 差分を自動検出して PR コメントへ貼り付けるために使用する。
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(
+    sdk = [34],
+    qualifiers = "ja-rJP-w412dp-h915dp-420dpi",
+)
+class KosodateUiScreenshotTest {
+
+    @get:Rule
+    val composeTestRule = createComposeRule()
+
+    private val screenshotOptions = RoborazziOptions(
+        compareOptions = RoborazziOptions.CompareOptions(
+            changeThreshold = 0.005f,
+        ),
+    )
+
+    private val fixedToday = LocalDate(2026, 12, 14)
+
+    private val sampleChildren = listOf(
+        ChildProfile(
+            id = "child_1",
+            label = "第一子",
+            birthDate = LocalDate(2023, 10, 14),
+            sortOrder = 0,
+        ),
+        ChildProfile(
+            id = "child_2",
+            label = "第二子",
+            birthDate = LocalDate(2026, 4, 14),
+            sortOrder = 1,
+        ),
+    )
+
+    private val sampleEvents = listOf(
+        CalendarEventItem(
+            event = ChildEvent(
+                id = "evt_1",
+                dedupKey = "k:1",
+                title = "ベビーマッサージとふれあい遊び",
+                summary = "赤ちゃんとママ・パパのスキンシップを楽しむベビーマッサージ教室です。\n\n料金: 無料\n申込・受付: 自由参加",
+                eventDate = LocalDate(2026, 12, 14),
+                startTime = LocalTime(10, 30),
+                endTime = LocalTime(11, 30),
+                venueName = "前橋市子育てひろば",
+                address = "前橋市本町二丁目12番1号 前橋プラザ元気21 3階",
+                minAgeMonths = 2,
+                maxAgeMonths = 11,
+                isAgeAmbiguous = false,
+                targetAgeRawText = "生後2ヶ月〜1歳未満",
+                requiresReservation = false,
+                tags = listOf(EventTag.MOVE, EventTag.TALK),
+                primarySourceUrl = "https://kosodate-hiroba.jp/events/sample-1/",
+            ),
+            status = ParticipationStatus.GOING,
+            matchedChildLabels = listOf("第二子"),
+        ),
+        CalendarEventItem(
+            event = ChildEvent(
+                id = "evt_2",
+                dedupKey = "k:2",
+                title = "まえばしこどもフェス2026",
+                summary = "こども縁日やステージ発表、キッチンカーが集まる親子向けイベントです。",
+                eventDate = LocalDate(2026, 12, 14),
+                startTime = LocalTime(12, 0),
+                endTime = LocalTime(17, 0),
+                venueName = "前橋中央イベント広場",
+                address = "前橋市千代田町二丁目8番21号",
+                minAgeMonths = null,
+                maxAgeMonths = null,
+                isAgeAmbiguous = true,
+                targetAgeRawText = "対象年齢表記なし",
+                requiresReservation = null,
+                tags = listOf(EventTag.TALK, EventTag.MOVE, EventTag.MAKE),
+                primarySourceUrl = "https://www.igoo.info/events/event/7770/",
+            ),
+            status = ParticipationStatus.INTERESTED,
+            matchedChildLabels = listOf("第一子", "第二子"),
+        ),
+        CalendarEventItem(
+            event = ChildEvent(
+                id = "evt_3",
+                dedupKey = "k:3",
+                title = "こどものじかんプラネタリウム",
+                summary = "未就学児でも楽しめる冬の星座投影です。",
+                eventDate = LocalDate(2026, 12, 18),
+                startTime = LocalTime(14, 0),
+                endTime = LocalTime(14, 40),
+                venueName = "前橋市児童文化センター",
+                address = "前橋市西片貝町五丁目8番地",
+                minAgeMonths = 0,
+                maxAgeMonths = 71,
+                isAgeAmbiguous = false,
+                targetAgeRawText = "0歳〜未就学児と保護者",
+                requiresReservation = true,
+                tags = listOf(EventTag.WATCH, EventTag.LISTEN),
+                primarySourceUrl = "https://www.city.maebashi.gunma.jp/example/3.html",
+            ),
+            status = ParticipationStatus.UNSET,
+            matchedChildLabels = listOf("第一子", "第二子"),
+        ),
+    )
+
+    private fun baseUiState(
+        children: List<ChildProfile> = sampleChildren,
+        monthlyEvents: List<CalendarEventItem> = sampleEvents,
+        syncState: EventSyncState = EventSyncState.Loaded(generatedAt = "2026-12-14T08:00:00+09:00"),
+        isDebugMenuAvailable: Boolean = true,
+        dataSourceMode: EventDataSourceMode = EventDataSourceMode.PRODUCTION,
+    ) = KosodateUiState(
+        today = fixedToday,
+        currentYear = 2026,
+        currentMonth = 12,
+        selectedDate = fixedToday,
+        children = children,
+        settings = UserSettings(
+            includeAmbiguousAge = true,
+            pushEnabled = true,
+            notifyHour = 19,
+            notifyMinute = 0,
+        ),
+        monthlyEvents = monthlyEvents,
+        syncState = syncState,
+        isDebugMenuAvailable = isDebugMenuAvailable,
+        dataSourceMode = dataSourceMode,
+    )
+
+    @Test
+    fun calendarScreen_withChildren() {
+        val state = baseUiState()
+        composeTestRule.setContent {
+            KosodateTheme {
+                CalendarScreen(
+                    uiState = state,
+                    onMonthChanged = { _, _ -> },
+                    onSelectDate = {},
+                    onSelectTag = {},
+                    onEventClick = {},
+                    onRefreshEvents = {},
+                    onOpenSettings = {},
+                )
+            }
+        }
+        composeTestRule.onRoot().captureRoboImage(
+            filePath = "build/outputs/roborazzi/calendar_with_children.png",
+            roborazziOptions = screenshotOptions,
+        )
+    }
+
+    @Test
+    fun calendarScreen_noChildren() {
+        val eventsWithoutChildren = sampleEvents.map { it.copy(matchedChildLabels = emptyList()) }
+        val state = baseUiState(
+            children = emptyList(),
+            monthlyEvents = eventsWithoutChildren,
+        )
+        composeTestRule.setContent {
+            KosodateTheme {
+                CalendarScreen(
+                    uiState = state,
+                    onMonthChanged = { _, _ -> },
+                    onSelectDate = {},
+                    onSelectTag = {},
+                    onEventClick = {},
+                    onRefreshEvents = {},
+                    onOpenSettings = {},
+                )
+            }
+        }
+        composeTestRule.onRoot().captureRoboImage(
+            filePath = "build/outputs/roborazzi/calendar_no_children.png",
+            roborazziOptions = screenshotOptions,
+        )
+    }
+
+    @Test
+    fun calendarScreen_staleYellowBanner() {
+        val state = baseUiState(
+            syncState = EventSyncState.StaleCacheWarning(
+                lastUpdatedDisplayText = "2026/12/14 08:00",
+            ),
+        )
+        composeTestRule.setContent {
+            KosodateTheme {
+                CalendarScreen(
+                    uiState = state,
+                    onMonthChanged = { _, _ -> },
+                    onSelectDate = {},
+                    onSelectTag = {},
+                    onEventClick = {},
+                    onRefreshEvents = {},
+                    onOpenSettings = {},
+                )
+            }
+        }
+        composeTestRule.onRoot().captureRoboImage(
+            filePath = "build/outputs/roborazzi/calendar_stale_yellow_banner.png",
+            roborazziOptions = screenshotOptions,
+        )
+    }
+
+    @Test
+    fun calendarScreen_errorRedBanner() {
+        val state = baseUiState(
+            monthlyEvents = emptyList(),
+            syncState = EventSyncState.Error(
+                message = "イベント情報を取得できませんでした。通信環境を確認して再読み込みしてください。",
+            ),
+        )
+        composeTestRule.setContent {
+            KosodateTheme {
+                CalendarScreen(
+                    uiState = state,
+                    onMonthChanged = { _, _ -> },
+                    onSelectDate = {},
+                    onSelectTag = {},
+                    onEventClick = {},
+                    onRefreshEvents = {},
+                    onOpenSettings = {},
+                )
+            }
+        }
+        composeTestRule.onRoot().captureRoboImage(
+            filePath = "build/outputs/roborazzi/calendar_error_red_banner.png",
+            roborazziOptions = screenshotOptions,
+        )
+    }
+
+    @Test
+    fun eventDetailSheet_standardEvent() {
+        composeTestRule.setContent {
+            KosodateTheme {
+                EventDetailSheet(
+                    item = sampleEvents.first(),
+                    onDismiss = {},
+                    onToggleStatus = { _, _ -> },
+                    onOpenUrl = {},
+                )
+            }
+        }
+        composeTestRule.waitForIdle()
+        composeTestRule.onNode(isDialog()).captureRoboImage(
+            filePath = "build/outputs/roborazzi/event_detail_sheet.png",
+            roborazziOptions = screenshotOptions,
+        )
+    }
+
+    @Test
+    fun settingsScreen_overview() {
+        val state = baseUiState()
+        composeTestRule.setContent {
+            KosodateTheme {
+                ChildAndSettingsScreen(
+                    uiState = state,
+                    onBackToCalendar = {},
+                    onSaveChild = { _, _, _, _ -> },
+                    onDeleteChild = {},
+                    onClearValidationMessage = {},
+                    onToggleIncludeAmbiguousAge = {},
+                    onTogglePushEnabled = {},
+                    onUpdateNotificationTime = { _, _ -> },
+                    onSelectDataSourceMode = {},
+                    onForceRefreshEvents = {},
+                )
+            }
+        }
+        composeTestRule.onRoot().captureRoboImage(
+            filePath = "build/outputs/roborazzi/settings_overview.png",
+            roborazziOptions = screenshotOptions,
+        )
+    }
+
+    @Test
+    fun settingsScreen_editChildForm() {
+        val state = baseUiState()
+        composeTestRule.setContent {
+            KosodateTheme {
+                ChildAndSettingsScreen(
+                    uiState = state,
+                    onBackToCalendar = {},
+                    onSaveChild = { _, _, _, _ -> },
+                    onDeleteChild = {},
+                    onClearValidationMessage = {},
+                    onToggleIncludeAmbiguousAge = {},
+                    onTogglePushEnabled = {},
+                    onUpdateNotificationTime = { _, _ -> },
+                    onSelectDataSourceMode = {},
+                    onForceRefreshEvents = {},
+                )
+            }
+        }
+        composeTestRule.onNodeWithText("第一子").performClick()
+        composeTestRule.waitForIdle()
+        composeTestRule.onRoot().captureRoboImage(
+            filePath = "build/outputs/roborazzi/settings_edit_child_form.png",
+            roborazziOptions = screenshotOptions,
+        )
+    }
+}
