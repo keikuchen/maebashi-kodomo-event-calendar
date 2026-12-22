@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T03:42:40+09:00",
-  "windowStart": "2026-12-08",
-  "windowEnd": "2027-03-22",
+  "generatedAt": "2026-12-23T01:31:17+09:00",
+  "windowStart": "2026-12-09",
+  "windowEnd": "2027-03-23",
   "sourceCounts": {
-    "maebashi_city_hp": 30,
+    "maebashi_city_hp": 31,
     "kosodate_hiroba": 6,
     "igoo": 8
   },
@@ -913,6 +913,29 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/zaimu/shiminzei/gyomu/3/1/4702.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "fe91e0eb-0f4d-5dd8-bce3-4540322dc6e9",
+      "facilityId": "chuo_kominkan",
+      "dedupKey": "chuo_kominkan:2027-03-09:any:明治安田生命包括連携協定事業わた",
+      "title": "【中央公民館】明治安田生命包括連携協定事業「わたしと家族の『そうぞく』講座」を開催します。",
+      "summary": "区分: こども・教育 / 会場: 中央公民館5階501学習室 / 事前申込が必要です。詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-03-09",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市中央公民館",
+      "address": "前橋市本町二丁目12番1号",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/chuokominkan/oshirase/51826.html",
       "subSourceUrls": [],
       "isCancelled": false
     },
