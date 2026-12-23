@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T12:02:20+09:00",
-  "windowStart": "2026-12-09",
-  "windowEnd": "2027-03-23",
+  "generatedAt": "2026-12-24T01:22:58+09:00",
+  "windowStart": "2026-12-10",
+  "windowEnd": "2027-03-24",
   "sourceCounts": {
-    "maebashi_city_hp": 32,
+    "maebashi_city_hp": 37,
     "kosodate_hiroba": 6,
     "igoo": 8
   },
@@ -272,6 +272,29 @@
       "isCancelled": false
     },
     {
+      "id": "5a4b4bf2-8cec-5afa-895b-a44f75aeaf9b",
+      "facilityId": null,
+      "dedupKey": "太陽の鐘:2027-01-09:any:初打ちをします9日",
+      "title": "太陽の鐘初打ちを開催します(令和9年1月9日)",
+      "summary": "区分: まつり・観光イベント / 会場: 太陽の鐘 / 詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-01-09",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "太陽の鐘",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/sangyokeizai/kankoseisaku/gyomu/9/43105.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "40082fc0-0bd8-5e8b-bf34-8596066f97d6",
       "facilityId": "genki21_hiroba",
       "dedupKey": "genki21_hiroba:2027-01-15:any:就活出張相談",
@@ -480,6 +503,75 @@
       "isCancelled": false
     },
     {
+      "id": "7752cbc2-2d7a-5010-8c0f-7e149bad01bf",
+      "facilityId": null,
+      "dedupKey": "前橋市富士見町赤城山の大沼湖畔周辺:2027-01-30:any:akagiwhiteweek",
+      "title": "【第38回赤城山雪まつり】AKAGI WHITE WEEK",
+      "summary": "区分: まつり・観光イベント / 会場: 前橋市富士見町赤城山の大沼湖畔周辺 / 事前申込が必要です。詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-01-30",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市富士見町赤城山の大沼湖畔周辺",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/shimin/fujimi/gyomu/4/2189.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "604dc1e8-9fcc-5e82-a92d-fff45cfe4973",
+      "facilityId": null,
+      "dedupKey": "前橋市富士見町赤城山の大沼湖畔周辺:2027-01-31:any:akagiwhiteweek",
+      "title": "【第38回赤城山雪まつり】AKAGI WHITE WEEK",
+      "summary": "区分: まつり・観光イベント / 会場: 前橋市富士見町赤城山の大沼湖畔周辺 / 事前申込が必要です。詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-01-31",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市富士見町赤城山の大沼湖畔周辺",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/shimin/fujimi/gyomu/4/2189.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "3d704094-5c57-5412-8590-1854bd427bb4",
+      "facilityId": null,
+      "dedupKey": "前橋市富士見町赤城山の大沼湖畔周辺:2027-02-04:any:akagiwhiteweek",
+      "title": "【第38回赤城山雪まつり】AKAGI WHITE WEEK",
+      "summary": "区分: まつり・観光イベント / 会場: 前橋市富士見町赤城山の大沼湖畔周辺 / 事前申込が必要です。詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-02-04",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市富士見町赤城山の大沼湖畔周辺",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/shimin/fujimi/gyomu/4/2189.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "e8817543-ac77-5dd0-9a83-923a351c4e43",
       "facilityId": "chuo_kominkan",
       "dedupKey": "chuo_kominkan:2027-02-05:any:ベビープログラムbpをします",
@@ -499,6 +591,29 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/chuokominkan/gyomu/1/47270.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "06002563-062b-5438-8fa4-58921be62a58",
+      "facilityId": null,
+      "dedupKey": "前橋市富士見町赤城山の大沼湖畔周辺:2027-02-06:any:akagiwhiteweek",
+      "title": "【第38回赤城山雪まつり】AKAGI WHITE WEEK",
+      "summary": "区分: まつり・観光イベント / 会場: 前橋市富士見町赤城山の大沼湖畔周辺 / 事前申込が必要です。詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-02-06",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市富士見町赤城山の大沼湖畔周辺",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/shimin/fujimi/gyomu/4/2189.html",
       "subSourceUrls": [],
       "isCancelled": false
     },
