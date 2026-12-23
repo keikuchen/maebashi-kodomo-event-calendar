@@ -159,6 +159,13 @@ MAEBASHI_FACILITIES: tuple[Facility, ...] = (
         address="前橋市朝日町三丁目36番17号",
     ),
     Facility(
+        id="maebashi_hoken_center",
+        official_name="前橋市保健センター",
+        aliases=("保健センター", "前橋保健センター"),
+        area="朝日町",
+        address="前橋市朝日町三丁目36番17号",
+    ),
+    Facility(
         id="daisan_community",
         official_name="第三コミュニティセンター",
         aliases=("第3コミュニティセンター", "前橋市第三コミュニティセンター"),

@@ -35,9 +35,18 @@ from .scrapers.shakyo_scraper import extract_time_range
 USER_AGENT = "MaebashiKosodateCalendarBot/1.0 (+https://github.com/keikuchen/maebashi-kodomo-event-calendar)"
 
 CITY_CALENDAR_JSON_URL = "https://www.city.maebashi.gunma.jp/calendar.json"
+CITY_KOSODATE_UPDATES_JSON_URL = "https://www.city.maebashi.gunma.jp/kosodate_kyoiku/index.update.json"
 KOSODATE_HIROBA_FEED_URL = "https://kosodate-hiroba.jp/events/feed/"
 KOSODATE_HIROBA_NEWS_FEED_URL = "https://kosodate-hiroba.jp/feed/"
 IGOO_FULLCAL_BASE_URL = "https://www.igoo.info/wp/wp-admin/admin-ajax.php"
+
+# 前橋市「子育て・教育」更新一覧のうち、すでに終了した開催報告・アーカイブ記事を除外するキーワード
+CITY_PAST_REPORT_TITLE_PATTERNS: tuple[str, ...] = (
+    "開催しました",
+    "終了しました",
+    "開催報告",
+    "【記録・映像】",
+)
 
 # 休館日など「イベントではないお知らせ」を除外するキーワード
 NON_EVENT_TITLES: tuple[str, ...] = (
@@ -51,6 +60,7 @@ NON_EVENT_TITLES: tuple[str, ...] = (
 CITY_ADULT_ONLY_KEYWORDS: tuple[str, ...] = (
     "成人式",
     "二十歳のつどい",
+    "はたちのつどい",
     "確定申告",
     "市民税",
     "県民税",
@@ -542,7 +552,12 @@ def parse_city_event_detail_html(html: str) -> CityEventDetail:
     if not detail.content_text and not table_parser.rows:
         intro_text, sections = _extract_free_layout_sections(trimmed_html)
         if intro_text:
-            detail.content_text = _scrub_pii(intro_text)
+            cleaned_intro_lines = [
+                line
+                for line in _scrub_pii(intro_text).splitlines()
+                if not re.search(r"\(PDFファイル\s*[:：]", line)
+            ]
+            detail.content_text = "\n".join(cleaned_intro_lines).strip()
         for heading, body in sections:
             if any(k in heading for k in ("問合わせ", "問い合わせ", "問合せ", "連絡先", "参考リンク")):
                 continue
@@ -558,6 +573,8 @@ def parse_city_event_detail_html(html: str) -> CityEventDetail:
                     detail.venue_text = _clean_city_venue_text(first_line)
             elif heading in ("対象", "対象者", "対象年齢") and not detail.target_age_text:
                 detail.target_age_text = " ".join(_scrub_pii(body).split())
+            elif heading == "定員" and not detail.capacity_text:
+                detail.capacity_text = " ".join(_scrub_pii(body).split())
             elif heading in ("費用", "参加費", "料金") and not detail.fee_text:
                 detail.fee_text = " ".join(_scrub_pii(body).split())
             elif any(k in heading for k in ("申込", "予約", "受付")) and not detail.registration_text:
@@ -579,6 +596,8 @@ def parse_city_event_detail_html(html: str) -> CityEventDetail:
 
     if detail.registration_text:
         detail.requires_reservation = _infer_igoo_reservation(detail.registration_text)
+    if detail.requires_reservation is None and detail.capacity_text:
+        detail.requires_reservation = _infer_igoo_reservation(detail.capacity_text)
 
     return detail
 
@@ -610,6 +629,76 @@ def _is_city_event_excluded_by_detail(
     return False
 
 
+def _extract_city_multi_slot_time_note(date_time_text: str) -> str:
+    """前橋市詳細ページの『日時』欄に複数時間帯がある場合（例: (1)10:00〜12:30 / (2)14:30〜17:00）に補足文字列を返す"""
+    if not date_time_text:
+        return ""
+    slot_lines: list[str] = []
+    for raw_line in date_time_text.splitlines():
+        line = " ".join(raw_line.split()).strip()
+        if not line:
+            continue
+        st, _ = extract_time_range(line)
+        if st:
+            slot_lines.append(line)
+    if len(slot_lines) >= 2:
+        return " / ".join(slot_lines)
+    return ""
+
+
+def _extract_city_event_dates(
+    date_time_text: str,
+    anchor_date: Optional[date] = None,
+) -> list[date]:
+    """
+    前橋市公式詳細ページの『日時・開催日』テキストから開催日一覧を抽出する。
+    令和N年M月D日 / YYYY年M月D日 / 年省略の M月D日（publish_datetime 等を基準に年補完）に対応。
+    """
+    if not date_time_text:
+        return []
+    norm = unicodedata.normalize("NFKC", date_time_text)
+    found: set[date] = set()
+
+    # 1. 令和N年M月D日（令和元年 = 2019年, 令和N年 = 2018 + N）
+    for m in re.finditer(r"令和\s*(元|\d{1,2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日", norm):
+        yr = 2019 if m.group(1) == "元" else 2018 + int(m.group(1))
+        try:
+            found.add(date(yr, int(m.group(2)), int(m.group(3))))
+        except ValueError:
+            pass
+
+    # 2. 西暦 YYYY年M月D日
+    for m in re.finditer(r"(20\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日", norm):
+        try:
+            found.add(date(int(m.group(1)), int(m.group(2)), int(m.group(3))))
+        except ValueError:
+            pass
+
+    if found:
+        return sorted(found)
+
+    # 3. 年省略の M月D日（例: 1月22日（金曜日））は基準日（公開日等）から最も自然な年を補完
+    ref = anchor_date or date.today()
+    for m in re.finditer(r"(?<!\d)(\d{1,2})\s*月\s*(\d{1,2})\s*日", norm):
+        mo, dy = int(m.group(1)), int(m.group(2))
+        try:
+            cand = date(ref.year, mo, dy)
+        except ValueError:
+            continue
+        if cand < ref - timedelta(days=7):
+            try:
+                cand = date(ref.year + 1, mo, dy)
+            except ValueError:
+                continue
+        found.add(cand)
+
+    return sorted(found)
+
+
+def _normalize_city_title_key(title: str) -> str:
+    return re.sub(r"[\s　]+", "", unicodedata.normalize("NFKC", title or "")).strip()
+
+
 def _build_city_summary(
     detail: Optional[CityEventDetail],
     event_type: str,
@@ -617,22 +706,32 @@ def _build_city_summary(
     requires_reservation: Optional[bool],
 ) -> str:
     """前橋市公式詳細ページから抽出した内容・費用・定員・申込等を読みやすい概要文へ整形する"""
-    if detail and (detail.content_text or detail.fee_text or detail.capacity_text or detail.notes_text):
+    if detail and (
+        detail.content_text
+        or detail.fee_text
+        or detail.capacity_text
+        or detail.belongings_text
+        or detail.notes_text
+        or detail.registration_text
+    ):
         parts: list[str] = []
         if detail.content_text:
-            parts.append(_truncate_text(detail.content_text, max_chars=320))
+            parts.append(_truncate_text(detail.content_text, max_chars=800))
         meta_lines: list[str] = []
+        multi_slot_note = _extract_city_multi_slot_time_note(detail.date_time_text)
+        if multi_slot_note:
+            meta_lines.append(f"時間: {_truncate_text(multi_slot_note, max_chars=200)}")
         if detail.capacity_text:
-            meta_lines.append(f"定員: {_truncate_text(detail.capacity_text, max_chars=60)}")
+            meta_lines.append(f"定員: {_truncate_text(detail.capacity_text, max_chars=180)}")
         if detail.fee_text:
-            meta_lines.append(f"費用: {_truncate_text(detail.fee_text, max_chars=80)}")
+            meta_lines.append(f"費用: {_truncate_text(detail.fee_text, max_chars=250)}")
         if detail.belongings_text:
-            meta_lines.append(f"持ち物: {_truncate_text(detail.belongings_text, max_chars=100)}")
+            meta_lines.append(f"持ち物: {_truncate_text(detail.belongings_text, max_chars=400)}")
         if detail.notes_text:
-            meta_lines.append(f"補足: {_truncate_text(detail.notes_text, max_chars=100)}")
+            meta_lines.append(f"補足: {_truncate_text(detail.notes_text, max_chars=300)}")
         if detail.registration_text:
             compact_reg = " ".join(detail.registration_text.split())
-            meta_lines.append(f"申込: {_truncate_text(compact_reg, max_chars=100)}")
+            meta_lines.append(f"申込: {_truncate_text(compact_reg, max_chars=300)}")
         if meta_lines:
             parts.append("\n".join(meta_lines))
         return "\n\n".join(parts)
@@ -767,6 +866,126 @@ def collect_city_calendar_json(
                     raw_target_age=raw_target_age,
                     raw_categories=categories,
                     requires_reservation=requires_reservation,
+                    address=address,
+                    facility_hint_id=facility.id if facility else None,
+                )
+            )
+
+    return records
+
+
+def collect_city_kosodate_updates_json(
+    window_start: date,
+    window_end: date,
+    exclude_titles: Optional[set[str]] = None,
+    fetch_details: bool = True,
+    detail_delay_seconds: float = 0.2,
+) -> list[RawEventRecord]:
+    """
+    1b. 前橋市公式HP『子育て・教育』更新一覧 JSON (kosodate_kyoiku/index.update.json) から
+    calendar.json 未登録の「イベント情報」タグ付き記事を補完収集する。
+    """
+    raw_text = _http_get_text(CITY_KOSODATE_UPDATES_JSON_URL)
+    items = json.loads(raw_text)
+    if not isinstance(items, list):
+        return []
+
+    excluded_title_keys = {_normalize_city_title_key(t) for t in (exclude_titles or set())}
+    min_publish_date = window_start - timedelta(days=180)
+
+    detail_cache: dict[str, Optional[CityEventDetail]] = {}
+    records: list[RawEventRecord] = []
+
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        title = str(item.get("page_name") or "").strip()
+        url = str(item.get("url") or "").strip()
+        if not title or not url:
+            continue
+
+        tags = [
+            str(t.get("tag_name") or "").strip()
+            for t in (item.get("tag") or [])
+            if isinstance(t, dict)
+        ]
+        if "イベント情報" not in tags:
+            continue
+
+        if _normalize_city_title_key(title) in excluded_title_keys:
+            continue
+        if any(k in title for k in NON_EVENT_TITLES):
+            continue
+        if any(k in title for k in CITY_PAST_REPORT_TITLE_PATTERNS):
+            continue
+        if any(k in title for k in CITY_ADULT_ONLY_KEYWORDS):
+            continue
+        if any(pat in url for pat in CITY_EXCLUDED_URL_PATTERNS):
+            continue
+
+        publish_date = _parse_iso_date(str(item.get("publish_datetime") or ""))
+        if publish_date and publish_date < min_publish_date:
+            continue
+
+        detail: Optional[CityEventDetail] = None
+        if fetch_details:
+            if url not in detail_cache:
+                if detail_cache and detail_delay_seconds > 0:
+                    time.sleep(detail_delay_seconds)
+                try:
+                    detail_html = _http_get_text(url)
+                    detail_cache[url] = parse_city_event_detail_html(detail_html)
+                except Exception:
+                    detail_cache[url] = None
+            detail = detail_cache[url]
+
+        if detail is None:
+            continue
+        if _is_city_event_excluded_by_detail(title, "イベント情報", detail):
+            continue
+
+        raw_dates = _extract_city_event_dates(detail.date_time_text, anchor_date=publish_date or window_start)
+        in_window_dates = [d for d in raw_dates if window_start <= d <= window_end]
+        if not in_window_dates:
+            continue
+
+        explicit_place = detail.venue_text or ""
+        if explicit_place:
+            facility = resolve_facility(explicit_place)
+            venue_name = facility.official_name if facility else explicit_place
+        else:
+            m_venue = re.match(r"【([^】]+)】", title)
+            fallback_place = m_venue.group(1).strip() if m_venue else "前橋市内"
+            facility = resolve_facility(fallback_place) or resolve_facility(title)
+            venue_name = facility.official_name if facility else fallback_place
+
+        address = facility.address if (facility and facility.address) else None
+        description = _build_city_summary(detail, "こども・教育", venue_name, detail.requires_reservation)
+
+        categories: list[str] = ["こども・教育"]
+        for t in tags:
+            if t and t not in ("お知らせ", "イベント情報", "募集情報") and t not in categories:
+                categories.append(t)
+        if detail.category_text:
+            for part in re.split(r"[/／・]", detail.category_text):
+                p = part.strip()
+                if p and p not in categories:
+                    categories.append(p)
+
+        for ev_date in in_window_dates:
+            records.append(
+                RawEventRecord(
+                    source_type=SourceType.MAEBASHI_CITY_HP,
+                    source_url=url,
+                    raw_title=title,
+                    event_date=ev_date,
+                    raw_venue_name=venue_name,
+                    raw_start_time=detail.start_time,
+                    raw_end_time=detail.end_time,
+                    raw_description=description,
+                    raw_target_age=detail.target_age_text or "",
+                    raw_categories=categories,
+                    requires_reservation=detail.requires_reservation,
                     address=address,
                     facility_hint_id=facility.id if facility else None,
                 )
@@ -1418,7 +1637,7 @@ def _scrub_pii(text: str) -> str:
 
 
 def _truncate_text(text: str, max_chars: int = 320) -> str:
-    """概要文を読みやすい長さに収める（途中で不自然に切れないよう改行・句点を優先）"""
+    """概要文を読みやすい長さに収める（途中で不自然に切れないよう改行・句点・中黒箇条書き・読点を優先）"""
     if len(text) <= max_chars:
         return text
     snippet = text[:max_chars]
@@ -1427,6 +1646,13 @@ def _truncate_text(text: str, max_chars: int = 320) -> str:
         pos = snippet.rfind(sep)
         if pos >= int(max_chars * 0.55):
             return snippet[: pos + (0 if sep == "\n" else 1)].rstrip() + "…"
+    # 箇条書き（・項目1 ・項目2）の場合は中黒の手前で切る
+    pos_bullet = snippet.rfind("・")
+    if pos_bullet >= int(max_chars * 0.55):
+        return snippet[:pos_bullet].rstrip() + "…"
+    pos_comma = snippet.rfind("、")
+    if pos_comma >= int(max_chars * 0.55):
+        return snippet[:pos_comma].rstrip() + "…"
     return snippet.rstrip() + "…"
 
 
@@ -1437,7 +1663,27 @@ def _infer_igoo_reservation(registration_text: str) -> Optional[bool]:
     norm = unicodedata.normalize("NFKC", registration_text)
     has_required = any(
         k in norm
-        for k in ("要予約", "要申込", "要申込み", "事前予約", "事前申込", "事前申込み", "予約制", "申込フォーム", "申込みフォーム", "応募フォーム", "先着", "抽選", "電話予約", "メールで申込", "メールにて申込")
+        for k in (
+            "要予約",
+            "要申込",
+            "要申込み",
+            "事前予約",
+            "事前申込",
+            "事前申込み",
+            "予約制",
+            "申込フォーム",
+            "申込みフォーム",
+            "応募フォーム",
+            "お申し込みください",
+            "お申込みください",
+            "申込期限",
+            "申込み期限",
+            "先着",
+            "抽選",
+            "電話予約",
+            "メールで申込",
+            "メールにて申込",
+        )
     )
     has_not_required = any(
         k in norm
@@ -1514,19 +1760,19 @@ def _build_igoo_summary(
     if detail and (detail.content_text or detail.fee_text or detail.registration_text):
         parts: list[str] = []
         if detail.content_text:
-            parts.append(_truncate_text(detail.content_text, max_chars=320))
+            parts.append(_truncate_text(detail.content_text, max_chars=800))
         meta_lines: list[str] = []
         if detail.time_text and _is_multi_slot_time_text(
             detail.time_text, detail.start_time, detail.end_time
         ):
             compact_time = " / ".join(line.strip() for line in detail.time_text.splitlines() if line.strip())
-            meta_lines.append(f"時間: {_truncate_text(compact_time, max_chars=100)}")
+            meta_lines.append(f"時間: {_truncate_text(compact_time, max_chars=200)}")
         if detail.fee_text:
             compact_fee = " ".join(detail.fee_text.split())
-            meta_lines.append(f"料金: {_truncate_text(compact_fee, max_chars=80)}")
+            meta_lines.append(f"料金: {_truncate_text(compact_fee, max_chars=250)}")
         if detail.registration_text:
             compact_reg = " ".join(detail.registration_text.split())
-            meta_lines.append(f"申込・受付: {_truncate_text(compact_reg, max_chars=80)}")
+            meta_lines.append(f"申込・受付: {_truncate_text(compact_reg, max_chars=300)}")
         if meta_lines:
             parts.append("\n".join(meta_lines))
         return "\n\n".join(parts)
@@ -1710,13 +1956,35 @@ def collect_all_live_events(
     )
 
     result = LiveCollectionResult()
-    collectors = (
-        ("maebashi_city_hp", collect_city_calendar_json),
+    city_titles: set[str] = set()
+
+    try:
+        city_items = collect_city_calendar_json(window_start, window_end)
+        result.records.extend(city_items)
+        result.source_counts["maebashi_city_hp"] = len(city_items)
+        city_titles = {item.raw_title for item in city_items}
+    except Exception as exc:
+        result.source_counts["maebashi_city_hp"] = 0
+        result.errors.append(f"maebashi_city_hp: {type(exc).__name__}: {exc}")
+
+    try:
+        city_update_items = collect_city_kosodate_updates_json(
+            window_start,
+            window_end,
+            exclude_titles=city_titles,
+        )
+        result.records.extend(city_update_items)
+        result.source_counts["maebashi_city_kosodate_updates"] = len(city_update_items)
+    except Exception as exc:
+        result.source_counts["maebashi_city_kosodate_updates"] = 0
+        result.errors.append(f"maebashi_city_kosodate_updates: {type(exc).__name__}: {exc}")
+
+    other_collectors = (
         ("kosodate_hiroba", collect_kosodate_hiroba_rss),
         ("igoo", collect_igoo_fullcal_json),
     )
 
-    for source_name, collector_fn in collectors:
+    for source_name, collector_fn in other_collectors:
         try:
             items = collector_fn(window_start, window_end)
             result.records.extend(items)
