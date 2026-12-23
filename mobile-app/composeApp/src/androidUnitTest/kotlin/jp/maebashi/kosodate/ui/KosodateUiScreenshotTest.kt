@@ -7,6 +7,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
+import jp.maebashi.kosodate.data.MaebashiSeedDataSource
 import jp.maebashi.kosodate.domain.model.CalendarEventItem
 import jp.maebashi.kosodate.domain.model.ChildEvent
 import jp.maebashi.kosodate.domain.model.ChildProfile
@@ -307,6 +308,33 @@ class KosodateUiScreenshotTest {
         composeTestRule.waitForIdle()
         composeTestRule.onNode(isDialog()).captureRoboImage(
             filePath = "build/outputs/roborazzi/event_detail_sheet_sub_sources.png",
+            roborazziOptions = screenshotOptions,
+        )
+    }
+
+    @Test
+    fun eventDetailSheet_maxSummaryLength() {
+        val maxSummaryEvent = MaebashiSeedDataSource
+            .getSeedEvents(fixedToday)
+            .first { it.id == "evt_debug_max_summary_length" }
+        val item = CalendarEventItem(
+            event = maxSummaryEvent,
+            status = ParticipationStatus.INTERESTED,
+            matchedChildLabels = listOf("第一子", "第二子"),
+        )
+        composeTestRule.setContent {
+            KosodateTheme {
+                EventDetailSheet(
+                    item = item,
+                    onDismiss = {},
+                    onToggleStatus = { _, _ -> },
+                    onOpenUrl = {},
+                )
+            }
+        }
+        composeTestRule.waitForIdle()
+        composeTestRule.onNode(isDialog()).captureRoboImage(
+            filePath = "build/outputs/roborazzi/event_detail_sheet_max_summary.png",
             roborazziOptions = screenshotOptions,
         )
     }

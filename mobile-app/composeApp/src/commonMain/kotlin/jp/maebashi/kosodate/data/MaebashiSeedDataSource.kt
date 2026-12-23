@@ -48,11 +48,11 @@ object MaebashiSeedDataSource {
     }
 
     /**
-     * 基準日（デフォルトは [DEFAULT_REFERENCE_DATE]）の月を中心に、4大情報源の名寄せ済みイベント16件を返す。
+     * 基準日（デフォルトは [DEFAULT_REFERENCE_DATE]）の月を中心に、4大情報源の名寄せ済みイベント17件を返す。
      * - 5つの単一単語タグ（動く / 作る / 聴く / 見る / 話す）を網羅
      * - 乳児向け（0〜11ヶ月）、幼児向け（1〜3歳、3〜5歳）、未就学児全般、対象年齢不明確（isAgeAmbiguous=true）を含む
      * - 複数情報源（市HP＋igoo＋Instagram等）が名寄せ統合されたイベント（subSourceUrls付き）を含む
-     * - 当日・明日（前日通知テスト対象）のイベントを必ず含む
+     * - 当日・明日（前日通知テスト対象）および全項目上限文字数（約2,430文字）のUI確認用イベントを含む
      */
     fun getSeedEvents(
         referenceDate: LocalDate = DEFAULT_REFERENCE_DATE,
@@ -435,6 +435,70 @@ object MaebashiSeedDataSource {
                     "https://igoo.info/events/jidoubunka-science-show",
                 ),
             ),
+
+            // 17. 当日開催（Debug シード専用）：モーダル最大文字数パターン確認用（全項目上限・約2,430文字）
+            ChildEvent(
+                id = "evt_debug_max_summary_length",
+                facilityId = "chuo_kominkan",
+                dedupKey = "chuo_kominkan:${referenceDate}:最大文字数パターン確認用イベント",
+                title = "【表示確認用】最大文字数パターン（全項目上限・約2,430文字）",
+                summary = buildMaxLengthPreviewSummary(),
+                eventDate = referenceDate,
+                startTime = LocalTime(10, 0),
+                endTime = LocalTime(12, 0),
+                venueName = "前橋市中央公民館",
+                address = "前橋市本町二丁目12番1号 前橋プラザ元気21 3階",
+                minAgeMonths = 0,
+                maxAgeMonths = 179,
+                isAgeAmbiguous = false,
+                targetAgeRawText = "0歳〜中学3年生と保護者（最大文字数確認用）",
+                requiresReservation = true,
+                tags = listOf(EventTag.MOVE, EventTag.MAKE, EventTag.LISTEN, EventTag.WATCH, EventTag.TALK),
+                primarySourceUrl = "https://www.city.maebashi.gunma.jp/kosodate_kyoiku/index.html",
+                subSourceUrls = listOf(
+                    "https://www.igoo.info/",
+                    "https://kosodate-hiroba.jp/",
+                ),
+            ),
         )
+    }
+
+    private fun truncateForSeed(text: String, maxChars: Int): String {
+        if (text.length <= maxChars) return text
+        return text.take(maxChars).trimEnd().trimEnd('…') + "…"
+    }
+
+    /**
+     * クローラー `_build_city_summary` の各項目上限（本文800・時間200・定員180・費用250・持ち物400・補足300・申込300）を
+     * すべて満たした理論最大サイズ（約2,430文字）の概要文を生成する。
+     */
+    internal fun buildMaxLengthPreviewSummary(): String {
+        val bodyBase = buildString {
+            appendLine("【最大文字数パターン確認用イベント】クローラーの _build_city_summary 上限値（本文800・時間200・定員180・費用250・持ち物400・補足300・申込300文字）すべてが上限に達した場合のスクロール量・視認性を確認するためのデバッグ用シードデータです。")
+            appendLine("前橋市内の子育て世帯が親子で参加できる体験型プログラム・ワークショップ・相談コーナー・絵本の読み聞かせ・リズム遊び・クラフト制作・地域交流サロンなどを1日を通して開催します。初めて参加されるご家族や兄弟姉妹での参加も歓迎しています。")
+            appendLine("回 / 日時 / プログラム内容")
+            appendLine("1 / 第1週 午前10時〜正午 / はじめての親子ふれあい遊び・自己紹介・子育て情報交換会")
+            appendLine("2 / 第2週 午前10時〜正午 / 季節の制作ワークショップ・手形足形アート・おしゃべりサロン")
+            appendLine("3 / 第3週 午前10時〜正午 / リトミック＆親子体操・助産師・保育士による個別子育て相談")
+            appendLine("4 / 第4週 午前10時〜正午 / 絵本の読み聞かせ・大型絵本シアター・記念写真撮影・まとめ")
+            append("会場内には授乳室・おむつ替えスペース・ベビーカー置き場・キッズスペースを完備しています。途中入退室や水分補給も自由に行えますので、子どものペースに合わせて無理なくご参加ください。雨天・荒天時は屋内プログラムへ切り替えて実施いたします。駐車場は台数に限りがあるため、公共交通機関や乗り合わせでのご来場にご協力をお願いいたします。なお、感染症の流行状況や気象警報の発令等により、開催内容の変更や延期・中止となる場合がありますので、当日はお出かけ前に必ず前橋市公式ホームページまたは主催者ページで最新情報をご確認ください。地域の子育て支援スタッフやボランティアが常駐しており、初めての方でも安心して過ごせる雰囲気づくりを心がけています。")
+        }
+        val timeBase = "(1) 0歳〜1歳児の部 10時00分から11時00分 / (2) 2歳〜3歳児の部 11時30分から12時30分 / (3) 未就学児・兄弟同伴の部 13時30分から15時00分 / (4) 小学生ワークショップの部 15時30分から17時00分 ※各回開始15分前より会場受付を開始します。混雑時は入場制限を行う場合がありますので時間に余裕を持ってお越しください。"
+        val capacityBase = "各回 先着20組（保護者同伴・兄弟姉妹の同席可）※定員を超えた場合は市内在住・在勤・在学の方を優先のうえ抽選となります。キャンセル待ちは各回5組まで受け付けます。当選・落選の結果は開催日の5日前までにメールまたは郵送にて順次ご案内いたします。"
+        val feeBase = "参加費無料（ただしクラフト制作の材料費・テキスト代として1組あたり500円を初回受付時に現金にて集金します。兄弟追加1名につき材料費200円。お釣りのないようご準備ください。館内駐車場は2時間まで無料、以降30分ごとに100円がかかります。駐車券を必ず受付窓口までお持ちください。）"
+        val belongingsBase = "お出かけに必要な持ち物の目安です。 ・着替え一組 ・オムツ2〜3枚 ・おしりふき ・使用済みオムツ入れビニール袋 ・ガーゼハンカチやハンドタオル ・バスタオルなど大きめのタオル1枚 ・タオルの下に敷くレジャーシート ・水分補給用のお茶や水筒 ・お気に入りのおもちゃ ・母子健康手帳 ・健康手帳 ・粉ミルク ・調乳用のお湯 ・哺乳瓶（必要な人） ・動きやすく汚れてもよい服装 ・室内履き（上履き・スリッパ） ・外履きを入れる靴袋 ・筆記用具 ・制作作品を持ち帰るための大きめのエコバッグや手提げ袋 ・マスク（必要に応じて） ・駐車券（車でお越しの方） ※持ち物にはすべてお名前の記入をお願いいたします。会場内での紛失・取り違え防止にご協力ください。"
+        val notesBase = "会場に専用の更衣室はございませんので、あらかじめ動きやすい服装でご参加ください。ヨガマットやバスタオルの貸出は数に限りがあります（先着15枚・申込時にご希望をお知らせください）。館内での写真・動画撮影は他の方のプライバシーに配慮し、SNS等への無断投稿はお控えください。発熱や体調不良がある場合は無理をせず参加をお控えいただき、キャンセルの際は開催前日までに主催者ページ記載の連絡先へご連絡をお願いいたします。"
+        val registrationBase = "開催日の前月1日（月曜日）午前9時から開催日5日前（金曜日）午後5時まで、前橋市公式ホームページ内の専用申込フォームよりお申し込みください。窓口およびはがきでの受付も行っております。申込の際は参加者全員の氏名・ふりがな・生年月日・参加希望時間帯・アレルギーの有無等をご入力ください。定員に達し次第受付を終了する場合があります。最新の空き状況は公式ページをご確認ください。"
+
+        val body = truncateForSeed(bodyBase, 800)
+        val metaLines = listOf(
+            "時間: ${truncateForSeed(timeBase, 200)}",
+            "定員: ${truncateForSeed(capacityBase, 180)}",
+            "費用: ${truncateForSeed(feeBase, 250)}",
+            "持ち物: ${truncateForSeed(belongingsBase, 400)}",
+            "補足: ${truncateForSeed(notesBase, 300)}",
+            "申込: ${truncateForSeed(registrationBase, 300)}",
+        )
+        return "$body\n\n${metaLines.joinToString("\n")}"
     }
 }
