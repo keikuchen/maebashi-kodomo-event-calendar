@@ -106,6 +106,11 @@ def _parse_bound_token(token: str, is_upper: bool) -> Optional[int]:
         return 71 if is_upper else 60
     if "幼児" in t:
         return 71 if is_upper else 36
+    # 「小学校3年生」「小学1年」などの学年表記（1年生=6歳=72〜83ヶ月 〜 6年生=11歳=132〜143ヶ月）
+    m_elem = re.search(r"小学(?:校)?\s*([1-6])\s*年生?", t)
+    if m_elem:
+        grade = int(m_elem.group(1))
+        return (grade + 6) * 12 - 1 if is_upper else (grade + 5) * 12
     if "小学生" in t or "学童" in t:
         return 143 if is_upper else 72
     if "妊婦" in t or "マタニティ" in t or "プレママ" in t:
@@ -130,8 +135,10 @@ def _parse_bound_token(token: str, is_upper: bool) -> Optional[int]:
             return max(0, total - 1)
         return total
 
-    # 5. 「生後Mヶ月」「Mヶ月」表記
-    m_mo = re.search(r"(?:生後)?\s*(\d+)\s*(?:ヶ月|か月|カ月|箇月|月齢|月)", t)
+    # 5. 「生後Mヶ月」「Mヶ月」表記（「8月6日」のような暦日は誤認しない）
+    m_mo = re.search(r"(?:生後)?\s*(\d+)\s*(?:ヶ月|か月|カ月|箇月|月齢)", t)
+    if not m_mo:
+        m_mo = re.search(r"生後\s*(\d+)\s*月(?!\s*\d)", t)
     if m_mo:
         months = int(m_mo.group(1))
         if is_upper and ("未満" in t):
@@ -176,7 +183,7 @@ def normalize_target_age(
     # 明確な具体的な数値・区分表記がなく、曖昧キーワードのみで構成される場合は即座に ambiguous とする
     has_specific_age_indicator = bool(
         re.search(
-            r"\d+\s*(?:歳|才|ヶ月|か月|カ月|箇月|月齢|月)|未就学|就学前|入学前|未就園|入園前|乳幼児|乳児|赤ちゃん|ベビー|年少|年中|年長|幼児|小学生|学童|妊婦|マタニティ|プレママ",
+            r"\d+\s*(?:歳|才|ヶ月|か月|カ月|箇月|月齢)|小学(?:校)?\s*[1-6]\s*年生?|未就学|就学前|入学前|未就園|入園前|乳幼児|乳児|赤ちゃん|ベビー|年少|年中|年長|幼児|小学生|学童|妊婦|マタニティ|プレママ",
             norm,
         )
         or any(kw in norm for kw, _ in _MILESTONE_MONTHS)
@@ -195,21 +202,29 @@ def normalize_target_age(
         r"([^〜~\-－()（）]+?)\s*(?:〜|~|から|より|\-|－|ー)\s*([^〜~\-－()（）]+)",
         norm,
     )
-    # もし括弧内に範囲がある場合（例: 幼児（3歳〜5歳））は括弧内を優先
+    # もし括弧内に具体的な年齢範囲がある場合（例: 幼児（3歳〜5歳））は括弧内を優先
+    # ただし「(令和8年8月6日～12月5日生まれ)」のような生年月日レンジは月齢範囲として誤認しないよう除外
     paren_range_match = re.search(
         r"[（(]([^（）()]+?(?:〜|~|から|\-|－)[^（）()]+?)[）)]",
         norm,
     )
     if paren_range_match:
         inner = paren_range_match.group(1)
-        inner_m = re.search(r"(.+?)\s*(?:〜|~|から|\-|－)\s*(.+)", inner)
-        if inner_m:
-            range_match = inner_m
+        is_birthdate_note = bool(
+            "生まれ" in inner or re.search(r"\d+\s*月\s*\d+\s*日", inner)
+        )
+        if not is_birthdate_note:
+            inner_m = re.search(r"(.+?)\s*(?:〜|~|から|\-|－)\s*(.+)", inner)
+            if inner_m:
+                range_match = inner_m
 
     if range_match:
         left_raw = range_match.group(1).strip()
         right_raw = range_match.group(2).strip()
 
+        # 「小学校3年生〜6年生」のように右側の「小学」が省略されている場合の補完
+        if re.search(r"小学(?:校)?\s*[1-6]\s*年生?", left_raw) and re.match(r"^[1-6]\s*年生?", right_raw):
+            right_raw = "小学" + right_raw
         # 「生後2ヶ月〜8ヶ月」のように右側に単位が省略されている場合の補完
         if re.fullmatch(r"\d+", right_raw):
             if re.search(r"ヶ月|か月|カ月|箇月", left_raw):

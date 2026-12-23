@@ -48,11 +48,29 @@ CITY_ADULT_ONLY_KEYWORDS: tuple[str, ...] = (
     "成人式",
     "二十歳のつどい",
     "確定申告",
+    "市民税",
+    "県民税",
+    "申告受付",
+    "市税",
+    "住民税",
     "税金",
     "納税",
     "市議会",
+    "議会報告",
     "定例会",
     "選挙",
+    "パブリックコメント",
+    "審議会",
+    "市民健康講座",
+    "変形性",
+    "生活習慣病",
+    "認知症",
+    "がん検診",
+    "特定健診",
+    "人間ドック",
+    "男女共同参画",
+    "意見交換",
+    "市長との",
     "就職相談",
     "就活出張相談",
     "合同企業説明会",
@@ -61,10 +79,34 @@ CITY_ADULT_ONLY_KEYWORDS: tuple[str, ...] = (
     "高齢者",
     "介護予防",
     "シニア",
+    "成年後見",
+    "相続",
+    "遺言",
     "婚活",
     "献血",
     "防災講座",
     "創業",
+    "空き家",
+    "消費生活",
+)
+
+# 前橋市公式HPのうち、子育てイベントではない行政手続き部署のURLパターン
+CITY_EXCLUDED_URL_PATTERNS: tuple[str, ...] = (
+    "/soshiki/zaimu/",
+    "/soshiki/gikai/",
+    "/soshiki/senkyo/",
+)
+
+# 詳細ページの「対象」欄に大人限定が明記されている場合の除外キーワード
+CITY_ADULT_TARGET_KEYWORDS: tuple[str, ...] = (
+    "20歳以上",
+    "18歳以上",
+    "成人限定",
+    "大人限定",
+    "高校生以上",
+    "65歳以上",
+    "高齢者",
+    "シニア",
 )
 
 
@@ -147,13 +189,463 @@ def _expand_date_span(start_d: date, end_d: date, window_start: date, window_end
     return days
 
 
-def collect_city_calendar_json(window_start: date, window_end: date) -> list[RawEventRecord]:
-    """1. 前橋市公式HP calendar.json から実イベントを収集"""
+@dataclass
+class CityEventDetail:
+    """前橋市公式HPの個別イベントページから抽出した詳細情報"""
+    venue_text: str = ""
+    date_time_text: str = ""
+    start_time: Optional[str] = None
+    end_time: Optional[str] = None
+    category_text: str = ""
+    content_text: str = ""
+    target_age_text: str = ""
+    capacity_text: str = ""
+    fee_text: str = ""
+    registration_text: str = ""
+    requires_reservation: Optional[bool] = None
+    belongings_text: str = ""
+    notes_text: str = ""
+
+
+class _MaebashiCityEventSummaryParser(HTMLParser):
+    """前橋市公式HPの `<div class="event-summary">` 内の `<dl><dt>/<dd>` を抽出するパーサー"""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self._in_summary = False
+        self._div_depth = 0
+        self._in_dl = False
+        self._current_tag: Optional[str] = None
+        self._dt_parts: list[str] = []
+        self._dd_parts: list[str] = []
+        self._skip_dd = False
+        self.items: list[tuple[str, str]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, Optional[str]]]) -> None:
+        attr_map = dict(attrs)
+        classes = (attr_map.get("class") or "").split()
+        if tag == "div":
+            if not self._in_summary and "event-summary" in classes:
+                self._in_summary = True
+                self._div_depth = 1
+                return
+            if self._in_summary:
+                self._div_depth += 1
+
+        if not self._in_summary:
+            return
+
+        if tag == "dl":
+            self._in_dl = True
+            self._dt_parts = []
+            self._dd_parts = []
+        elif tag == "dt" and self._in_dl:
+            self._current_tag = "dt"
+        elif tag == "dd" and self._in_dl:
+            if "inquiry-btn" in classes:
+                self._skip_dd = True
+            else:
+                self._current_tag = "dd"
+                if self._dd_parts:
+                    self._dd_parts.append("\n")
+        elif tag == "br" and self._current_tag == "dd":
+            self._dd_parts.append("\n")
+
+    def handle_endtag(self, tag: str) -> None:
+        if not self._in_summary:
+            return
+        if tag == "div":
+            if self._current_tag == "dd":
+                self._dd_parts.append("\n")
+            self._div_depth -= 1
+            if self._div_depth <= 0:
+                self._in_summary = False
+                self._div_depth = 0
+            return
+
+        if tag == "dt" and self._current_tag == "dt":
+            self._current_tag = None
+        elif tag == "dd":
+            if self._skip_dd:
+                self._skip_dd = False
+            elif self._current_tag == "dd":
+                self._current_tag = None
+        elif tag == "dl" and self._in_dl:
+            raw_dt = unescape("".join(self._dt_parts))
+            norm_dt = re.sub(r"[\s　]+", "", unicodedata.normalize("NFKC", raw_dt))
+            raw_dd = unescape("".join(self._dd_parts))
+            dd_lines = [" ".join(line.split()) for line in raw_dd.splitlines()]
+            clean_dd = "\n".join(line for line in dd_lines if line).strip()
+            if norm_dt and clean_dd:
+                self.items.append((norm_dt, clean_dd))
+            self._in_dl = False
+
+    def handle_data(self, data: str) -> None:
+        if not self._in_summary or self._skip_dd or not self._current_tag:
+            return
+        if self._current_tag == "dt":
+            self._dt_parts.append(data)
+        elif self._current_tag == "dd":
+            self._dd_parts.append(data)
+
+
+class _MaebashiCityDetailTableParser(HTMLParser):
+    """
+    前橋市公式HPの `<table class="table event-table">` の最上位 `<tr>` から `<th>` / `<td>` を抽出するパーサー。
+    `<td>` 内にネストされた `<table>`（全4回スケジュール表など）がある場合も、
+    ネスト深度を追跡して外側の行を壊さずに読みやすいテキストとして取り込む。
+    """
+
+    def __init__(self) -> None:
+        super().__init__()
+        self._in_event_table = False
+        self._table_depth = 0
+        self._in_outer_tr = False
+        self._current_outer_cell: Optional[str] = None
+        self._th_parts: list[str] = []
+        self._td_parts: list[str] = []
+        self._nested_row_cells: list[str] = []
+        self._nested_cell_parts: list[str] = []
+        self._in_nested_cell = False
+        self.rows: list[tuple[str, str]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, Optional[str]]]) -> None:
+        attr_map = dict(attrs)
+        if tag == "table":
+            classes = (attr_map.get("class") or "").split()
+            if not self._in_event_table and "event-table" in classes:
+                self._in_event_table = True
+                self._table_depth = 1
+            elif self._in_event_table:
+                self._table_depth += 1
+                if self._current_outer_cell == "td":
+                    self._td_parts.append("\n")
+            return
+
+        if not self._in_event_table:
+            return
+
+        if self._table_depth == 1:
+            if tag == "tr":
+                self._in_outer_tr = True
+                self._current_outer_cell = None
+                self._th_parts = []
+                self._td_parts = []
+            elif tag in ("th", "td") and self._in_outer_tr:
+                self._current_outer_cell = tag
+            elif tag == "br" and self._current_outer_cell == "td":
+                self._td_parts.append("\n")
+        else:
+            # ネストされた表（日程一覧など）は1行ごとに1ラインへ整形する
+            if self._current_outer_cell == "td":
+                if tag == "tr":
+                    self._nested_row_cells = []
+                elif tag in ("td", "th"):
+                    self._in_nested_cell = True
+                    self._nested_cell_parts = []
+                elif tag == "br" and self._in_nested_cell:
+                    self._nested_cell_parts.append(" ")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "table" and self._in_event_table:
+            self._table_depth -= 1
+            if self._table_depth <= 0:
+                self._in_event_table = False
+                self._table_depth = 0
+            elif self._current_outer_cell == "td":
+                self._td_parts.append("\n")
+            return
+
+        if not self._in_event_table:
+            return
+
+        if self._table_depth == 1:
+            if tag in ("p", "div", "li") and self._current_outer_cell == "td":
+                self._td_parts.append("\n")
+            elif tag == self._current_outer_cell:
+                self._current_outer_cell = None
+            elif tag == "tr" and self._in_outer_tr:
+                raw_th = unescape("".join(self._th_parts))
+                norm_th = re.sub(r"[\s　]+", "", unicodedata.normalize("NFKC", raw_th))
+                raw_td = unescape("".join(self._td_parts))
+                td_lines = [" ".join(line.split()) for line in raw_td.splitlines()]
+                clean_td = "\n".join(line for line in td_lines if line).strip()
+                if norm_th:
+                    self.rows.append((norm_th, clean_td))
+                self._in_outer_tr = False
+                self._current_outer_cell = None
+        else:
+            if self._current_outer_cell == "td":
+                if tag in ("td", "th") and self._in_nested_cell:
+                    cell_text = " ".join("".join(self._nested_cell_parts).split()).strip()
+                    if cell_text:
+                        self._nested_row_cells.append(cell_text)
+                    self._in_nested_cell = False
+                    self._nested_cell_parts = []
+                elif tag == "tr":
+                    if self._nested_row_cells:
+                        self._td_parts.append(" / ".join(self._nested_row_cells) + "\n")
+                    self._nested_row_cells = []
+
+    def handle_data(self, data: str) -> None:
+        if not self._in_event_table or not self._current_outer_cell:
+            return
+        if self._table_depth > 1 and self._current_outer_cell == "td":
+            if self._in_nested_cell:
+                self._nested_cell_parts.append(data)
+            return
+        if self._current_outer_cell == "th":
+            self._th_parts.append(data)
+        elif self._current_outer_cell == "td":
+            self._td_parts.append(data)
+
+
+def _extract_free_layout_sections(html: str) -> tuple[str, list[tuple[str, str]]]:
+    """
+    前橋市公式HPのフリーレイアウト記事（`<div class="free-layout-area">`）から
+    冒頭の説明文と `<h2>` 見出しごとのセクションを抽出する。
+    """
+    m = re.search(
+        r'<div[^>]+class=["\'][^"\']*free-layout-area[^"\']*["\'][^>]*>(.*)',
+        html,
+        re.S | re.I,
+    )
+    if not m:
+        return "", []
+
+    chunk = m.group(1)
+    # 問い合わせ先・関連イベント・フッター以前で打ち切る
+    chunk = re.split(
+        r'<div[^>]+class=["\'][^"\']*(?:toiawase|inquiry|footer)[^"\']*["\']|<section[^>]+id=["\']event-page-slider["\']',
+        chunk,
+        maxsplit=1,
+        flags=re.I,
+    )[0]
+
+    parts = re.split(r"(<h2[^>]*>.*?</h2>)", chunk, flags=re.S | re.I)
+    intro_raw = _strip_html(parts[0]) if parts else ""
+    sections: list[tuple[str, str]] = []
+    idx = 1
+    while idx + 1 < len(parts):
+        heading = re.sub(r"[\s　]+", "", unicodedata.normalize("NFKC", _strip_html(parts[idx])))
+        body = _strip_html(parts[idx + 1])
+        if heading and body:
+            sections.append((heading, body))
+        idx += 2
+
+    return intro_raw, sections
+
+
+def _clean_city_venue_text(raw_venue: str) -> str:
+    """会場名先頭の『会場:』『開催場所:』等の冗長プレフィックスを除去する"""
+    if not raw_venue:
+        return ""
+    cleaned = re.sub(r"^(?:開催場所・会場|開催場所|会場|場所)\s*[：:]\s*", "", raw_venue.strip())
+    return " ".join(cleaned.split()).strip()
+
+
+def _clean_city_registration_note(text: str) -> str:
+    """申込欄に含まれる問い合わせ営業時間だけの定型注記を整理する"""
+    if not text:
+        return ""
+    lines = []
+    for line in text.splitlines():
+        s = line.strip()
+        if not s:
+            continue
+        if re.match(r"^[※＊]?\s*(?:お)?問い合わせは", s):
+            continue
+        if "個人情報は、本イベント以外には使用しません" in s:
+            continue
+        lines.append(s)
+    return "\n".join(lines).strip()
+
+
+def parse_city_event_detail_html(html: str) -> CityEventDetail:
+    """前橋市公式HPの個別イベントページHTMLから開催時刻・会場・内容・対象・費用・申込等を抽出する"""
+    detail = CityEventDetail()
+
+    # 関連イベントスライダーやページ下部お問い合わせ欄は解析対象から除外
+    trimmed_html = re.split(
+        r'<section[^>]+id=["\']event-page-slider["\']|<div[^>]+class=["\'][^"\']*toiawase[^"\']*["\']',
+        html,
+        maxsplit=1,
+        flags=re.I,
+    )[0]
+
+    # 1. イベント概要ブロック (<div class="event-summary">)
+    summary_parser = _MaebashiCityEventSummaryParser()
+    summary_parser.feed(trimmed_html)
+    for label, value in summary_parser.items:
+        if any(k in label for k in ("開催場所", "会場")):
+            if not detail.venue_text:
+                detail.venue_text = _clean_city_venue_text(value.splitlines()[0])
+        elif any(k in label for k in ("開催日", "期間", "日時", "時間")):
+            detail.date_time_text = value
+            st, et = extract_time_range(value)
+            if st:
+                detail.start_time = st
+                detail.end_time = et
+        elif "種類分野" in label or "分野" in label:
+            detail.category_text = " ".join(value.split())
+        elif "申込" in label and not detail.registration_text:
+            cleaned_reg = _clean_city_registration_note(_scrub_pii(value))
+            detail.registration_text = cleaned_reg
+
+    # 2. イベント詳細テーブル (<table class="table event-table">)
+    table_parser = _MaebashiCityDetailTableParser()
+    table_parser.feed(trimmed_html)
+    for label, value in table_parser.rows:
+        if not value:
+            continue
+        # 問い合わせ先・関連画像・関連ファイルは除外（電話番号・FAX等のPII防止）
+        if any(k in label for k in ("問い合わせ", "問合せ", "連絡先", "関連画像", "関連ファイル")):
+            continue
+        if label in ("内容", "イベント内容", "概要"):
+            detail.content_text = _scrub_pii(value)
+        elif label in ("対象", "対象年齢", "対象者"):
+            detail.target_age_text = " ".join(_scrub_pii(value).split())
+        elif label == "定員":
+            detail.capacity_text = " ".join(_scrub_pii(value).split())
+        elif label in ("費用", "参加費", "料金", "入場料"):
+            detail.fee_text = " ".join(_scrub_pii(value).split())
+        elif any(k in label for k in ("申込", "受付", "予約")):
+            cleaned_reg = _clean_city_registration_note(_scrub_pii(value))
+            if cleaned_reg:
+                detail.registration_text = cleaned_reg
+        elif label in ("持ち物", "持参するもの"):
+            detail.belongings_text = " ".join(_scrub_pii(value).split())
+        elif label in ("確認事項", "その他", "備考", "注意事項"):
+            detail.notes_text = " ".join(_scrub_pii(value).split())
+        elif any(k in label for k in ("開催場所", "会場", "集合", "場所")) and not detail.venue_text:
+            first_line = _scrub_pii(value).splitlines()[0] if _scrub_pii(value) else ""
+            if first_line and not first_line.startswith("http"):
+                detail.venue_text = _clean_city_venue_text(first_line)
+
+    # 3. フリーレイアウト記事 (<div class="free-layout-area"> の <h2> セクション)
+    if not detail.content_text and not table_parser.rows:
+        intro_text, sections = _extract_free_layout_sections(trimmed_html)
+        if intro_text:
+            detail.content_text = _scrub_pii(intro_text)
+        for heading, body in sections:
+            if any(k in heading for k in ("問合わせ", "問い合わせ", "問合せ", "連絡先", "参考リンク")):
+                continue
+            if heading in ("時間", "開催時間", "日時", "開催日時") and not detail.start_time:
+                detail.date_time_text = body
+                st, et = extract_time_range(body)
+                if st:
+                    detail.start_time = st
+                    detail.end_time = et
+            elif heading in ("場所", "会場", "開催場所") and not detail.venue_text:
+                first_line = _scrub_pii(body).splitlines()[0] if _scrub_pii(body) else ""
+                if first_line:
+                    detail.venue_text = _clean_city_venue_text(first_line)
+            elif heading in ("対象", "対象者", "対象年齢") and not detail.target_age_text:
+                detail.target_age_text = " ".join(_scrub_pii(body).split())
+            elif heading in ("費用", "参加費", "料金") and not detail.fee_text:
+                detail.fee_text = " ".join(_scrub_pii(body).split())
+            elif any(k in heading for k in ("申込", "予約", "受付")) and not detail.registration_text:
+                cleaned_reg = _clean_city_registration_note(_scrub_pii(body))
+                if cleaned_reg:
+                    detail.registration_text = cleaned_reg
+            elif heading in ("その他", "持ち物", "備考") and not detail.notes_text:
+                detail.notes_text = " ".join(_scrub_pii(body).split())
+
+    # 4. 概要欄から時刻が取れなかった場合、内容テキスト内の「日時：...」行から補完
+    if not detail.start_time and detail.content_text:
+        for line in detail.content_text.splitlines():
+            if any(k in line for k in ("日時", "時間", "午前", "午後", "時〜", "時～", "時から")):
+                st, et = extract_time_range(line)
+                if st:
+                    detail.start_time = st
+                    detail.end_time = et
+                    break
+
+    if detail.registration_text:
+        detail.requires_reservation = _infer_igoo_reservation(detail.registration_text)
+
+    return detail
+
+
+def _is_city_event_excluded_by_detail(
+    title: str,
+    event_type: str,
+    detail: Optional[CityEventDetail],
+) -> bool:
+    """前橋市公式詳細ページの情報から大人限定・非子育て行政イベントを除外判定する"""
+    if detail is None:
+        return False
+
+    # 「こども・教育」カテゴリや子育て直接ワードがあれば残す
+    category_and_title = f"{title} {event_type} {detail.category_text} {detail.target_age_text}"
+    if any(k in category_and_title for k in CITY_ADULT_ONLY_KEYWORDS):
+        return True
+
+    target_norm = unicodedata.normalize("NFKC", detail.target_age_text or "")
+    if target_norm:
+        has_adult_only_target = any(k in target_norm for k in CITY_ADULT_TARGET_KEYWORDS)
+        has_child_mention = any(
+            k in target_norm
+            for k in ("子ども", "子供", "こども", "親子", "乳幼児", "幼児", "未就学", "小学生", "赤ちゃん", "ベビー", "保護者", "子育て", "妊婦", "ママ", "パパ", "第一子")
+        )
+        if has_adult_only_target and not has_child_mention:
+            return True
+
+    return False
+
+
+def _build_city_summary(
+    detail: Optional[CityEventDetail],
+    event_type: str,
+    place: str,
+    requires_reservation: Optional[bool],
+) -> str:
+    """前橋市公式詳細ページから抽出した内容・費用・定員・申込等を読みやすい概要文へ整形する"""
+    if detail and (detail.content_text or detail.fee_text or detail.capacity_text or detail.notes_text):
+        parts: list[str] = []
+        if detail.content_text:
+            parts.append(_truncate_text(detail.content_text, max_chars=320))
+        meta_lines: list[str] = []
+        if detail.capacity_text:
+            meta_lines.append(f"定員: {_truncate_text(detail.capacity_text, max_chars=60)}")
+        if detail.fee_text:
+            meta_lines.append(f"費用: {_truncate_text(detail.fee_text, max_chars=80)}")
+        if detail.belongings_text:
+            meta_lines.append(f"持ち物: {_truncate_text(detail.belongings_text, max_chars=100)}")
+        if detail.notes_text:
+            meta_lines.append(f"補足: {_truncate_text(detail.notes_text, max_chars=100)}")
+        if detail.registration_text:
+            compact_reg = " ".join(detail.registration_text.split())
+            meta_lines.append(f"申込: {_truncate_text(compact_reg, max_chars=100)}")
+        if meta_lines:
+            parts.append("\n".join(meta_lines))
+        return "\n\n".join(parts)
+
+    description_parts = []
+    if event_type:
+        description_parts.append(f"区分: {event_type}")
+    if place:
+        description_parts.append(f"会場: {place}")
+    if requires_reservation is True:
+        description_parts.append("事前申込が必要です。詳細は前橋市公式ページをご確認ください。")
+    elif requires_reservation is False:
+        description_parts.append("詳細は前橋市公式ページをご確認ください。")
+    return " / ".join(description_parts)
+
+
+def collect_city_calendar_json(
+    window_start: date,
+    window_end: date,
+    fetch_details: bool = True,
+    detail_delay_seconds: float = 0.2,
+) -> list[RawEventRecord]:
+    """1. 前橋市公式HP calendar.json + 個別イベント詳細ページから実イベントを収集"""
     raw_text = _http_get_text(CITY_CALENDAR_JSON_URL)
     items = json.loads(raw_text)
     if not isinstance(items, list):
         return []
 
+    detail_cache: dict[str, Optional[CityEventDetail]] = {}
     records: list[RawEventRecord] = []
     for item in items:
         if not isinstance(item, dict):
@@ -164,9 +656,11 @@ def collect_city_calendar_json(window_start: date, window_end: date) -> list[Raw
             continue
         if any(k in title for k in NON_EVENT_TITLES):
             continue
+        if any(pat in url for pat in CITY_EXCLUDED_URL_PATTERNS):
+            continue
 
         event_meta = item.get("event") if isinstance(item.get("event"), dict) else {}
-        place = str(event_meta.get("event_place") or "").strip()
+        place = _clean_city_venue_text(str(event_meta.get("event_place") or ""))
         event_type = str(event_meta.get("event_type_name") or "").strip()
         fields = event_meta.get("event_fields") if isinstance(event_meta.get("event_fields"), list) else []
         field_names = [str(f) for f in fields if f]
@@ -174,23 +668,6 @@ def collect_city_calendar_json(window_start: date, window_end: date) -> list[Raw
         combined_check = f"{title} {place} {event_type} {' '.join(field_names)}"
         if any(k in combined_check for k in CITY_ADULT_ONLY_KEYWORDS):
             continue
-
-        # 予約要否（前橋市公式JSONの event_proposal_flag: 1=要申込, 0=申込不要）
-        proposal_flag = event_meta.get("event_proposal_flag")
-        requires_reservation: Optional[bool] = None
-        if proposal_flag in (1, "1", True):
-            requires_reservation = True
-        elif proposal_flag in (0, "0", False):
-            requires_reservation = False
-
-        # タイトル先頭の【○○公民館】などから会場補完
-        if not place:
-            m_venue = re.match(r"【([^】]+)】", title)
-            place = m_venue.group(1).strip() if m_venue else "前橋市内"
-
-        facility = resolve_facility(place) or resolve_facility(title)
-        venue_name = facility.official_name if facility else place
-        address = facility.address if (facility and facility.address) else None
 
         date_list = item.get("date_list") if isinstance(item.get("date_list"), list) else []
         expanded_dates: set[date] = set()
@@ -205,16 +682,60 @@ def collect_city_calendar_json(window_start: date, window_end: date) -> list[Raw
         if not expanded_dates:
             continue
 
-        description_parts = []
+        # 個別イベント詳細ページを取得（同一URLはキャッシュして重複通信を防ぐ）
+        detail: Optional[CityEventDetail] = None
+        if fetch_details:
+            if url not in detail_cache:
+                if detail_cache and detail_delay_seconds > 0:
+                    time.sleep(detail_delay_seconds)
+                try:
+                    detail_html = _http_get_text(url)
+                    detail_cache[url] = parse_city_event_detail_html(detail_html)
+                except Exception:
+                    detail_cache[url] = None
+            detail = detail_cache[url]
+
+        if _is_city_event_excluded_by_detail(title, event_type, detail):
+            continue
+
+        # 予約要否（前橋市公式JSONの event_proposal_flag を優先、未設定時は詳細ページから補完）
+        proposal_flag = event_meta.get("event_proposal_flag")
+        requires_reservation: Optional[bool] = None
+        if proposal_flag in (1, "1", True):
+            requires_reservation = True
+        elif proposal_flag in (0, "0", False):
+            requires_reservation = False
+        elif detail and detail.requires_reservation is not None:
+            requires_reservation = detail.requires_reservation
+
+        # 会場名の解決（#9修正）:
+        # 1. calendar.json の event_place または詳細ページの会場が取れていれば、その文字列のみで施設解決し
+        #    未登録施設の場合はタイトル側の主催施設名（例:【中央公民館】）で絶対に上書きしない。
+        # 2. どちらからも会場が取得できなかった場合のみ、タイトル先頭の【○○】等へフォールバックする。
+        explicit_place = place or (detail.venue_text if detail and detail.venue_text else "")
+        if explicit_place:
+            facility = resolve_facility(explicit_place)
+            venue_name = facility.official_name if facility else explicit_place
+        else:
+            m_venue = re.match(r"【([^】]+)】", title)
+            fallback_place = m_venue.group(1).strip() if m_venue else "前橋市内"
+            facility = resolve_facility(fallback_place) or resolve_facility(title)
+            venue_name = facility.official_name if facility else fallback_place
+
+        address = facility.address if (facility and facility.address) else None
+        start_time = detail.start_time if detail else None
+        end_time = detail.end_time if detail else None
+        raw_target_age = detail.target_age_text if detail and detail.target_age_text else ""
+        description = _build_city_summary(detail, event_type, venue_name, requires_reservation)
+
+        categories: list[str] = []
         if event_type:
-            description_parts.append(f"区分: {event_type}")
-        if place:
-            description_parts.append(f"会場: {place}")
-        if requires_reservation is True:
-            description_parts.append("事前申込が必要です。詳細は前橋市公式ページをご確認ください。")
-        elif requires_reservation is False:
-            description_parts.append("詳細は前橋市公式ページをご確認ください。")
-        description = " / ".join(description_parts)
+            categories.append(event_type)
+        if detail and detail.category_text:
+            for part in re.split(r"[/／・]", detail.category_text):
+                p = part.strip()
+                if p and p not in categories:
+                    categories.append(p)
 
         for ev_date in sorted(expanded_dates):
             records.append(
@@ -224,11 +745,11 @@ def collect_city_calendar_json(window_start: date, window_end: date) -> list[Raw
                     raw_title=title,
                     event_date=ev_date,
                     raw_venue_name=venue_name,
-                    raw_start_time=None,
-                    raw_end_time=None,
+                    raw_start_time=start_time,
+                    raw_end_time=end_time,
                     raw_description=description,
-                    raw_target_age="",
-                    raw_categories=[event_type] if event_type else [],
+                    raw_target_age=raw_target_age,
+                    raw_categories=categories,
                     requires_reservation=requires_reservation,
                     address=address,
                     facility_hint_id=facility.id if facility else None,
@@ -412,14 +933,15 @@ def _scrub_pii(text: str) -> str:
         flags=re.I,
     )
     cleaned = re.sub(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", "", cleaned)
-    # 電話番号を除去
+    # 電話番号を除去（「電話(027-xxx-xxxx)」の空括弧残骸も合わせて除去）
     cleaned = re.sub(
-        r"(?:[・\-]\s*)?(?:TEL|電話|☎)\s*[：:]?\s*0\d{1,4}[-(]\d{1,4}[-)]\d{3,4}",
+        r"(?:[・\-]\s*)?(?:TEL|電話|☎)\s*[：:]?\s*[（(]?\s*0\d{1,4}[-−－(]\d{1,4}[-−－)]\d{3,4}\s*[）)]?",
         "",
         cleaned,
         flags=re.I,
     )
-    cleaned = re.sub(r"\b0\d{1,4}-\d{1,4}-\d{3,4}\b", "", cleaned)
+    cleaned = re.sub(r"[（(]\s*0\d{1,4}[-−－]\d{1,4}[-−－]\d{3,4}\s*[）)]", "", cleaned)
+    cleaned = re.sub(r"\b0\d{1,4}[-−－]\d{1,4}[-−－]\d{3,4}\b", "", cleaned)
     lines = []
     for line in cleaned.splitlines():
         s = " ".join(line.split()).strip()
