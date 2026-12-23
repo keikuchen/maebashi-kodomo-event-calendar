@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -49,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import jp.maebashi.kosodate.domain.model.CalendarEventItem
 import jp.maebashi.kosodate.domain.model.ParticipationStatus
+import jp.maebashi.kosodate.platform.PlatformLightSystemBarsForModal
 import jp.maebashi.kosodate.platform.rememberAddToCalendarAction
 import jp.maebashi.kosodate.platform.rememberRequestNotificationPermissionAction
 import jp.maebashi.kosodate.ui.theme.KosodateColors
@@ -78,10 +80,12 @@ fun EventDetailSheet(
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
+        modifier = Modifier.statusBarsPadding(),
         sheetState = sheetState,
         containerColor = KosodateColors.Surface,
         shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
     ) {
+        PlatformLightSystemBarsForModal()
         Column(
             modifier = Modifier
                 .fillMaxWidth()
