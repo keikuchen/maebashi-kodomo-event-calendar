@@ -376,12 +376,18 @@ fun EventDetailSheet(
                     color = KosodateColors.TextSecondary,
                 )
                 Spacer(modifier = Modifier.height(4.dp))
+                val baseLabels = event.subSourceUrls.map { detectSubSourceBaseLabel(it) }
+                val labelCounts = baseLabels.groupingBy { it }.eachCount()
+                val seenPerLabel = mutableMapOf<String, Int>()
                 event.subSourceUrls.forEachIndexed { index, subUrl ->
-                    val mediaLabel = detectSubSourceLabel(
-                        url = subUrl,
-                        order = index + 1,
-                        totalCount = event.subSourceUrls.size,
-                    )
+                    val baseLabel = baseLabels[index]
+                    val occurrence = (seenPerLabel[baseLabel] ?: 0) + 1
+                    seenPerLabel[baseLabel] = occurrence
+                    val mediaLabel = if ((labelCounts[baseLabel] ?: 0) > 1) {
+                        "$baseLabel（$occurrence）"
+                    } else {
+                        baseLabel
+                    }
                     OutlinedButton(
                         onClick = { onOpenUrl(subUrl) },
                         modifier = Modifier
@@ -511,14 +517,13 @@ private fun DetailRow(
     }
 }
 
-private fun detectSubSourceLabel(url: String, order: Int, totalCount: Int): String {
+private fun detectSubSourceBaseLabel(url: String): String {
     val lower = url.lowercase()
-    val suffix = if (totalCount > 1) " (#$order)" else ""
     return when {
-        "instagram.com" in lower -> "Instagram 投稿ページ$suffix"
-        "gunma-igoo" in lower || "igoo" in lower -> "igoo（イグー）イベントページ$suffix"
-        "maebashi-shakyo" in lower -> "前橋市社会福祉協議会ページ$suffix"
-        "city.maebashi" in lower -> "前橋市公式ページ$suffix"
-        else -> "関連情報ページ$suffix"
+        "instagram.com" in lower -> "Instagram 投稿ページ"
+        "gunma-igoo" in lower || "igoo" in lower -> "igoo（イグー）イベントページ"
+        "maebashi-shakyo" in lower -> "前橋市社会福祉協議会ページ"
+        "city.maebashi" in lower -> "前橋市公式ページ"
+        else -> "関連情報ページ"
     }
 }
