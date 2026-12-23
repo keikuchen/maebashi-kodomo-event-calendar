@@ -366,7 +366,54 @@ fun EventDetailSheet(
                 )
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            // 別媒体の掲載ページ（Instagramやigoo等）がある場合は出典リンクの直下にまとめて表示
+            if (event.subSourceUrls.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(10.dp))
+                Text(
+                    text = "関連・別媒体の掲載ページ",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = KosodateColors.TextSecondary,
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                event.subSourceUrls.forEachIndexed { index, subUrl ->
+                    val mediaLabel = detectSubSourceLabel(
+                        url = subUrl,
+                        order = index + 1,
+                        totalCount = event.subSourceUrls.size,
+                    )
+                    OutlinedButton(
+                        onClick = { onOpenUrl(subUrl) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 2.dp),
+                        shape = RoundedCornerShape(10.dp),
+                        border = BorderStroke(1.dp, KosodateColors.Divider),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            contentColor = KosodateColors.Primary,
+                        ),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Language,
+                            contentDescription = null,
+                            tint = KosodateColors.Primary,
+                            modifier = Modifier.size(16.dp),
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = "${mediaLabel}を開く",
+                            fontSize = 13.sp,
+                            lineHeight = 17.sp,
+                            color = KosodateColors.Primary,
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(10.dp))
+                HorizontalDivider(color = KosodateColors.Divider)
+                Spacer(modifier = Modifier.height(12.dp))
+            } else {
+                Spacer(modifier = Modifier.height(8.dp))
+            }
 
             // OS標準カレンダー等へ予定を追加するボタン
             OutlinedButton(
@@ -391,42 +438,6 @@ fun EventDetailSheet(
                     lineHeight = 18.sp,
                     fontWeight = FontWeight.Bold,
                 )
-            }
-
-            // 名寄せで統合された別媒体のURL（Instagramやigoo等）がある場合のサブリンクボタン
-            if (event.subSourceUrls.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = "関連・別媒体の掲載ページ（名寄せ統合元）",
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = KosodateColors.TextSecondary,
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-                event.subSourceUrls.forEachIndexed { index, subUrl ->
-                    val mediaLabel = detectSubSourceLabel(subUrl, index + 1)
-                    OutlinedButton(
-                        onClick = { onOpenUrl(subUrl) },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 2.dp),
-                        shape = RoundedCornerShape(10.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Language,
-                            contentDescription = null,
-                            tint = KosodateColors.Primary,
-                            modifier = Modifier.size(16.dp),
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = "$mediaLabel を開く",
-                            fontSize = 13.sp,
-                            lineHeight = 17.sp,
-                            color = KosodateColors.Primary,
-                        )
-                    }
-                }
             }
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -500,13 +511,14 @@ private fun DetailRow(
     }
 }
 
-private fun detectSubSourceLabel(url: String, order: Int): String {
+private fun detectSubSourceLabel(url: String, order: Int, totalCount: Int): String {
     val lower = url.lowercase()
+    val suffix = if (totalCount > 1) " (#$order)" else ""
     return when {
-        "instagram.com" in lower -> "Instagram 投稿ページ (#$order)"
-        "gunma-igoo" in lower || "igoo" in lower -> "igoo（イグー）イベントページ (#$order)"
-        "maebashi-shakyo" in lower -> "前橋市社会福祉協議会ページ (#$order)"
-        "city.maebashi" in lower -> "前橋市公式ページ (#$order)"
-        else -> "関連情報ページ #$order"
+        "instagram.com" in lower -> "Instagram 投稿ページ$suffix"
+        "gunma-igoo" in lower || "igoo" in lower -> "igoo（イグー）イベントページ$suffix"
+        "maebashi-shakyo" in lower -> "前橋市社会福祉協議会ページ$suffix"
+        "city.maebashi" in lower -> "前橋市公式ページ$suffix"
+        else -> "関連情報ページ$suffix"
     }
 }

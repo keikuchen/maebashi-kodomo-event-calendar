@@ -283,6 +283,35 @@ class KosodateUiScreenshotTest {
     }
 
     @Test
+    fun eventDetailSheet_withSubSources() {
+        val itemWithSubSources = sampleEvents.first().let { base ->
+            base.copy(
+                event = base.event.copy(
+                    subSourceUrls = listOf(
+                        "https://www.igoo.info/events/event/7770/",
+                        "https://www.instagram.com/p/example/",
+                    ),
+                ),
+            )
+        }
+        composeTestRule.setContent {
+            KosodateTheme {
+                EventDetailSheet(
+                    item = itemWithSubSources,
+                    onDismiss = {},
+                    onToggleStatus = { _, _ -> },
+                    onOpenUrl = {},
+                )
+            }
+        }
+        composeTestRule.waitForIdle()
+        composeTestRule.onNode(isDialog()).captureRoboImage(
+            filePath = "build/outputs/roborazzi/event_detail_sheet_sub_sources.png",
+            roborazziOptions = screenshotOptions,
+        )
+    }
+
+    @Test
     fun settingsScreen_overview() {
         val state = baseUiState()
         composeTestRule.setContent {
