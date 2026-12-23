@@ -67,6 +67,7 @@ import androidx.compose.ui.unit.sp
 import jp.maebashi.kosodate.domain.model.ChildProfile
 import jp.maebashi.kosodate.domain.model.EventDataSourceMode
 import jp.maebashi.kosodate.platform.PlatformBirthDatePickerDialog
+import jp.maebashi.kosodate.platform.PlatformLightSystemBarsForModal
 import jp.maebashi.kosodate.platform.PlatformTimePickerDialog
 import jp.maebashi.kosodate.platform.rememberOpenOssLicensesAction
 import jp.maebashi.kosodate.platform.rememberRequestNotificationPermissionAction
@@ -320,6 +321,7 @@ fun ChildAndSettingsScreen(
                             AlertDialog(
                                 onDismissRequest = { pendingDeleteChild = null },
                                 title = {
+                                    PlatformLightSystemBarsForModal()
                                     Text(
                                         text = "子ども情報の削除",
                                         fontWeight = FontWeight.Bold,
