@@ -1637,29 +1637,10 @@ def _scrub_pii(text: str) -> str:
 
 
 def _truncate_text(text: str, max_chars: int = 320) -> str:
-    """概要文を読みやすい長さに収める（途中省略時は末尾に '...' を付与し、改行・句点・中黒・読点を優先して区切る）"""
+    """概要文を指定文字数で打ち切る（全文と誤認されないよう区切り探索せず max_chars で切り、末尾に '…' を付与する）"""
     if len(text) <= max_chars:
         return text
-    snippet = text[:max_chars]
-    cut = snippet
-    # 後半に改行や句点があればそこで区切る
-    matched_sep = False
-    for sep in ("\n", "。", "！", "!"):
-        pos = snippet.rfind(sep)
-        if pos >= int(max_chars * 0.55):
-            cut = snippet[: pos + (0 if sep == "\n" else 1)]
-            matched_sep = True
-            break
-    if not matched_sep:
-        # 箇条書き（・項目1 ・項目2）の場合は中黒の手前で切る
-        pos_bullet = snippet.rfind("・")
-        if pos_bullet >= int(max_chars * 0.55):
-            cut = snippet[:pos_bullet]
-        else:
-            pos_comma = snippet.rfind("、")
-            if pos_comma >= int(max_chars * 0.55):
-                cut = snippet[:pos_comma]
-    return cut.rstrip().rstrip(".…") + "..."
+    return text[:max_chars].rstrip().rstrip("…") + "…"
 
 
 def _infer_igoo_reservation(registration_text: str) -> Optional[bool]:

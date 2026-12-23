@@ -765,15 +765,14 @@ class TestCityKosodateUpdatesAndSummaryLimits(unittest.TestCase):
         self.assertIn("哺乳瓶（必要な人）", summary)
         self.assertNotIn("タ…", summary)
 
-        # 万一上限を超える長い箇条書きや文章でも、単語途中ではなく区切り位置で丸めつつ末尾に '...' が付くこと
+        # 万一上限を超える長い文章・箇条書きは区切り位置を探さず max_chars で打ち切り、末尾に '…' が付くこと
         long_bullets = "・着替え一組 ・オムツ2〜3枚 ・おしりふき ・ビニール袋 ・バスタオル大きめ ・レジャーシート"
         truncated = _truncate_text(long_bullets, max_chars=42)
-        self.assertTrue(truncated.endswith("..."))
-        self.assertFalse(truncated.endswith("バスタオ..."))
+        self.assertEqual(truncated, long_bullets[:42].rstrip() + "…")
 
         long_sentences = "親子で楽しく参加できる体験イベントです。動きやすい服装でお越しください。当日は受付で名簿に記入してください。"
         truncated_sentence = _truncate_text(long_sentences, max_chars=42)
-        self.assertTrue(truncated_sentence.endswith("。..."))
+        self.assertEqual(truncated_sentence, long_sentences[:42].rstrip() + "…")
 
 
 if __name__ == "__main__":
