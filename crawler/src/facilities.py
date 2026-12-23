@@ -33,9 +33,9 @@ MAEBASHI_FACILITIES: tuple[Facility, ...] = (
     Facility(
         id="genki21_hiroba",
         official_name="前橋市子育てひろば",
-        aliases=("子育てひろば", "前橋プラザ元気21 子育てひろば", "元気21 3階子育てひろば", "プレイルーム（元気21）"),
+        aliases=("子育てひろば", "前橋プラザ元気21 子育てひろば", "元気21 3階子育てひろば", "元気21 2階子育てひろば", "親子元気ルーム", "プレイルーム（元気21）"),
         area="本町",
-        address="前橋市本町二丁目12番1号 前橋プラザ元気21 3階",
+        address="前橋市本町二丁目12番1号 前橋プラザ元気21 2階",
         website_url="https://kosodate-hiroba.jp/",
     ),
     Facility(
