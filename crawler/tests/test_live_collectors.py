@@ -14,6 +14,7 @@ CRAWLER_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if CRAWLER_ROOT not in sys.path:
     sys.path.insert(0, CRAWLER_ROOT)
 
+from src.facilities import resolve_facility
 from src.live_collectors import (
     _build_city_summary,
     _build_igoo_summary,
@@ -302,6 +303,17 @@ class TestMaebashiCityDetailAndFiltering(unittest.TestCase):
                 },
                 "date_list": [["2026-12-20", "2026-12-20"]],
             },
+            {
+                "page_name": "【中央公民館】地域の公園あそび",
+                "url": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/chuokominkan/gyomu/1/99998.html",
+                "event": {
+                    "event_place": "会場: 某町内ふれあい広場",
+                    "event_type_name": "こども・教育",
+                    "event_fields": [],
+                    "event_proposal_flag": 0,
+                },
+                "date_list": [["2026-12-22", "2026-12-22"]],
+            },
             # #2: 市民税・県民税の申告受付を除外
             {
                 "page_name": "令和9年度市民税・県民税の申告受付について",
@@ -335,6 +347,7 @@ class TestMaebashiCityDetailAndFiltering(unittest.TestCase):
             "https://www.city.maebashi.gunma.jp/calendar.json": json.dumps(sample_calendar, ensure_ascii=False),
             "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/chuokominkan/gyomu/1/47270.html": SAMPLE_CITY_EVENT_TABLE_HTML,
             "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/chuokominkan/gyomu/1/99999.html": "<html><body></body></html>",
+            "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/chuokominkan/gyomu/1/99998.html": "<html><body></body></html>",
             "https://www.city.maebashi.gunma.jp/soshiki/noseibu/nosei/oshirase/23339.html": SAMPLE_CITY_FREE_LAYOUT_HTML,
         }
 
@@ -347,21 +360,28 @@ class TestMaebashiCityDetailAndFiltering(unittest.TestCase):
             )
 
         by_title = {r.raw_title: r for r in records}
-        # 非子育てイベント3件が除外され、対象3件のみ残ること
-        self.assertEqual(len(records), 3)
+        # 非子育てイベント3件が除外され、対象4件のみ残ること
+        self.assertEqual(len(records), 4)
         self.assertNotIn("令和9年度市民税・県民税の申告受付について", by_title)
         self.assertNotIn("令和8年度市民健康講座〈変形性膝関節症〉", by_title)
         self.assertNotIn("男女共同参画セミナー・市長との意見交換を開催します。", by_title)
 
-        # #9: 実会場が保持され、中央公民館で上書きされないこと
+        # #9 & #22: 実会場が中央公民館で上書きされず、施設マスタの住所も補完されること
         bp = by_title["【第四コミュニティセンター×中央公民館】ベビープログラム（BP）を開催します"]
-        self.assertEqual(bp.raw_venue_name, "第四コミュニティセンター 2階 いきいき談話室")
+        self.assertEqual(bp.raw_venue_name, "第四コミュニティセンター")
+        self.assertEqual(bp.address, "前橋市日吉町二丁目17番地10")
         self.assertEqual(bp.raw_start_time, "10:00")
         self.assertEqual(bp.raw_end_time, "12:00")
         self.assertIn("2か月から5か月", bp.raw_target_age)
 
         cinema = by_title["【中央公民館】クリスマスファミリーシネマ"]
         self.assertEqual(cinema.raw_venue_name, "前橋シネマハウス")
+        self.assertEqual(cinema.address, "前橋市千代田町五丁目1番16号")
+
+        # 施設マスタ未登録の会場でもタイトル側の中央公民館で上書きされないこと
+        local_park = by_title["【中央公民館】地域の公園あそび"]
+        self.assertEqual(local_park.raw_venue_name, "某町内ふれあい広場")
+        self.assertIsNone(local_park.address)
 
         danbe = by_title["前橋総合卸売市場「だんべえ市」"]
         self.assertEqual(danbe.raw_venue_name, "前橋総合卸売市場、前橋市東片貝町398番地")
@@ -581,6 +601,33 @@ class TestKosodateHirobaNewsletterAndPagination(unittest.TestCase):
         soudan_rec = by_title["子育て相談"]
         self.assertEqual((soudan_rec.raw_start_time, soudan_rec.raw_end_time), ("13:00", "16:00"))
         self.assertTrue(soudan_rec.requires_reservation)
+
+
+class TestFacilityMasterResolution(unittest.TestCase):
+    def test_naming_rights_and_community_centers_resolve_with_addresses(self) -> None:
+        genki = resolve_facility("ミヤケン元気21")
+        self.assertIsNotNone(genki)
+        self.assertEqual(genki.id, "genki21")
+        self.assertEqual(genki.address, "前橋市本町二丁目12番1号")
+
+        # 「前橋プラザ元気21」単独は建物全体へ、子施設名付きは個別施設へ正確に解決されること
+        self.assertEqual(resolve_facility("前橋プラザ元気21").id, "genki21")
+        self.assertEqual(resolve_facility("前橋プラザ元気21 子育てひろば").id, "genki21_hiroba")
+        self.assertEqual(resolve_facility("前橋プラザ元気21 中央公民館").id, "chuo_kominkan")
+
+        # 地区コミュニティセンター・公民館・商店街・シネマハウスの住所解決
+        daiyon = resolve_facility("第四コミュニティセンター 2階 いきいき談話室")
+        self.assertEqual(daiyon.id, "daiyon_community")
+        self.assertEqual(daiyon.address, "前橋市日吉町二丁目17番地10")
+
+        self.assertEqual(resolve_facility("城南公民館").address, "前橋市二之宮町1320番地1")
+        self.assertEqual(resolve_facility("前橋シネマハウス").address, "前橋市千代田町五丁目1番16号")
+        self.assertEqual(resolve_facility("前橋中央通り商店街").address, "前橋市千代田町二丁目")
+        self.assertEqual(resolve_facility("K'BIXまえばし福祉会館 2階").id, "sogo_fukushi_kaikan")
+
+        # 「前橋市内」などの汎用文字列が別施設へ誤一致しないこと
+        self.assertIsNone(resolve_facility("前橋市内"))
+        self.assertIsNone(resolve_facility("前橋市"))
 
 
 if __name__ == "__main__":
