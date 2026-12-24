@@ -305,7 +305,9 @@ _GENERIC_VENUE_TERMS: frozenset[str] = frozenset(
 
 def _normalize_text(text: str) -> str:
     norm = unicodedata.normalize("NFKC", text).strip().lower()
-    norm = re.sub(r"[\s　・/／()（）「」『』〜~\-－]+", "", norm)
+    # カタカナ直後の半角・全角ハイフン（例: 「センタ-」「サ-ビス」）を長音符「ー」へ正規化
+    norm = re.sub(r"([ァ-ヶ])[\-－]", r"\1ー", norm)
+    norm = re.sub(r"[\s　・/／()（）「」『』〜~\-－'’‘\"]+", "", norm)
     return norm
 
 
