@@ -19,6 +19,7 @@ from src.live_collectors import (
     _build_city_summary,
     _build_igoo_summary,
     _build_kosodate_hiroba_summary,
+    _build_related_links,
     _extract_city_event_dates,
     _infer_newsletter_year_month,
     _truncate_text,
@@ -28,6 +29,7 @@ from src.live_collectors import (
     collect_kosodate_hiroba_rss,
     collect_shakyo_kosodate_salon_pdf,
     compute_month_window,
+    extract_instagram_urls_from_html,
     find_shakyo_salon_pdf_url,
     parse_city_event_detail_html,
     parse_igoo_event_detail_html,
@@ -948,6 +950,87 @@ class TestShakyoSalonPdfCollector(unittest.TestCase):
 
         age_0_3_toddler = normalize_target_age("0~3歳の幼児とその保護者")
         self.assertEqual((age_0_3_toddler.min_age_months, age_0_3_toddler.max_age_months), (0, 47))
+
+
+class TestOrganizerInstagramRelatedLinks(unittest.TestCase):
+    def test_extract_instagram_urls_filters_portal_and_generic_paths(self) -> None:
+        html = """
+        <a href="https://www.instagram.com/igoo_maebashi/">ポータル公式</a>
+        <a href="https://www.instagram.com/explore/tags/maebashi/">タグ</a>
+        <a href="https://instagram.com/m_childrenfes2026?hl=ja">イベント公式</a>
+        <a href="https://www.instagram.com/p/De3eCd9xpZz/?igsh=abc">イベント投稿</a>
+        <a href="https://www.instagram.com/m_childrenfes2026/">重複</a>
+        """
+        urls = extract_instagram_urls_from_html(html)
+        self.assertEqual(
+            urls,
+            [
+                "https://www.instagram.com/m_childrenfes2026/",
+                "https://www.instagram.com/p/De3eCd9xpZz/",
+            ],
+        )
+
+    def test_igoo_and_city_detail_parsers_extract_organizer_instagram_links(self) -> None:
+        igoo_html = """
+        <header><a href="https://www.instagram.com/igoo_maebashi/">igoo</a></header>
+        <div class="evsingle_right">
+          <table class="evst">
+            <tr><th>内 容</th><td>親子向けイベントです。</td></tr>
+          </table>
+          <a class="sharebutton" href="https://www.instagram.com/m_childrenfes2026?utm_source=qr">Instagram</a>
+        </div>
+        """
+        igoo_detail = parse_igoo_event_detail_html(igoo_html)
+        self.assertEqual(
+            igoo_detail.instagram_urls,
+            ["https://www.instagram.com/m_childrenfes2026/"],
+        )
+
+        city_html = """
+        <div class="event-summary"><dl><dt>会場</dt><dd>赤城山</dd></dl></div>
+        <table class="table event-table">
+          <tr><th>内容</th><td>雪まつり詳細：<a href="https://www.instagram.com/akagi_white_week/?hl=ja">Instagram</a></td></tr>
+        </table>
+        <div class="toiawase"><a href="https://www.instagram.com/ignored_footer/">フッター</a></div>
+        """
+        city_detail = parse_city_event_detail_html(city_html)
+        self.assertEqual(
+            city_detail.instagram_urls,
+            ["https://www.instagram.com/akagi_white_week/"],
+        )
+
+    def test_facility_master_fallback_and_deduplicator_preservation(self) -> None:
+        from src.models import RawEventRecord, SourceType
+        from src.normalizers import deduplicate_and_merge_events
+
+        jidoubunka = resolve_facility("前橋市児童文化センター")
+        self.assertIsNotNone(jidoubunka)
+        self.assertEqual(
+            _build_related_links("https://www.city.maebashi.gunma.jp/example.html", None, jidoubunka),
+            ["https://www.instagram.com/maebashi_jidoubunka_/"],
+        )
+        # HTML抽出済みリンクがある場合は施設マスター補完を重ねないこと
+        self.assertEqual(
+            _build_related_links(
+                "https://www.city.maebashi.gunma.jp/example.html",
+                ["https://www.instagram.com/custom_event_org/"],
+                jidoubunka,
+            ),
+            ["https://www.instagram.com/custom_event_org/"],
+        )
+
+        # RawEventRecord.sub_source_urls が deduplicate_and_merge_events 後も保持されること
+        raw = RawEventRecord(
+            source_type=SourceType.IGOO,
+            source_url="https://www.igoo.info/events/event/7770/",
+            raw_title="まえばしこどもフェス2026",
+            event_date=date(2026, 12, 14),
+            raw_venue_name="前橋中央イベント広場",
+            sub_source_urls=["https://www.instagram.com/m_childrenfes2026/"],
+        )
+        merged = deduplicate_and_merge_events([raw])
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0].sub_source_urls, ["https://www.instagram.com/m_childrenfes2026/"])
 
 
 if __name__ == "__main__":

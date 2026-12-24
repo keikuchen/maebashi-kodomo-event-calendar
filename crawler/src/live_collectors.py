@@ -26,7 +26,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
-from .facilities import resolve_facility
+from .facilities import Facility, resolve_facility
 from .models import RawEventRecord, SourceType
 from .pdf_text import extract_pdf_positioned_spans, extract_pdf_text
 from .scrapers.igoo_scraper import is_child_friendly_event
@@ -216,6 +216,88 @@ def _expand_date_span(start_d: date, end_d: date, window_start: date, window_end
     return days
 
 
+# サイト共通ナビゲーション・汎用Instagramパスの除外セット（主催者アカウントのみを抽出するため）
+_INSTAGRAM_EXCLUDED_FIRST_SEGMENTS: frozenset[str] = frozenset(
+    {
+        "explore",
+        "accounts",
+        "about",
+        "legal",
+        "developer",
+        "developers",
+        "share",
+        "sharer",
+        "stories",
+        "direct",
+        "igoo_maebashi",
+    }
+)
+
+
+def _normalize_instagram_url(raw_url: str) -> Optional[str]:
+    """Instagram URL を正規化し、主催者アカウントまたは投稿URLのみを返す（汎用パス・ポータル公式は除外）"""
+    if not raw_url:
+        return None
+    cleaned = unescape(raw_url).strip().rstrip(".,;:)）]」』")
+    m = re.match(
+        r"^https?://(?:www\.)?instagram\.com/([^/?#]+)(?:/([^/?#]+))?",
+        cleaned,
+        re.I,
+    )
+    if not m:
+        return None
+    seg1 = m.group(1).strip()
+    seg2 = (m.group(2) or "").strip()
+    seg1_lower = seg1.lower()
+    if seg1_lower in _INSTAGRAM_EXCLUDED_FIRST_SEGMENTS:
+        return None
+    if seg1_lower in ("p", "reel", "reels"):
+        if seg2 and re.fullmatch(r"[A-Za-z0-9_\-]{4,40}", seg2):
+            return f"https://www.instagram.com/{seg1_lower}/{seg2}/"
+        return None
+    if re.fullmatch(r"[A-Za-z0-9._]{2,40}", seg1):
+        return f"https://www.instagram.com/{seg1}/"
+    return None
+
+
+def extract_instagram_urls_from_html(html_fragment: str) -> list[str]:
+    """イベント詳細本文 HTML 断片から主催者の Instagram URL 一覧を重複なく抽出する"""
+    if not html_fragment:
+        return []
+    found: list[str] = []
+    seen_lower: set[str] = set()
+    for match in re.finditer(r"https?://(?:www\.)?instagram\.com/[^\s\"'<>()（）「」]+", html_fragment, re.I):
+        norm = _normalize_instagram_url(match.group(0))
+        if norm and norm.lower() not in seen_lower:
+            seen_lower.add(norm.lower())
+            found.append(norm)
+    return found
+
+
+def _build_related_links(
+    primary_url: str,
+    extracted_instagram_urls: Optional[list[str]] = None,
+    facility: Optional[Facility] = None,
+) -> list[str]:
+    """HTML抽出の主催者Instagramリンク＋施設マスターの公式Instagramを統合して関連リンク一覧を返す"""
+    links: list[str] = []
+    seen_lower: set[str] = {primary_url.lower()} if primary_url else set()
+
+    for u in extracted_instagram_urls or []:
+        norm = _normalize_instagram_url(u)
+        if norm and norm.lower() not in seen_lower:
+            seen_lower.add(norm.lower())
+            links.append(norm)
+
+    if not links and facility and facility.instagram_username:
+        fac_url = _normalize_instagram_url(f"https://www.instagram.com/{facility.instagram_username}/")
+        if fac_url and fac_url.lower() not in seen_lower:
+            seen_lower.add(fac_url.lower())
+            links.append(fac_url)
+
+    return links
+
+
 @dataclass
 class CityEventDetail:
     """前橋市公式HPの個別イベントページから抽出した詳細情報"""
@@ -232,6 +314,7 @@ class CityEventDetail:
     requires_reservation: Optional[bool] = None
     belongings_text: str = ""
     notes_text: str = ""
+    instagram_urls: list[str] = field(default_factory=list)
 
 
 class _MaebashiCityEventSummaryParser(HTMLParser):
@@ -600,6 +683,15 @@ def parse_city_event_detail_html(html: str) -> CityEventDetail:
     if detail.requires_reservation is None and detail.capacity_text:
         detail.requires_reservation = _infer_igoo_reservation(detail.capacity_text)
 
+    # 本文領域（<main> 以降または event-summary / event-table / free-layout-area）から主催者 Instagram URL を抽出
+    body_start = re.search(
+        r'<main\b|<div[^>]+class=["\'][^"\']*(?:event-summary|free-layout-area)[^"\']*["\']|<table[^>]+class=["\'][^"\']*event-table[^"\']*["\']',
+        trimmed_html,
+        re.I,
+    )
+    body_fragment = trimmed_html[body_start.start() :] if body_start else trimmed_html
+    detail.instagram_urls = extract_instagram_urls_from_html(body_fragment)
+
     return detail
 
 
@@ -853,6 +945,12 @@ def collect_city_calendar_json(
                 if p and p not in categories:
                     categories.append(p)
 
+        sub_links = _build_related_links(
+            primary_url=url,
+            extracted_instagram_urls=detail.instagram_urls if detail else None,
+            facility=facility,
+        )
+
         for ev_date in sorted(expanded_dates):
             records.append(
                 RawEventRecord(
@@ -869,6 +967,7 @@ def collect_city_calendar_json(
                     requires_reservation=requires_reservation,
                     address=address,
                     facility_hint_id=facility.id if facility else None,
+                    sub_source_urls=list(sub_links),
                 )
             )
 
@@ -973,6 +1072,12 @@ def collect_city_kosodate_updates_json(
                 if p and p not in categories:
                     categories.append(p)
 
+        sub_links = _build_related_links(
+            primary_url=url,
+            extracted_instagram_urls=detail.instagram_urls,
+            facility=facility,
+        )
+
         for ev_date in in_window_dates:
             records.append(
                 RawEventRecord(
@@ -989,6 +1094,7 @@ def collect_city_kosodate_updates_json(
                     requires_reservation=detail.requires_reservation,
                     address=address,
                     facility_hint_id=facility.id if facility else None,
+                    sub_source_urls=list(sub_links),
                 )
             )
 
@@ -1529,6 +1635,7 @@ class IgooEventDetail:
     content_text: str = ""
     organizer_text: str = ""
     official_url: Optional[str] = None
+    instagram_urls: list[str] = field(default_factory=list)
 
 
 class _IgooDetailTableParser(HTMLParser):
@@ -1706,9 +1813,16 @@ def parse_igoo_event_detail_html(html: str) -> IgooEventDetail:
     parser.feed(html)
 
     detail = IgooEventDetail()
+    ig_candidates: list[str] = []
     for label, value, links in parser.rows:
         if not value and not links:
             continue
+        # イベント詳細表内の Instagram リンクを収集（ヘッダ/フッタの igoo_maebashi は自然に除外される）
+        for href in links:
+            if "instagram.com" in href.lower():
+                ig_candidates.append(href)
+        for ig_u in extract_instagram_urls_from_html(value):
+            ig_candidates.append(ig_u)
         # 「お問合せ先」は個人のメールアドレスや電話番号が含まれるため意図的に除外する
         if any(k in label for k in ("問合せ", "問い合わせ", "連絡先")):
             continue
@@ -1736,6 +1850,10 @@ def parse_igoo_event_detail_html(html: str) -> IgooEventDetail:
                     detail.official_url = href
                     break
 
+    # igoo 詳細ページでは `<table class="evst">` 外の `<a class="sharebutton">` 等に
+    # 主催者 Instagram が掲載されるため、ページ全体から抽出（ポータル公式 `igoo_maebashi` は除外済み）
+    ig_candidates.extend(extract_instagram_urls_from_html(html))
+    detail.instagram_urls = _build_related_links(primary_url="", extracted_instagram_urls=ig_candidates)
     return detail
 
 
@@ -1885,6 +2003,12 @@ def collect_igoo_fullcal_json(
         requires_reservation = detail.requires_reservation if detail else None
         raw_target_age = detail.target_age_text if detail and detail.target_age_text else ""
 
+        sub_links = _build_related_links(
+            primary_url=event_url,
+            extracted_instagram_urls=detail.instagram_urls if detail else None,
+            facility=facility,
+        )
+
         for ev_date in expanded_dates:
             records.append(
                 RawEventRecord(
@@ -1901,6 +2025,7 @@ def collect_igoo_fullcal_json(
                     requires_reservation=requires_reservation,
                     address=address,
                     facility_hint_id=facility.id if facility else None,
+                    sub_source_urls=list(sub_links),
                 )
             )
 
@@ -2120,6 +2245,11 @@ def collect_shakyo_kosodate_salon_pdf(
         if row.area:
             categories.append(f"{row.area}地区")
 
+        sub_links = _build_related_links(
+            primary_url=SHAKYO_KOSODATE_SALON_PAGE_URL,
+            facility=facility if not is_multi_venue else None,
+        )
+
         for ev_date, st, et in expanded:
             records.append(
                 RawEventRecord(
@@ -2136,6 +2266,7 @@ def collect_shakyo_kosodate_salon_pdf(
                     requires_reservation=None,
                     address=address,
                     facility_hint_id=facility_hint_id,
+                    sub_source_urls=list(sub_links),
                 )
             )
 

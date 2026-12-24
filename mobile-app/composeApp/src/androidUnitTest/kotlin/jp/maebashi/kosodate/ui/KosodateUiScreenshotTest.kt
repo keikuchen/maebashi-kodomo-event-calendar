@@ -290,7 +290,7 @@ class KosodateUiScreenshotTest {
                 event = base.event.copy(
                     subSourceUrls = listOf(
                         "https://www.igoo.info/events/event/7770/",
-                        "https://www.instagram.com/p/example/",
+                        "https://www.instagram.com/maebashi_jidoubunka_/",
                     ),
                 ),
             )
