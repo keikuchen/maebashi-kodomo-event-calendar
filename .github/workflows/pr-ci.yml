@@ -6,25 +6,80 @@ on:
     branches:
       - main
       - develop
+  push:
+    branches:
+      - main
+      - develop
+    paths:
+      - "mobile-app/**"
+      - ".github/workflows/pr-ci.yml"
 
 permissions:
   contents: write
   pull-requests: write
 
 concurrency:
-  group: pr-ci-${{ github.event.pull_request.number }}
+  group: pr-ci-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+env:
+  ROBOLECTRIC_REPO_URL: https://maven-central.storage-download.googleapis.com/maven2
+
 jobs:
+  detect-changes:
+    name: Detect Changed Paths
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    outputs:
+      crawler: ${{ steps.filter.outputs.crawler }}
+      mobile: ${{ steps.filter.outputs.mobile }}
+    steps:
+      - name: Checkout PR head with history for diff
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Classify changed files
+        id: filter
+        run: |
+          set -euo pipefail
+          BASE_SHA="${{ github.event.pull_request.base.sha }}"
+          HEAD_SHA="${{ github.event.pull_request.head.sha }}"
+          CHANGED_FILES=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+          echo "Changed files:"
+          echo "$CHANGED_FILES"
+
+          CRAWLER="false"
+          MOBILE="false"
+          while IFS= read -r path; do
+            [ -z "$path" ] && continue
+            case "$path" in
+              crawler/*|.github/workflows/pr-ci.yml|.github/workflows/crawl-events.yml)
+                CRAWLER="true"
+                ;;
+            esac
+            case "$path" in
+              mobile-app/*|.github/workflows/pr-ci.yml|.github/scripts/publish_roborazzi_report.py)
+                MOBILE="true"
+                ;;
+            esac
+          done <<< "$CHANGED_FILES"
+
+          echo "crawler=$CRAWLER" >> "$GITHUB_OUTPUT"
+          echo "mobile=$MOBILE" >> "$GITHUB_OUTPUT"
+          echo "Result -> crawler=$CRAWLER, mobile=$MOBILE"
+
   crawler-tests:
     name: Crawler Unit Tests
+    needs: detect-changes
+    if: github.event_name == 'pull_request' && needs.detect-changes.outputs.crawler == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout PR head
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
@@ -33,21 +88,33 @@ jobs:
 
   android-test-and-roborazzi:
     name: Android Tests, Release Check & Roborazzi UI Diff
+    needs: detect-changes
+    if: github.event_name == 'pull_request' && needs.detect-changes.outputs.mobile == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Set up JDK 21
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-
       - name: Checkout PR base to record baseline screenshots
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.base.sha }}
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: false
+
+      - name: Cache Robolectric Android SDK artifacts
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-v1-${{ runner.os }}-${{ hashFiles('mobile-app/gradle/libs.versions.toml', 'mobile-app/composeApp/build.gradle.kts') }}
+          restore-keys: |
+            robolectric-v1-${{ runner.os }}-
 
       - name: Record baseline screenshots on base commit (if Roborazzi is configured)
         run: |
@@ -57,7 +124,9 @@ jobs:
           if grep -q "roborazzi" mobile-app/composeApp/build.gradle.kts; then
             echo "Roborazzi detected on base commit; recording baseline screenshots..."
             chmod +x mobile-app/gradlew
-            mobile-app/gradlew -p mobile-app :composeApp:recordRoborazziDebug --stacktrace
+            mobile-app/gradlew -p mobile-app :composeApp:recordRoborazziDebug \
+              -Drobolectric.dependency.repo.url="${ROBOLECTRIC_REPO_URL}" \
+              --stacktrace
             if compgen -G "mobile-app/composeApp/build/outputs/roborazzi/*.png" > /dev/null; then
               cp mobile-app/composeApp/build/outputs/roborazzi/*.png /tmp/roborazzi-baseline/
             fi
@@ -66,7 +135,7 @@ jobs:
           fi
 
       - name: Checkout PR head
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
 
@@ -82,7 +151,9 @@ jobs:
         run: |
           set -euo pipefail
           chmod +x mobile-app/gradlew
-          mobile-app/gradlew -p mobile-app :composeApp:compareRoborazziDebug :composeApp:assembleRelease --stacktrace
+          mobile-app/gradlew -p mobile-app :composeApp:compareRoborazziDebug :composeApp:assembleRelease \
+            -Drobolectric.dependency.repo.url="${ROBOLECTRIC_REPO_URL}" \
+            --stacktrace
 
       - name: Publish Roborazzi diff images and build PR comment
         run: |
@@ -99,19 +170,42 @@ jobs:
         run: |
           set -euo pipefail
           MARKER="<!-- roborazzi-ui-diff-comment -->"
-          EXISTING_ID=$(gh api \
+
+          gh_api_retry() {
+            local attempt=1
+            local max_attempts=4
+            local delay=3
+            local out=""
+            while [ "$attempt" -le "$max_attempts" ]; do
+              if out=$(gh api "$@" 2>&1); then
+                printf '%s' "$out"
+                return 0
+              fi
+              echo "gh api failed (attempt $attempt/$max_attempts): $out" >&2
+              if [ "$attempt" -lt "$max_attempts" ]; then
+                sleep "$delay"
+                delay=$((delay * 2))
+              fi
+              attempt=$((attempt + 1))
+            done
+            echo "gh api failed permanently after $max_attempts attempts." >&2
+            return 1
+          }
+
+          EXISTING_IDS=$(gh_api_retry \
             "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments" \
             --paginate \
-            --jq ".[] | select(.body | contains(\"$MARKER\")) | .id" | head -n 1 || true)
+            --jq ".[] | select(.body | contains(\"$MARKER\")) | .id")
+          EXISTING_ID=$(printf '%s\n' "$EXISTING_IDS" | head -n 1 | tr -d '[:space:]')
 
-          if [ -n "$EXISTING_ID" ]; then
-            gh api \
+          if [[ "$EXISTING_ID" =~ ^[0-9]+$ ]]; then
+            gh_api_retry \
               --method PATCH \
               "repos/${{ github.repository }}/issues/comments/$EXISTING_ID" \
               -F body=@/tmp/roborazzi-comment.md >/dev/null
             echo "Updated existing Roborazzi PR comment #$EXISTING_ID"
           else
-            gh api \
+            gh_api_retry \
               --method POST \
               "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments" \
               -F body=@/tmp/roborazzi-comment.md >/dev/null
@@ -120,10 +214,45 @@ jobs:
 
       - name: Upload Roborazzi screenshots artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: roborazzi-screenshots-pr-${{ github.event.pull_request.number }}
           path: |
             mobile-app/composeApp/build/outputs/roborazzi/
             mobile-app/composeApp/build/test-results/roborazzi/results-summary.json
           retention-days: 7
+
+  warm-android-cache:
+    name: Warm Gradle & Robolectric Cache (Base Branch)
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Checkout base branch
+        uses: actions/checkout@v7
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: false
+
+      - name: Cache Robolectric Android SDK artifacts
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-v1-${{ runner.os }}-${{ hashFiles('mobile-app/gradle/libs.versions.toml', 'mobile-app/composeApp/build.gradle.kts') }}
+          restore-keys: |
+            robolectric-v1-${{ runner.os }}-
+
+      - name: Populate Gradle and Robolectric caches
+        run: |
+          set -euo pipefail
+          chmod +x mobile-app/gradlew
+          mobile-app/gradlew -p mobile-app :composeApp:testDebugUnitTest \
+            -Drobolectric.dependency.repo.url="${ROBOLECTRIC_REPO_URL}" \
+            --stacktrace
