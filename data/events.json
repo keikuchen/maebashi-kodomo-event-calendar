@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T01:22:58+09:00",
-  "windowStart": "2026-12-10",
-  "windowEnd": "2027-03-24",
+  "generatedAt": "2026-12-25T01:12:35+09:00",
+  "windowStart": "2026-12-11",
+  "windowEnd": "2027-03-25",
   "sourceCounts": {
     "maebashi_city_hp": 37,
     "kosodate_hiroba": 6,
-    "igoo": 8
+    "igoo": 10
   },
   "errors": [],
   "events": [
@@ -222,6 +222,54 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/chuokominkan/oshirase/38719.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "a0768586-043d-5c98-899d-5b6c72c79a12",
+      "facilityId": "maebashi_park",
+      "dedupKey": "maebashi_park:2027-01-02:any:えにしの初詣ここから始まるしあわ",
+      "title": "えにしの初詣~ここから始まる、しあわせ365日。~",
+      "summary": "カテゴリ: くつろぐ・遊ぶ・食べる / 会場: 前橋公園 芝生広場(前橋東照宮北側付近) / 詳細はまえばし igoo のイベントページをご確認ください。",
+      "eventDate": "2027-01-02",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "楽歩道前橋公園",
+      "address": "前橋市大手町三丁目16番1号",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す",
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.igoo.info/events/event/7940/",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "340f8e69-082a-5ad1-a7d5-62bbde4b1846",
+      "facilityId": "maebashi_park",
+      "dedupKey": "maebashi_park:2027-01-03:any:えにしの初詣ここから始まるしあわ",
+      "title": "えにしの初詣~ここから始まる、しあわせ365日。~",
+      "summary": "カテゴリ: くつろぐ・遊ぶ・食べる / 会場: 前橋公園 芝生広場(前橋東照宮北側付近) / 詳細はまえばし igoo のイベントページをご確認ください。",
+      "eventDate": "2027-01-03",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "楽歩道前橋公園",
+      "address": "前橋市大手町三丁目16番1号",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す",
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.igoo.info/events/event/7940/",
       "subSourceUrls": [],
       "isCancelled": false
     },
