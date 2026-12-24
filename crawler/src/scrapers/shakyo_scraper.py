@@ -30,7 +30,7 @@ WEEKDAY_MAP: dict[str, int] = {
     "日": 6,
 }
 
-DEFAULT_SHAKYO_URL = "https://www.mae-shakyo.or.jp/child/salon/"
+DEFAULT_SHAKYO_URL = "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html"
 
 
 def _normalize_rule_text(text: str) -> str:
@@ -179,9 +179,10 @@ def expand_schedule_rule(
             return []
 
     # 特定月限定チェック (例: "5月・10月 第2水曜日" など、「毎月」がなく特定月が指定されている場合)
+    # ※「第4月曜日」「第2、3月曜日」の「4月」「3月」を特定月と誤認しないよう `(?!曜)` を付ける
     explicit_months = [
         int(m_str)
-        for m_str in re.findall(r"(\d{1,2})月(?!\s*(?:を?\s*除く|は?\s*お?休み|休止))", norm)
+        for m_str in re.findall(r"(?<!第)(\d{1,2})月(?!曜|\s*(?:を?\s*除く|は?\s*お?休み|休止))", norm)
     ]
     if explicit_months and "毎月" not in norm and month not in explicit_months:
         return []
@@ -225,6 +226,13 @@ def expand_schedule_rule(
         wd_group = match.group(1)
         for wd_char in re.findall(r"[月火水木金土日]", wd_group):
             for d in _get_weekday_dates_in_month(year, month, WEEKDAY_MAP[wd_char]):
+                matched_dates.add(d)
+
+    # 3b. 「火曜日 10:00-11:30」のように「毎週」「第N」「最終」を省略した単独曜日パターン
+    if not matched_dates and "第" not in norm and "最終" not in norm:
+        bare_wd = re.match(r"^\s*([月火水木金土日])(?:曜日|曜)(?:\s|$)", norm)
+        if bare_wd:
+            for d in _get_weekday_dates_in_month(year, month, WEEKDAY_MAP[bare_wd.group(1)]):
                 matched_dates.add(d)
 
     # 4. 「毎月N日」または「M月D日」の固定日パターン

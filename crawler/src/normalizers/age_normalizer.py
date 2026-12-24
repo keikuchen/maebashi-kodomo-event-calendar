@@ -92,7 +92,7 @@ def _parse_bound_token(token: str, is_upper: bool) -> Optional[int]:
     # 2. 学年・区分表記
     if "未就学" in t or "就学前" in t or "入学前" in t:
         return 71 if is_upper else 0
-    if "未就園" in t or "入園前" in t:
+    if "未就園" in t or "入園前" in t or "就園前" in t or "登園前" in t:
         return 35 if is_upper else 0
     if "乳幼児" in t:
         return 71 if is_upper else 0
@@ -104,8 +104,6 @@ def _parse_bound_token(token: str, is_upper: bool) -> Optional[int]:
         return 59 if is_upper else 48
     if "年長" in t:
         return 71 if is_upper else 60
-    if "幼児" in t:
-        return 71 if is_upper else 36
     # 「小中学生」表記（小学1年=6歳=72ヶ月 〜 中学3年=14歳11ヶ月=179ヶ月）
     if "小中学生" in t or "小・中学生" in t:
         return 179 if is_upper else 72
@@ -166,6 +164,10 @@ def _parse_bound_token(token: str, is_upper: bool) -> Optional[int]:
             return (years + 1) * 12 - 1
         return years * 12
 
+    # 7. 明示数値がない単独の「幼児」表記（例: 「3歳の幼児」は上で 47ヶ月 として解決済み）
+    if "幼児" in t:
+        return 71 if is_upper else 36
+
     return None
 
 
@@ -193,7 +195,7 @@ def normalize_target_age(
     # 明確な具体的な数値・区分表記がなく、曖昧キーワードのみで構成される場合は即座に ambiguous とする
     has_specific_age_indicator = bool(
         re.search(
-            r"\d+\s*(?:歳|才|ヶ月|か月|カ月|箇月|月齢)|小学(?:校)?\s*[1-6]\s*年生?|中学(?:校)?\s*[1-3]\s*年生?|小・?中学生|未就学|就学前|入学前|未就園|入園前|乳幼児|乳児|赤ちゃん|ベビー|年少|年中|年長|幼児|小学生|中学生|学童|妊婦|マタニティ|プレママ",
+            r"\d+\s*(?:歳|才|ヶ月|か月|カ月|箇月|月齢)|小学(?:校)?\s*[1-6]\s*年生?|中学(?:校)?\s*[1-3]\s*年生?|小・?中学生|未就学|就学前|入学前|未就園|入園前|就園前|登園前|乳幼児|乳児|赤ちゃん|ベビー|年少|年中|年長|幼児|小学生|中学生|学童|妊婦|マタニティ|プレママ",
             norm,
         )
         or any(kw in norm for kw, _ in _MILESTONE_MONTHS)
@@ -248,8 +250,8 @@ def normalize_target_age(
                     right_raw = right_raw + "ヶ月"
                 elif re.search(r"歳|才", left_raw):
                     right_raw = right_raw + "歳"
-            # 「0〜3歳」「2〜8ヶ月」のように左側に単位が省略されている場合の補完
-            if re.fullmatch(r"(?:生後)?\s*\d+", left_raw):
+            # 「0〜3歳」「主に0〜3歳」「2〜8ヶ月」のように左側に単位が省略されている場合の補完
+            if re.search(r"\d+$", left_raw) and not re.search(r"歳|才|ヶ月|か月|カ月|箇月|年生?", left_raw):
                 if re.search(r"ヶ月|か月|カ月|箇月", right_raw):
                     left_raw = left_raw + "ヶ月"
                 elif re.search(r"歳|才", right_raw):
