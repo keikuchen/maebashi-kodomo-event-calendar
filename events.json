@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T16:07:57+09:00",
+  "generatedAt": "2026-12-24T17:59:13+09:00",
   "windowStart": "2026-12-01",
   "windowEnd": "2027-03-31",
   "sourceCounts": {
@@ -8,7 +8,7 @@
     "maebashi_city_kosodate_updates": 3,
     "kosodate_hiroba": 13,
     "shakyo_kosodate_salon_pdf": 125,
-    "igoo": 6
+    "igoo": 8
   },
   "errors": [],
   "events": [
@@ -57,7 +57,9 @@
         "聴く"
       ],
       "primarySourceUrl": "https://www.igoo.info/events/event/7882/",
-      "subSourceUrls": [],
+      "subSourceUrls": [
+        "https://www.instagram.com/info.kmym/"
+      ],
       "isCancelled": false
     },
     {
@@ -289,7 +291,9 @@
         "聴く"
       ],
       "primarySourceUrl": "https://www.igoo.info/events/event/7884/",
-      "subSourceUrls": [],
+      "subSourceUrls": [
+        "https://www.instagram.com/info.kmym/"
+      ],
       "isCancelled": false
     },
     {
@@ -338,7 +342,9 @@
         "動く"
       ],
       "primarySourceUrl": "https://www.igoo.info/events/event/7770/",
-      "subSourceUrls": [],
+      "subSourceUrls": [
+        "https://www.instagram.com/m_childrenfes2026/"
+      ],
       "isCancelled": false
     },
     {
@@ -616,7 +622,9 @@
         "作る"
       ],
       "primarySourceUrl": "https://www.igoo.info/events/event/7886/",
-      "subSourceUrls": [],
+      "subSourceUrls": [
+        "https://www.instagram.com/info.kmym/"
+      ],
       "isCancelled": false
     },
     {
@@ -664,7 +672,9 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.igoo.info/events/event/7891/",
-      "subSourceUrls": [],
+      "subSourceUrls": [
+        "https://www.instagram.com/p/De3eCd9xpZz/"
+      ],
       "isCancelled": false
     },
     {
@@ -1079,6 +1089,58 @@
       ],
       "primarySourceUrl": "https://kosodate-hiroba.jp/news/18305/",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "070148b7-eac7-54f7-9ef1-207df5d26eda",
+      "facilityId": "maebashi_park",
+      "dedupKey": "maebashi_park:2027-01-02:1000:えにしの初詣ここから始まるしあわ",
+      "title": "えにしの初詣~ここから始まる、しあわせ365日。~",
+      "summary": "前橋東照宮・前橋公園一帯エリアにて、\n「えにしの初詣~ここから始まる、365日。~」を開催します。\nメイン会場は前橋東照宮隣の芝生広場。\n景品ありの射的や無料の武者甲冑着付け体験、\n美味しいキッチンカーフードや外でもゆっくり温まれるこたつを用意しています。\nるなぱあく、前橋東照宮、日本庭園の3カ所を巡るスタンプラリーも開催。\n前橋東照宮での初詣の後に、ぜひお立ち寄りください。\n\n料金: 入場無料 射的:300円/1回 るなみくじ:100円/1回 ※甲冑の着付け体験、スタンプラリーは無料\n申込・受付: 予約不要",
+      "eventDate": "2027-01-02",
+      "startTime": "10:00",
+      "endTime": "15:00",
+      "venueName": "楽歩道前橋公園",
+      "address": "前橋市大手町三丁目16番1号",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す",
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.igoo.info/events/event/7940/",
+      "subSourceUrls": [
+        "https://www.instagram.com/maebashi_park/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "4bf558fe-3bc1-52b4-b49e-2d00ea218b94",
+      "facilityId": "maebashi_park",
+      "dedupKey": "maebashi_park:2027-01-03:1000:えにしの初詣ここから始まるしあわ",
+      "title": "えにしの初詣~ここから始まる、しあわせ365日。~",
+      "summary": "前橋東照宮・前橋公園一帯エリアにて、\n「えにしの初詣~ここから始まる、365日。~」を開催します。\nメイン会場は前橋東照宮隣の芝生広場。\n景品ありの射的や無料の武者甲冑着付け体験、\n美味しいキッチンカーフードや外でもゆっくり温まれるこたつを用意しています。\nるなぱあく、前橋東照宮、日本庭園の3カ所を巡るスタンプラリーも開催。\n前橋東照宮での初詣の後に、ぜひお立ち寄りください。\n\n料金: 入場無料 射的:300円/1回 るなみくじ:100円/1回 ※甲冑の着付け体験、スタンプラリーは無料\n申込・受付: 予約不要",
+      "eventDate": "2027-01-03",
+      "startTime": "10:00",
+      "endTime": "15:00",
+      "venueName": "楽歩道前橋公園",
+      "address": "前橋市大手町三丁目16番1号",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す",
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.igoo.info/events/event/7940/",
+      "subSourceUrls": [
+        "https://www.instagram.com/maebashi_park/"
+      ],
       "isCancelled": false
     },
     {
@@ -2090,7 +2152,10 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/shimin/fujimi/gyomu/4/2189.html",
-      "subSourceUrls": [],
+      "subSourceUrls": [
+        "https://www.instagram.com/akagi_white_week/",
+        "https://www.instagram.com/maebashi_trip/"
+      ],
       "isCancelled": false
     },
     {
@@ -2113,7 +2178,10 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/shimin/fujimi/gyomu/4/2189.html",
-      "subSourceUrls": [],
+      "subSourceUrls": [
+        "https://www.instagram.com/akagi_white_week/",
+        "https://www.instagram.com/maebashi_trip/"
+      ],
       "isCancelled": false
     },
     {
@@ -2159,7 +2227,10 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/shimin/fujimi/gyomu/4/2189.html",
-      "subSourceUrls": [],
+      "subSourceUrls": [
+        "https://www.instagram.com/akagi_white_week/",
+        "https://www.instagram.com/maebashi_trip/"
+      ],
       "isCancelled": false
     },
     {
@@ -2205,7 +2276,10 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/shimin/fujimi/gyomu/4/2189.html",
-      "subSourceUrls": [],
+      "subSourceUrls": [
+        "https://www.instagram.com/akagi_white_week/",
+        "https://www.instagram.com/maebashi_trip/"
+      ],
       "isCancelled": false
     },
     {
