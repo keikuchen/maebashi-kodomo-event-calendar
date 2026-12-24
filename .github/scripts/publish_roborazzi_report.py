@@ -23,6 +23,8 @@ SCREEN_LABELS: dict[str, str] = {
     "calendar_stale_yellow_banner": "カレンダー画面（黄バナー：キャッシュ表示）",
     "calendar_error_red_banner": "カレンダー画面（赤バナー：取得失敗・0件）",
     "event_detail_sheet": "イベント詳細モーダル",
+    "event_detail_sheet_sub_sources": "イベント詳細モーダル（関連リンクあり）",
+    "event_detail_sheet_max_summary": "イベント詳細モーダル（最大文字数パターン）",
     "settings_overview": "設定画面（一覧）",
     "settings_edit_child_form": "設定画面（子ども編集フォーム）",
 }

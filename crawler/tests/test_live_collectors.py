@@ -19,8 +19,11 @@ from src.live_collectors import (
     _build_city_summary,
     _build_igoo_summary,
     _build_kosodate_hiroba_summary,
+    _extract_city_event_dates,
     _infer_newsletter_year_month,
+    _truncate_text,
     collect_city_calendar_json,
+    collect_city_kosodate_updates_json,
     collect_kosodate_hiroba_rss,
     compute_month_window,
     parse_city_event_detail_html,
@@ -628,6 +631,148 @@ class TestFacilityMasterResolution(unittest.TestCase):
         # 「前橋市内」などの汎用文字列が別施設へ誤一致しないこと
         self.assertIsNone(resolve_facility("前橋市内"))
         self.assertIsNone(resolve_facility("前橋市"))
+
+        # 前橋市保健センターの住所解決
+        hoken = resolve_facility("前橋市保健センター 4階会議室")
+        self.assertIsNotNone(hoken)
+        self.assertEqual(hoken.id, "maebashi_hoken_center")
+        self.assertEqual(hoken.address, "前橋市朝日町三丁目36番17号")
+
+
+SAMPLE_CITY_WORKSHOP_HTML = """
+<div class="free-layout-area">
+  <p>前橋市では、こどもの権利について分かりやすく学べる動画の制作を進めています。</p>
+  <p>動画へのセリフ吹き込みやイラスト制作体験も実施します！</p>
+  <p><a href="/sample.pdf">チラシはこちら(PDFファイル:2.2MB)</a></p>
+  <h2>日時</h2>
+  <p>令和9年1月16日(土曜日)<br />時間は対象によって異なります。<br />(1) 10時00分から12時30分<br />(2) 14時30分から17時00分</p>
+  <h2>場所</h2>
+  <p>前橋市保健センター 4階会議室<br />(朝日町三丁目36-17)</p>
+  <h2>対象</h2>
+  <p>(1) 市内在住または在学の小学4年生から小学6年生<br />(2) 市内在住または在学の中学1年生から中学3年生</p>
+  <h2>定員</h2>
+  <p>(1)、(2)ともに先着20名</p>
+  <h2>申込み</h2>
+  <p>下記リンクからお申し込みください。<br />申込期限：令和9年1月12日(火曜日)</p>
+</div>
+<div class="toiawase">
+  <p>電話：027-212-0883</p>
+</div>
+"""
+
+
+class TestCityKosodateUpdatesAndSummaryLimits(unittest.TestCase):
+    def test_extract_city_event_dates_reiwa_western_and_year_rollover(self) -> None:
+        self.assertEqual(
+            _extract_city_event_dates("令和9年1月16日(土曜日)\n(1) 10時00分から12時30分"),
+            [date(2027, 1, 16)],
+        )
+        self.assertEqual(
+            _extract_city_event_dates("2027年2月5日(金曜日)"),
+            [date(2027, 2, 5)],
+        )
+        # 11月公開の記事で「1月22日」と年省略されている場合は翌年1月へ補完されること
+        self.assertEqual(
+            _extract_city_event_dates("1月22日（金曜日）", anchor_date=date(2026, 11, 24)),
+            [date(2027, 1, 22)],
+        )
+
+    def test_collect_city_kosodate_updates_recovers_workshop_and_skips_duplicates_and_reports(self) -> None:
+        updates_json = json.dumps(
+            [
+                {
+                    "page_name": "「こどもまんなかワークショップ〜みんなでこどもの権利動画の内容を考えよう！〜」を開催します！",
+                    "url": "https://www.city.maebashi.gunma.jp/kosodate_kyoiku/3/1/52034.html",
+                    "publish_datetime": "2026-12-17T16:57:54+09:00",
+                    "tag": [{"tag_name": "お知らせ"}, {"tag_name": "イベント情報"}, {"tag_name": "こども"}],
+                },
+                {
+                    "page_name": "【第四コミュニティセンター×中央公民館】ベビープログラム（BP）を開催します",
+                    "url": "https://www.city.maebashi.gunma.jp/kosodate_kyoiku/2/4/51491.html",
+                    "publish_datetime": "2026-11-26T10:00:00+09:00",
+                    "tag": [{"tag_name": "イベント情報"}],
+                },
+                {
+                    "page_name": "令和8年度 第5回前橋市はたちのつどいの開催について",
+                    "url": "https://www.city.maebashi.gunma.jp/kosodate_kyoiku/3/6/5/11075.html",
+                    "publish_datetime": "2026-11-16T10:00:00+09:00",
+                    "tag": [{"tag_name": "イベント情報"}],
+                },
+                {
+                    "page_name": "第55回前橋市青少年健全育成大会を開催しました!",
+                    "url": "https://www.city.maebashi.gunma.jp/kosodate_kyoiku/3/6/5/21721.html",
+                    "publish_datetime": "2026-12-01T10:00:00+09:00",
+                    "tag": [{"tag_name": "イベント情報"}],
+                },
+                {
+                    "page_name": "児童手当についてご案内します",
+                    "url": "https://www.city.maebashi.gunma.jp/kosodate_kyoiku/4/4/47317.html",
+                    "publish_datetime": "2026-12-10T10:00:00+09:00",
+                    "tag": [{"tag_name": "お知らせ"}],
+                },
+            ],
+            ensure_ascii=False,
+        )
+
+        def fake_get_text(url: str) -> str:
+            if url.endswith("index.update.json"):
+                return updates_json
+            if url.endswith("52034.html"):
+                return SAMPLE_CITY_WORKSHOP_HTML
+            raise AssertionError(f"Unexpected detail fetch: {url}")
+
+        with patch("src.live_collectors._http_get_text", side_effect=fake_get_text):
+            records = collect_city_kosodate_updates_json(
+                window_start=date(2026, 12, 1),
+                window_end=date(2027, 3, 31),
+                exclude_titles={"【第四コミュニティセンター×中央公民館】ベビープログラム（BP）を開催します"},
+                detail_delay_seconds=0.0,
+            )
+
+        self.assertEqual(len(records), 1)
+        rec = records[0]
+        self.assertEqual(rec.event_date, date(2027, 1, 16))
+        self.assertEqual((rec.raw_start_time, rec.raw_end_time), ("10:00", "12:30"))
+        self.assertEqual(rec.raw_venue_name, "前橋市保健センター")
+        self.assertEqual(rec.address, "前橋市朝日町三丁目36番17号")
+        self.assertTrue(rec.requires_reservation)
+        self.assertIn("時間: (1) 10時00分から12時30分 / (2) 14時30分から17時00分", rec.raw_description)
+        self.assertIn("定員: (1)、(2)ともに先着20名", rec.raw_description)
+        self.assertNotIn("PDFファイル", rec.raw_description)
+        self.assertNotIn("027-212-0883", rec.raw_description)
+
+        # 小学4年〜6年＋中学1年〜3年の複数学年レンジが 108〜179ヶ月 へ正規化されること
+        age = normalize_target_age(rec.raw_target_age)
+        self.assertFalse(age.is_age_ambiguous)
+        self.assertEqual((age.min_age_months, age.max_age_months), (108, 179))
+
+    def test_baby_program_belongings_not_truncated_mid_word(self) -> None:
+        belongings = (
+            "お出かけに必要な物を示していますので、参考にしてBPにご参加ください。"
+            " ・着替え一組 ・オムツ2～3枚 ・おしりふき ・ビニール袋"
+            " ・ガーゼハンカチやハンドタオル・バスタオルなど大きめのタオル1枚"
+            "・タオルの下に敷くレジャーシート・お茶・お気に入りのおもちゃ"
+            "・母子健康手帳・健康手帳・粉ミルク・お湯・哺乳瓶（必要な人）"
+        )
+        html = f"""
+        <table class="table event-table">
+          <tr><th>内容</th><td>初めて子育てをするママたちが集まる全4回のプログラムです。</td></tr>
+          <tr><th>持ち物</th><td>{belongings}</td></tr>
+        </table>
+        """
+        detail = parse_city_event_detail_html(html)
+        summary = _build_city_summary(detail, "こども・教育", "第四コミュニティセンター", True)
+        self.assertIn("哺乳瓶（必要な人）", summary)
+        self.assertNotIn("タ…", summary)
+
+        # 万一上限を超える長い文章・箇条書きは区切り位置を探さず max_chars で打ち切り、末尾に '…' が付くこと
+        long_bullets = "・着替え一組 ・オムツ2〜3枚 ・おしりふき ・ビニール袋 ・バスタオル大きめ ・レジャーシート"
+        truncated = _truncate_text(long_bullets, max_chars=42)
+        self.assertEqual(truncated, long_bullets[:42].rstrip() + "…")
+
+        long_sentences = "親子で楽しく参加できる体験イベントです。動きやすい服装でお越しください。当日は受付で名簿に記入してください。"
+        truncated_sentence = _truncate_text(long_sentences, max_chars=42)
+        self.assertEqual(truncated_sentence, long_sentences[:42].rstrip() + "…")
 
 
 if __name__ == "__main__":
