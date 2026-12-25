@@ -132,28 +132,57 @@ class LiveCollectionResult:
     errors: list[str] = field(default_factory=list)
 
 
+_TRANSIENT_HTTP_STATUS_CODES: frozenset[int] = frozenset({429, 500, 502, 503, 504})
+
+
+def _http_get_raw(
+    url: str,
+    accept: str,
+    timeout: float = 20.0,
+    max_attempts: int = 3,
+    backoff_seconds: float = 1.5,
+) -> bytes:
+    """一時的なネットワーク障害・5xx/429 に限り指数バックオフでリトライし、403/404 等は即座に送出する"""
+    last_exc: Optional[BaseException] = None
+    for attempt in range(1, max_attempts + 1):
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": USER_AGENT,
+                "Accept": accept,
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        except urllib.error.HTTPError as exc:
+            last_exc = exc
+            if exc.code not in _TRANSIENT_HTTP_STATUS_CODES or attempt >= max_attempts:
+                raise
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_exc = exc
+            if attempt >= max_attempts:
+                raise
+        time.sleep(backoff_seconds * (2 ** (attempt - 1)))
+    assert last_exc is not None
+    raise last_exc
+
+
 def _http_get_text(url: str, timeout: float = 20.0) -> str:
-    req = urllib.request.Request(
+    raw = _http_get_raw(
         url,
-        headers={
-            "User-Agent": USER_AGENT,
-            "Accept": "application/json, application/xml, text/xml, text/html, */*",
-        },
+        accept="application/json, application/xml, text/xml, text/html, */*",
+        timeout=timeout,
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+    return raw.decode("utf-8", errors="replace")
 
 
 def _http_get_bytes(url: str, timeout: float = 25.0) -> bytes:
-    req = urllib.request.Request(
+    return _http_get_raw(
         url,
-        headers={
-            "User-Agent": USER_AGENT,
-            "Accept": "application/pdf, */*",
-        },
+        accept="application/pdf, */*",
+        timeout=timeout,
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
 
 
 def _strip_html(html_text: str) -> str:
