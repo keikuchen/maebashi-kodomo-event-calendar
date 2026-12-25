@@ -470,10 +470,12 @@ class KosodateAppSpecTest {
         }
 
         // Release 構成: devRemoteDataSource = null, debugSeedProvider = null
+        // 仮に初期モードとして DEV_BRANCH が渡されても強制的に PRODUCTION に固定されること
         val releaseRepo = KosodateRepositoryImpl(
             remoteDataSource = failingRemote,
             devRemoteDataSource = null,
             debugSeedProvider = null,
+            initialDataSourceMode = EventDataSourceMode.DEV_BRANCH,
             todayProvider = { testToday },
         )
 
@@ -496,11 +498,11 @@ class KosodateAppSpecTest {
     }
 
     // =========================================================================
-    // 仕様⑥: Debug 構成ではデフォルト本番、切替で data ⇄ data-dev ⇄ シードへ安全切替
+    // 仕様⑥: Debug 構成ではデフォルト data-dev、切替で data-dev ⇄ data ⇄ シードへ安全切替
     // =========================================================================
 
     @Test
-    fun spec6_debugConfigDefaultsToProdAndSwitchesDevAndSeedCleanly() = runTest {
+    fun spec6_debugConfigDefaultsToDevAndSwitchesProdAndSeedCleanly() = runTest {
         val prodEvent = ChildEvent(
             id = "prod_real_event_1",
             dedupKey = "prod:2026-11-15:本番イベント",
@@ -536,15 +538,15 @@ class KosodateAppSpecTest {
         )
 
         assertTrue(debugRepo.isDebugMenuAvailable)
-        assertEquals(EventDataSourceMode.PRODUCTION, debugRepo.dataSourceModeFlow.first())
+        assertEquals(EventDataSourceMode.DEV_BRANCH, debugRepo.dataSourceModeFlow.first())
 
         debugRepo.refreshEvents()
-        assertEquals(listOf(prodEvent), debugRepo.allEventsFlow.first())
-
-        // 検証データ（data-dev）へ切替
-        debugRepo.setDataSourceMode(EventDataSourceMode.DEV_BRANCH)
-        assertEquals(EventDataSourceMode.DEV_BRANCH, debugRepo.dataSourceModeFlow.first())
         assertEquals(listOf(devEvent), debugRepo.allEventsFlow.first())
+
+        // 本番データ（data）へ切替
+        debugRepo.setDataSourceMode(EventDataSourceMode.PRODUCTION)
+        assertEquals(EventDataSourceMode.PRODUCTION, debugRepo.dataSourceModeFlow.first())
+        assertEquals(listOf(prodEvent), debugRepo.allEventsFlow.first())
 
         // テスト用シードデータへ切替
         debugRepo.setDataSourceMode(EventDataSourceMode.SEED)
@@ -552,10 +554,10 @@ class KosodateAppSpecTest {
         assertTrue(debugRepo.allEventsFlow.first().size > 1)
         assertFalse(debugRepo.allEventsFlow.first().any { it.id == prodEvent.id || it.id == devEvent.id })
 
-        // 本番データへ戻す
-        debugRepo.setDataSourceMode(EventDataSourceMode.PRODUCTION)
-        assertEquals(EventDataSourceMode.PRODUCTION, debugRepo.dataSourceModeFlow.first())
-        assertEquals(listOf(prodEvent), debugRepo.allEventsFlow.first())
+        // 検証データ（data-dev）へ戻す
+        debugRepo.setDataSourceMode(EventDataSourceMode.DEV_BRANCH)
+        assertEquals(EventDataSourceMode.DEV_BRANCH, debugRepo.dataSourceModeFlow.first())
+        assertEquals(listOf(devEvent), debugRepo.allEventsFlow.first())
     }
 
     // =========================================================================
@@ -757,6 +759,7 @@ class KosodateAppSpecTest {
             devRemoteDataSource = devRemote,
             debugSeedProvider = { d -> MaebashiSeedDataSource.getSeedEvents(d) },
             cacheStorage = fakeStorage,
+            initialDataSourceMode = EventDataSourceMode.PRODUCTION,
             todayProvider = { today },
             nowProvider = { Instant.parse("2026-12-21T11:30:00Z") }, // 20:30 JST
         )

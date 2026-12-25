@@ -279,8 +279,13 @@ class BootCompletedNotificationReschedulerReceiver : BroadcastReceiver() {
             val userState = AndroidUserStateStorage(appContext).load() ?: return
             if (!userState.settings.pushEnabled) return
 
+            val defaultMode = if (provideAndroidDevRemoteDataSource() != null) {
+                EventDataSourceMode.DEV_BRANCH
+            } else {
+                EventDataSourceMode.PRODUCTION
+            }
             val cachedEvents = AndroidEventCacheStorage(appContext)
-                .load(EventDataSourceMode.PRODUCTION)
+                .load(defaultMode)
                 ?.feed
                 ?.events
                 .orEmpty()
