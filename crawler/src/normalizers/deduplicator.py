@@ -294,6 +294,11 @@ def normalize_record(raw: RawEventRecord) -> NormalizedEvent:
         title=clean_title,
     )
 
+    initial_sub_urls: list[str] = []
+    for u in raw.sub_source_urls:
+        if u and u != raw.source_url and u not in initial_sub_urls:
+            initial_sub_urls.append(u)
+
     event = NormalizedEvent(
         id=NormalizedEvent.create_id(),
         facility_id=facility_id,
@@ -311,7 +316,7 @@ def normalize_record(raw: RawEventRecord) -> NormalizedEvent:
         requires_reservation=requires_reservation,
         tags=tags,
         primary_source_url=raw.source_url,
-        sub_source_urls=[],
+        sub_source_urls=initial_sub_urls,
         address=address,
         is_cancelled=is_cancelled,
     )

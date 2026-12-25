@@ -47,6 +47,7 @@ class RawEventRecord:
     address: Optional[str] = None
     is_cancelled: bool = False
     facility_hint_id: Optional[str] = None
+    sub_source_urls: list[str] = field(default_factory=list)
 
 
 @dataclass

@@ -27,7 +27,7 @@ MAEBASHI_FACILITIES: tuple[Facility, ...] = (
         aliases=("児童文化センター", "こども科学館", "前橋児童文化センター", "わくわくキッズ"),
         area="西片貝町",
         address="前橋市西片貝町五丁目8番地",
-        instagram_username="maebashi_jidoubunka",
+        instagram_username="maebashi_jidoubunka_",
         website_url="https://www.city.maebashi.gunma.jp/soshiki/kyoiku/jidobunka/suishin/1/1/4096.html",
     ),
     Facility(
@@ -143,6 +143,7 @@ MAEBASHI_FACILITIES: tuple[Facility, ...] = (
         aliases=("前橋公園", "るなぱあく", "前橋市中央児童遊園るなぱあく"),
         area="大手町",
         address="前橋市大手町三丁目16番1号",
+        instagram_username="maebashi_park",
     ),
     Facility(
         id="daiichi_community",
@@ -324,8 +325,12 @@ def resolve_facility(
 
     if instagram_username:
         clean_ig = instagram_username.lstrip("@").strip().lower()
+        clean_ig_base = clean_ig.rstrip("_")
         for fac in MAEBASHI_FACILITIES:
-            if fac.instagram_username and fac.instagram_username.lower() == clean_ig:
+            if not fac.instagram_username:
+                continue
+            fac_ig = fac.instagram_username.lower()
+            if fac_ig == clean_ig or fac_ig.rstrip("_") == clean_ig_base:
                 return fac
 
     if not raw_venue_name:

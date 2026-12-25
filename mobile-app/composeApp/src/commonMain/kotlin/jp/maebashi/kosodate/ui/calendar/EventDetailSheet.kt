@@ -370,11 +370,11 @@ fun EventDetailSheet(
                 )
             }
 
-            // 別媒体の掲載ページ（Instagramやigoo等）がある場合は出典リンクの直下にまとめて表示
+            // 関連リンク（主催者の公式Instagramや別媒体の掲載ページ等）を出典リンクの直下にまとめて表示
             if (event.subSourceUrls.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
-                    text = "関連・別媒体の掲載ページ",
+                    text = "関連リンク",
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = KosodateColors.TextSecondary,
@@ -524,9 +524,11 @@ private fun DetailRow(
 private fun detectSubSourceBaseLabel(url: String): String {
     val lower = url.lowercase()
     return when {
-        "instagram.com" in lower -> "Instagram 投稿ページ"
+        "instagram.com/p/" in lower || "instagram.com/reel/" in lower -> "Instagram 投稿ページ"
+        "instagram.com" in lower -> "Instagram アカウント"
+        "facebook.com" in lower -> "Facebook ページ"
         "gunma-igoo" in lower || "igoo" in lower -> "igoo（イグー）イベントページ"
-        "maebashi-shakyo" in lower -> "前橋市社会福祉協議会ページ"
+        "mae-shakyo" in lower || "maebashi-shakyo" in lower -> "前橋市社会福祉協議会ページ"
         "city.maebashi" in lower -> "前橋市公式ページ"
         else -> "関連情報ページ"
     }
