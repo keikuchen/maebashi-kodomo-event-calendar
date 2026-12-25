@@ -1078,7 +1078,7 @@ class KosodateAppSpecTest {
         assertEquals(3, normalLinks.size)
         assertEquals("前橋市子育てひろばページ", normalLinks[0].label)
         assertEquals("igooイベントページ", normalLinks[1].label)
-        assertEquals("Instagram アカウント", normalLinks[2].label)
+        assertEquals("Instagramアカウント", normalLinks[2].label)
 
         // 社協ページ出典で主催者SNS等がある場合は、最新情報を得やすい主催者側リンクを先に並べる
         val salonLinks = buildEventExternalLinks(
@@ -1088,7 +1088,7 @@ class KosodateAppSpecTest {
             ),
         )
         assertEquals(2, salonLinks.size)
-        assertEquals("Instagram アカウント", salonLinks[0].label)
+        assertEquals("Instagramアカウント", salonLinks[0].label)
         assertEquals("前橋市社会福祉協議会ページ", salonLinks[1].label)
 
         // ウェブ検索クエリは「前橋」・会場名を重複なく補完し、UTF-8 パーセントエンコードされた Google 検索 URL を返す

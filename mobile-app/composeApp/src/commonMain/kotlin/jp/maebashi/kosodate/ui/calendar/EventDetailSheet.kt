@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -274,6 +275,15 @@ fun EventDetailSheet(
                 subSourceUrls = event.subSourceUrls,
             )
             Spacer(modifier = Modifier.height(10.dp))
+            val linkButtonTextStyle = LocalTextStyle.current.copy(
+                fontSize = 13.sp,
+                lineHeight = 17.sp,
+                fontWeight = FontWeight.SemiBold,
+                lineHeightStyle = LineHeightStyle(
+                    alignment = LineHeightStyle.Alignment.Center,
+                    trim = LineHeightStyle.Trim.Both,
+                ),
+            )
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(0.dp),
@@ -298,9 +308,7 @@ fun EventDetailSheet(
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = "${link.label}を開く",
-                            fontSize = 13.sp,
-                            lineHeight = 17.sp,
-                            fontWeight = FontWeight.SemiBold,
+                            style = linkButtonTextStyle,
                             color = KosodateColors.Primary,
                         )
                     }
@@ -319,14 +327,15 @@ fun EventDetailSheet(
                         imageVector = Icons.Outlined.Search,
                         contentDescription = null,
                         tint = KosodateColors.Primary,
-                        modifier = Modifier.size(16.dp),
+                        // Search アイコンは円形レンズが上寄りのため、ひらがな先頭のラベルと視覚中心を揃える
+                        modifier = Modifier
+                            .size(16.dp)
+                            .offset(y = 1.dp),
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = "このイベントをウェブで検索",
-                        fontSize = 13.sp,
-                        lineHeight = 17.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        style = linkButtonTextStyle,
                         color = KosodateColors.Primary,
                     )
                 }
@@ -550,9 +559,9 @@ internal fun buildEventExternalLinks(
 internal fun detectLinkBaseLabel(url: String): String {
     val lower = url.lowercase()
     return when {
-        "instagram.com/p/" in lower || "instagram.com/reel/" in lower -> "Instagram 投稿ページ"
-        "instagram.com" in lower -> "Instagram アカウント"
-        "facebook.com" in lower -> "Facebook ページ"
+        "instagram.com/p/" in lower || "instagram.com/reel/" in lower -> "Instagram投稿ページ"
+        "instagram.com" in lower -> "Instagramアカウント"
+        "facebook.com" in lower -> "Facebookページ"
         "kosodate-hiroba" in lower -> "前橋市子育てひろばページ"
         "gunma-igoo" in lower || "igoo" in lower -> "igooイベントページ"
         "mae-shakyo" in lower || "maebashi-shakyo" in lower -> "前橋市社会福祉協議会ページ"
