@@ -67,6 +67,7 @@ class KosodateRepositoryImpl(
     initialChildren: List<ChildProfile>? = null,
     initialSettings: UserSettings? = null,
     initialStatuses: Map<String, ParticipationStatus>? = null,
+    initialDataSourceMode: EventDataSourceMode? = null,
     private val todayProvider: () -> LocalDate = {
         Clock.System.todayIn(JST_TIME_ZONE)
     },
@@ -76,13 +77,29 @@ class KosodateRepositoryImpl(
     override val isDebugMenuAvailable: Boolean =
         devRemoteDataSource != null || debugSeedProvider != null
 
-    private val _dataSourceModeFlow = MutableStateFlow(EventDataSourceMode.PRODUCTION)
+    // Debug ビルド（devRemoteDataSource 注入あり）では初期データソースを data-dev とし、
+    // Release ビルド（devRemoteDataSource == null && debugSeedProvider == null）では常に PRODUCTION 固定とする。
+    private val resolvedInitialDataSourceMode: EventDataSourceMode = when (initialDataSourceMode) {
+        EventDataSourceMode.DEV_BRANCH ->
+            if (devRemoteDataSource != null) EventDataSourceMode.DEV_BRANCH else EventDataSourceMode.PRODUCTION
+        EventDataSourceMode.SEED ->
+            if (debugSeedProvider != null) EventDataSourceMode.SEED else EventDataSourceMode.PRODUCTION
+        EventDataSourceMode.PRODUCTION -> EventDataSourceMode.PRODUCTION
+        null ->
+            if (devRemoteDataSource != null) EventDataSourceMode.DEV_BRANCH else EventDataSourceMode.PRODUCTION
+    }
+
+    private val _dataSourceModeFlow = MutableStateFlow(resolvedInitialDataSourceMode)
     override val dataSourceModeFlow: StateFlow<EventDataSourceMode> = _dataSourceModeFlow.asStateFlow()
 
     private val persistedUserState: PersistedUserState? = userStateStorage.load()
 
     private var currentCachedSnapshot: CachedEventsSnapshot? =
-        if (initialEvents.isEmpty()) cacheStorage.load(EventDataSourceMode.PRODUCTION) else null
+        if (initialEvents.isEmpty() && resolvedInitialDataSourceMode != EventDataSourceMode.SEED) {
+            cacheStorage.load(resolvedInitialDataSourceMode)
+        } else {
+            null
+        }
     private var lastSuccessFetchAt: Instant? = null
     private var inFlightMode: EventDataSourceMode? = null
 

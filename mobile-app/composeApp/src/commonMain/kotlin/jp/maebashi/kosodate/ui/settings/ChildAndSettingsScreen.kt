@@ -663,14 +663,14 @@ fun ChildAndSettingsScreen(
 
                         val options = listOf(
                             Triple(
-                                EventDataSourceMode.PRODUCTION,
-                                "本番データ（data）",
-                                "通常運用の実データ（既定）",
-                            ),
-                            Triple(
                                 EventDataSourceMode.DEV_BRANCH,
                                 "検証データ（data-dev）",
-                                "開発ブランチで更新した実データの確認用",
+                                "開発ブランチで更新した実データ（Debug既定）",
+                            ),
+                            Triple(
+                                EventDataSourceMode.PRODUCTION,
+                                "本番データ（data）",
+                                "通常運用の実データ",
                             ),
                             Triple(
                                 EventDataSourceMode.SEED,

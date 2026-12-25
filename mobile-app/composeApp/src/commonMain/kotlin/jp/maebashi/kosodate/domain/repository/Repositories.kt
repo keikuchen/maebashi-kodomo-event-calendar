@@ -9,6 +9,7 @@ import jp.maebashi.kosodate.domain.model.EventTag
 import jp.maebashi.kosodate.domain.model.ParticipationStatus
 import jp.maebashi.kosodate.domain.model.UserSettings
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.datetime.LocalDate
 
 /**
@@ -26,7 +27,7 @@ interface KosodateRepository {
      * Release ビルドでは常に false となり、検証・シード経路は完全に遮断される。
      */
     val isDebugMenuAvailable: Boolean
-    val dataSourceModeFlow: Flow<EventDataSourceMode>
+    val dataSourceModeFlow: StateFlow<EventDataSourceMode>
 
     /**
      * 現在のデータ取得先から最新イベントデータを強制再取得する（初回起動・エラー時再試行・開発者メニュー用）

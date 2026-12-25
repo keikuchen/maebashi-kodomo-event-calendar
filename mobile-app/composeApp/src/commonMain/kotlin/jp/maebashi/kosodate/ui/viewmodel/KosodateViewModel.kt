@@ -214,6 +214,7 @@ class KosodateViewModel(
             currentMonth = initialToday.monthNumber,
             selectedDate = initialToday,
             isDebugMenuAvailable = repository.isDebugMenuAvailable,
+            dataSourceMode = repository.dataSourceModeFlow.value,
         ),
     )
 
