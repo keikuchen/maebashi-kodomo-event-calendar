@@ -1,15 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T10:59:08+09:00",
+  "generatedAt": "2026-12-25T11:39:14+09:00",
   "windowStart": "2026-12-01",
   "windowEnd": "2027-03-31",
   "sourceCounts": {
     "maebashi_city_hp": 17,
-    "maebashi_city_kosodate_updates": 3,
+    "maebashi_city_kosodate_updates": 4,
     "kosodate_hiroba": 13,
     "shakyo_kosodate_salon_pdf": 125,
     "igoo": 8
   },
+  "preservedCounts": {},
   "errors": [],
   "events": [
     {
@@ -1883,6 +1884,30 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "9674b528-8888-599b-8851-b6e3e59e76de",
+      "facilityId": "chuo_kominkan",
+      "dedupKey": "chuo_kominkan:2027-01-24:1000:共愛学園前橋国際大学短期大学部中",
+      "title": "共愛学園前橋国際大学短期大学部・中央公民館連携講座「ハンドベル演奏~みんなで奏でる音の響き~」",
+      "summary": "楽譜が読めなくても大丈夫!ハンドベルの体験を通して、音色や響きの面白さを感じ、みんなで音を合わせる楽しさを体験します。\n\n定員: 先着 8組\n費用: 無料\n申込: 12月25日(金曜日)から 01月23日(土曜日)",
+      "eventDate": "2027-01-24",
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "venueName": "前橋市中央公民館",
+      "address": "前橋市本町二丁目12番1号",
+      "minAgeMonths": 60,
+      "maxAgeMonths": 107,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "年長～小学3年生の親子",
+      "requiresReservation": true,
+      "tags": [
+        "聴く",
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/kosodate_kyoiku/5_1/2_1/11/49622.html",
       "subSourceUrls": [],
       "isCancelled": false
     },
