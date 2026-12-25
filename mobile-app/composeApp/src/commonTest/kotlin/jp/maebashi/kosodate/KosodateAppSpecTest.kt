@@ -20,6 +20,9 @@ import jp.maebashi.kosodate.domain.repository.LocalNotificationScheduler
 import jp.maebashi.kosodate.domain.usecase.AgeFilterEngine
 import jp.maebashi.kosodate.domain.usecase.NotificationPlanner
 import jp.maebashi.kosodate.platform.buildCalendarExportPayload
+import jp.maebashi.kosodate.ui.calendar.buildEventExternalLinks
+import jp.maebashi.kosodate.ui.calendar.buildEventWebSearchQuery
+import jp.maebashi.kosodate.ui.calendar.buildEventWebSearchUrl
 import jp.maebashi.kosodate.ui.viewmodel.KosodateViewModel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -1059,5 +1062,55 @@ class KosodateAppSpecTest {
 
         repo.updateEventStatus(dayAfterTomorrowEvent.id, ParticipationStatus.GOING, testToday)
         assertTrue(scheduler.activeNotifications.containsKey(dayAfterTomorrowEvent.id))
+    }
+
+    @Test
+    fun eventDetailSheet_externalLinksOrderAndWebSearchUrl() {
+        // 通常イベントは primarySourceUrl を先頭に、重複除外して並べる
+        val normalLinks = buildEventExternalLinks(
+            primarySourceUrl = "https://kosodate-hiroba.jp/events/sample-1/",
+            subSourceUrls = listOf(
+                "https://www.instagram.com/maebashi_jidoubunka_/",
+                "https://kosodate-hiroba.jp/events/sample-1/",
+            ),
+        )
+        assertEquals(2, normalLinks.size)
+        assertEquals("前橋市子育てひろばページ", normalLinks[0].label)
+        assertEquals("Instagram アカウント", normalLinks[1].label)
+
+        // 社協ページ出典で主催者SNS等がある場合は、最新情報を得やすい主催者側リンクを先に並べる
+        val salonLinks = buildEventExternalLinks(
+            primarySourceUrl = "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+            subSourceUrls = listOf(
+                "https://www.instagram.com/simokawafuchi_kosodatesalon/",
+            ),
+        )
+        assertEquals(2, salonLinks.size)
+        assertEquals("Instagram アカウント", salonLinks[0].label)
+        assertEquals("前橋市社会福祉協議会ページ", salonLinks[1].label)
+
+        // ウェブ検索クエリは「前橋」・会場名を重複なく補完し、UTF-8 パーセントエンコードされた Google 検索 URL を返す
+        val salonEvent = ChildEvent(
+            id = "evt_salon",
+            dedupKey = "k:salon",
+            title = "下川淵地区子育てサロン",
+            eventDate = testToday,
+            venueName = "下川淵公民館",
+            isAgeAmbiguous = false,
+            tags = listOf(EventTag.TALK),
+            primarySourceUrl = "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+        )
+        assertEquals("前橋 下川淵地区子育てサロン 下川淵公民館", buildEventWebSearchQuery(salonEvent))
+        val searchUrl = buildEventWebSearchUrl(salonEvent)
+        assertTrue(searchUrl.startsWith("https://www.google.com/search?q="))
+        assertTrue("+" in searchUrl)
+        assertFalse(" " in searchUrl)
+
+        // タイトルにすでに「まえばし」や会場名が含まれる場合は重複追加しない
+        val maebashiEvent = salonEvent.copy(
+            title = "まえばしこどもフェス2026",
+            venueName = "前橋中央イベント広場",
+        )
+        assertEquals("まえばしこどもフェス2026 前橋中央イベント広場", buildEventWebSearchQuery(maebashiEvent))
     }
 }

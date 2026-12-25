@@ -313,6 +313,48 @@ class KosodateUiScreenshotTest {
     }
 
     @Test
+    fun eventDetailSheet_shakyoSalonWithInstagram() {
+        val salonItem = CalendarEventItem(
+            event = ChildEvent(
+                id = "evt_shakyo_salon_1",
+                dedupKey = "k:shakyo:1",
+                title = "下川淵地区子育てサロン",
+                summary = "地域の親子が気軽に集まっておしゃべりや遊びを楽しめる子育てサロンです。\n\n最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+                eventDate = LocalDate(2026, 12, 17),
+                startTime = LocalTime(10, 0),
+                endTime = LocalTime(11, 30),
+                venueName = "下川淵公民館",
+                address = "前橋市鶴光路町701番地",
+                minAgeMonths = 0,
+                maxAgeMonths = 35,
+                isAgeAmbiguous = false,
+                targetAgeRawText = "未就園児と保護者",
+                requiresReservation = null,
+                tags = listOf(EventTag.TALK),
+                primarySourceUrl = "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+                subSourceUrls = listOf("https://www.instagram.com/simokawafuchi_kosodatesalon/"),
+            ),
+            status = ParticipationStatus.UNSET,
+            matchedChildLabels = listOf("第二子"),
+        )
+        composeTestRule.setContent {
+            KosodateTheme {
+                EventDetailSheet(
+                    item = salonItem,
+                    onDismiss = {},
+                    onToggleStatus = { _, _ -> },
+                    onOpenUrl = {},
+                )
+            }
+        }
+        composeTestRule.waitForIdle()
+        composeTestRule.onNode(isDialog()).captureRoboImage(
+            filePath = "build/outputs/roborazzi/event_detail_sheet_shakyo_salon.png",
+            roborazziOptions = screenshotOptions,
+        )
+    }
+
+    @Test
     fun eventDetailSheet_maxSummaryLength() {
         val maxSummaryEvent = MaebashiSeedDataSource
             .getSeedEvents(fixedToday)

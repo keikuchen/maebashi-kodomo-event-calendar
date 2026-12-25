@@ -23,9 +23,8 @@ import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.outlined.CalendarToday
 import androidx.compose.material.icons.outlined.ChildCare
 import androidx.compose.material.icons.outlined.EditCalendar
-import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.LocationOn
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -49,6 +48,7 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import jp.maebashi.kosodate.domain.model.CalendarEventItem
+import jp.maebashi.kosodate.domain.model.ChildEvent
 import jp.maebashi.kosodate.domain.model.ParticipationStatus
 import jp.maebashi.kosodate.platform.PlatformLightSystemBarsForModal
 import jp.maebashi.kosodate.platform.rememberAddToCalendarAction
@@ -59,9 +59,8 @@ import kotlinx.datetime.isoDayNumber
 
 /**
  * イベントタップ時に表示する詳細ボトムシート
- * - イベント詳細情報（日時、会場・住所、対象年齢表記＋対象子どもバッジ、予約要否、5つの単一単語タグ、概要）
- * - 「行く」「興味あり」「行かない」の3ボタンセレクター（前日プッシュ通知仕様の注記つき）
- * - イベント主催者ページ（primarySourceUrl）および名寄せ統合された別媒体URL（subSourceUrls）を外部ブラウザで開くリンクボタン
+ * - 前半（イベント情報）: 日時、会場・住所、対象年齢表記＋対象子どもバッジ、予約要否、5つの単一単語タグ、概要、外部リンク一覧、ウェブ検索リンク
+ * - 後半（ユーザアクション）: 「行く」「興味あり」「行かない」の3ボタンセレクター、OS標準カレンダーへ追加
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -267,13 +266,81 @@ fun EventDetailSheet(
                 )
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            // 外部リンク一覧（出典ページと関連リンクを対等にフラット表示）
+            val externalLinks = buildEventExternalLinks(
+                primarySourceUrl = event.primarySourceUrl,
+                subSourceUrls = event.subSourceUrls,
+            )
+            if (externalLinks.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(14.dp))
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    externalLinks.forEach { link ->
+                        OutlinedButton(
+                            onClick = { onOpenUrl(link.url) },
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(10.dp),
+                            border = BorderStroke(1.dp, KosodateColors.Divider),
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                contentColor = KosodateColors.Primary,
+                            ),
+                            contentPadding = PaddingValues(vertical = 10.dp, horizontal = 12.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                                contentDescription = null,
+                                tint = KosodateColors.Primary,
+                                modifier = Modifier.size(16.dp),
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = "${link.label}を開く",
+                                fontSize = 13.sp,
+                                lineHeight = 17.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = KosodateColors.Primary,
+                            )
+                        }
+                    }
+                }
+            }
+
+            // 控えめなウェブ検索リンク（関連リンクが不足するイベントの補足調べ用）
+            Spacer(modifier = Modifier.height(4.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.Center,
+            ) {
+                TextButton(
+                    onClick = { onOpenUrl(buildEventWebSearchUrl(event)) },
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Search,
+                        contentDescription = null,
+                        tint = KosodateColors.TextSecondary,
+                        modifier = Modifier.size(16.dp),
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text(
+                        text = "このイベントをウェブで検索",
+                        fontSize = 13.sp,
+                        lineHeight = 17.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = KosodateColors.TextSecondary,
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
             HorizontalDivider(color = KosodateColors.Divider)
             Spacer(modifier = Modifier.height(14.dp))
 
-            // 「行く」「興味あり」「行かない」の3ボタンセレクター
+            // ユーザアクション: 参加ステータス（「行く」「興味あり」「行かない」）
             Text(
-                text = "参加ステータス（タップで切り替え）",
+                text = "参加ステータス",
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
                 color = KosodateColors.TextPrimary,
@@ -337,95 +404,15 @@ fun EventDetailSheet(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "※『行く』『興味あり』にチェックしたイベントは、開催前日にプッシュ通知でお知らせします（未設定・行かないは通知されません）",
+                text = "※『行く』『興味あり』にチェックしたイベントは、開催前日にプッシュ通知でお知らせします",
                 fontSize = 11.sp,
                 color = KosodateColors.TextSecondary,
                 lineHeight = 16.sp,
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(14.dp))
 
-            // 出典ページへの外部URLリンクボタン
-            Button(
-                onClick = { onOpenUrl(event.primarySourceUrl) },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = KosodateColors.Primary,
-                    contentColor = KosodateColors.OnPrimary,
-                ),
-                contentPadding = PaddingValues(vertical = 12.dp),
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp),
-                )
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(
-                    text = "出典ページを開く",
-                    fontSize = 14.sp,
-                    lineHeight = 18.sp,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
-
-            // 関連リンク（主催者の公式Instagramや別媒体の掲載ページ等）を出典リンクの直下にまとめて表示
-            if (event.subSourceUrls.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(10.dp))
-                Text(
-                    text = "関連リンク",
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = KosodateColors.TextSecondary,
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-                val baseLabels = event.subSourceUrls.map { detectSubSourceBaseLabel(it) }
-                val labelCounts = baseLabels.groupingBy { it }.eachCount()
-                val seenPerLabel = mutableMapOf<String, Int>()
-                event.subSourceUrls.forEachIndexed { index, subUrl ->
-                    val baseLabel = baseLabels[index]
-                    val occurrence = (seenPerLabel[baseLabel] ?: 0) + 1
-                    seenPerLabel[baseLabel] = occurrence
-                    val mediaLabel = if ((labelCounts[baseLabel] ?: 0) > 1) {
-                        "$baseLabel（$occurrence）"
-                    } else {
-                        baseLabel
-                    }
-                    OutlinedButton(
-                        onClick = { onOpenUrl(subUrl) },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 2.dp),
-                        shape = RoundedCornerShape(10.dp),
-                        border = BorderStroke(1.dp, KosodateColors.Divider),
-                        colors = ButtonDefaults.outlinedButtonColors(
-                            contentColor = KosodateColors.Primary,
-                        ),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Language,
-                            contentDescription = null,
-                            tint = KosodateColors.Primary,
-                            modifier = Modifier.size(16.dp),
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = "${mediaLabel}を開く",
-                            fontSize = 13.sp,
-                            lineHeight = 17.sp,
-                            color = KosodateColors.Primary,
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.height(10.dp))
-                HorizontalDivider(color = KosodateColors.Divider)
-                Spacer(modifier = Modifier.height(12.dp))
-            } else {
-                Spacer(modifier = Modifier.height(8.dp))
-            }
-
-            // OS標準カレンダー等へ予定を追加するボタン
+            // ユーザアクション: OS標準カレンダー等へ予定を追加するボタン
             OutlinedButton(
                 onClick = { addToCalendar(event) },
                 modifier = Modifier.fillMaxWidth(),
@@ -521,15 +508,106 @@ private fun DetailRow(
     }
 }
 
-private fun detectSubSourceBaseLabel(url: String): String {
+internal data class EventExternalLink(
+    val url: String,
+    val label: String,
+)
+
+/**
+ * 出典URLと関連URLを重複除外してフラットな外部リンク一覧へ整形する。
+ * 社協の一覧ページ（mae-shakyo.or.jp）が出典で、主催者SNS・公式サイト等の関連URLがある場合は、
+ * 最新情報を得やすい主催者側リンクを先に並べる。
+ */
+internal fun buildEventExternalLinks(
+    primarySourceUrl: String,
+    subSourceUrls: List<String>,
+): List<EventExternalLink> {
+    val cleanPrimary = primarySourceUrl.trim()
+    val cleanSubs = subSourceUrls.map { it.trim() }.filter { it.isNotEmpty() }
+    val isShakyoPrimary = "mae-shakyo" in cleanPrimary.lowercase() || "maebashi-shakyo" in cleanPrimary.lowercase()
+
+    val rawUrls = if (isShakyoPrimary && cleanSubs.isNotEmpty()) {
+        cleanSubs + listOfNotNull(cleanPrimary.takeIf { it.isNotEmpty() })
+    } else {
+        listOfNotNull(cleanPrimary.takeIf { it.isNotEmpty() }) + cleanSubs
+    }.distinct()
+
+    val baseLabels = rawUrls.map { detectLinkBaseLabel(it) }
+    val labelCounts = baseLabels.groupingBy { it }.eachCount()
+    val seenPerLabel = mutableMapOf<String, Int>()
+
+    return rawUrls.mapIndexed { index, url ->
+        val baseLabel = baseLabels[index]
+        val occurrence = (seenPerLabel[baseLabel] ?: 0) + 1
+        seenPerLabel[baseLabel] = occurrence
+        val label = if ((labelCounts[baseLabel] ?: 0) > 1) {
+            "$baseLabel（$occurrence）"
+        } else {
+            baseLabel
+        }
+        EventExternalLink(url = url, label = label)
+    }
+}
+
+internal fun detectLinkBaseLabel(url: String): String {
     val lower = url.lowercase()
     return when {
         "instagram.com/p/" in lower || "instagram.com/reel/" in lower -> "Instagram 投稿ページ"
         "instagram.com" in lower -> "Instagram アカウント"
         "facebook.com" in lower -> "Facebook ページ"
+        "kosodate-hiroba" in lower -> "前橋市子育てひろばページ"
         "gunma-igoo" in lower || "igoo" in lower -> "igoo（イグー）イベントページ"
         "mae-shakyo" in lower || "maebashi-shakyo" in lower -> "前橋市社会福祉協議会ページ"
         "city.maebashi" in lower -> "前橋市公式ページ"
         else -> "関連情報ページ"
     }
+}
+
+/**
+ * イベント情報からウェブ検索用クエリを組み立てる。
+ * タイトル単体だと全国の結果が混ざるため、「前橋」と会場名を重複なく補完する。
+ */
+internal fun buildEventWebSearchQuery(event: ChildEvent): String {
+    val cleanTitle = event.title.trim()
+    val cleanVenue = event.venueName.trim()
+    val combined = "$cleanTitle $cleanVenue"
+    val parts = mutableListOf<String>()
+    if ("前橋" !in combined && "まえばし" !in combined) {
+        parts.add("前橋")
+    }
+    if (cleanTitle.isNotEmpty()) {
+        parts.add(cleanTitle)
+    }
+    val genericVenues = setOf("前橋市内", "市内各所", "オンライン", "未定")
+    if (cleanVenue.isNotEmpty() && cleanVenue !in genericVenues && cleanVenue !in cleanTitle) {
+        parts.add(cleanVenue)
+    }
+    return parts.joinToString(" ")
+}
+
+internal fun buildEventWebSearchUrl(event: ChildEvent): String {
+    val query = buildEventWebSearchQuery(event)
+    return "https://www.google.com/search?q=${percentEncodeQueryParam(query)}"
+}
+
+private fun percentEncodeQueryParam(value: String): String {
+    val hex = "0123456789ABCDEF"
+    val bytes = value.encodeToByteArray()
+    val sb = StringBuilder(bytes.size * 2)
+    for (b in bytes) {
+        val code = b.toInt() and 0xFF
+        val ch = code.toChar()
+        when {
+            (ch in 'A'..'Z') || (ch in 'a'..'z') || (ch in '0'..'9') || ch == '-' || ch == '_' || ch == '.' || ch == '~' -> {
+                sb.append(ch)
+            }
+            ch == ' ' -> sb.append('+')
+            else -> {
+                sb.append('%')
+                sb.append(hex[(code ushr 4) and 0x0F])
+                sb.append(hex[code and 0x0F])
+            }
+        }
+    }
+    return sb.toString()
 }
