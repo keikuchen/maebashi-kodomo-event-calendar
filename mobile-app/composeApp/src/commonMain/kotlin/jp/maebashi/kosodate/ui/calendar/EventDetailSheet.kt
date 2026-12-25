@@ -266,70 +266,68 @@ fun EventDetailSheet(
                 )
             }
 
-            // 外部リンク一覧（出典ページと関連リンクを対等にフラット表示）
+            // 外部リンク一覧（出典・関連リンク＋ウェブ検索を同じトーンのボタンでフラット表示）
+            // Material3 の OutlinedButton は最小タップ領域(48dp)により上下各約4dpの余白を持つため、
+            // spacedBy(0.dp) とすることでボタン枠同士の視覚間隔を約8dpに揃える
             val externalLinks = buildEventExternalLinks(
                 primarySourceUrl = event.primarySourceUrl,
                 subSourceUrls = event.subSourceUrls,
             )
-            if (externalLinks.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(14.dp))
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    externalLinks.forEach { link ->
-                        OutlinedButton(
-                            onClick = { onOpenUrl(link.url) },
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(10.dp),
-                            border = BorderStroke(1.dp, KosodateColors.Divider),
-                            colors = ButtonDefaults.outlinedButtonColors(
-                                contentColor = KosodateColors.Primary,
-                            ),
-                            contentPadding = PaddingValues(vertical = 10.dp, horizontal = 12.dp),
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
-                                contentDescription = null,
-                                tint = KosodateColors.Primary,
-                                modifier = Modifier.size(16.dp),
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(
-                                text = "${link.label}を開く",
-                                fontSize = 13.sp,
-                                lineHeight = 17.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = KosodateColors.Primary,
-                            )
-                        }
+            Spacer(modifier = Modifier.height(10.dp))
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(0.dp),
+            ) {
+                externalLinks.forEach { link ->
+                    OutlinedButton(
+                        onClick = { onOpenUrl(link.url) },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(10.dp),
+                        border = BorderStroke(1.dp, KosodateColors.Divider),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            contentColor = KosodateColors.Primary,
+                        ),
+                        contentPadding = PaddingValues(vertical = 10.dp, horizontal = 12.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                            contentDescription = null,
+                            tint = KosodateColors.Primary,
+                            modifier = Modifier.size(16.dp),
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = "${link.label}を開く",
+                            fontSize = 13.sp,
+                            lineHeight = 17.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = KosodateColors.Primary,
+                        )
                     }
                 }
-            }
-
-            // 控えめなウェブ検索リンク（関連リンクが不足するイベントの補足調べ用）
-            Spacer(modifier = Modifier.height(4.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center,
-            ) {
-                TextButton(
+                OutlinedButton(
                     onClick = { onOpenUrl(buildEventWebSearchUrl(event)) },
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(10.dp),
+                    border = BorderStroke(1.dp, KosodateColors.Divider),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        contentColor = KosodateColors.Primary,
+                    ),
+                    contentPadding = PaddingValues(vertical = 10.dp, horizontal = 12.dp),
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.Search,
                         contentDescription = null,
-                        tint = KosodateColors.TextSecondary,
+                        tint = KosodateColors.Primary,
                         modifier = Modifier.size(16.dp),
                     )
-                    Spacer(modifier = Modifier.width(4.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = "このイベントをウェブで検索",
                         fontSize = 13.sp,
                         lineHeight = 17.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = KosodateColors.TextSecondary,
+                        fontWeight = FontWeight.SemiBold,
+                        color = KosodateColors.Primary,
                     )
                 }
             }
@@ -556,7 +554,7 @@ internal fun detectLinkBaseLabel(url: String): String {
         "instagram.com" in lower -> "Instagram アカウント"
         "facebook.com" in lower -> "Facebook ページ"
         "kosodate-hiroba" in lower -> "前橋市子育てひろばページ"
-        "gunma-igoo" in lower || "igoo" in lower -> "igoo（イグー）イベントページ"
+        "gunma-igoo" in lower || "igoo" in lower -> "igooイベントページ"
         "mae-shakyo" in lower || "maebashi-shakyo" in lower -> "前橋市社会福祉協議会ページ"
         "city.maebashi" in lower -> "前橋市公式ページ"
         else -> "関連情報ページ"

@@ -1070,13 +1070,15 @@ class KosodateAppSpecTest {
         val normalLinks = buildEventExternalLinks(
             primarySourceUrl = "https://kosodate-hiroba.jp/events/sample-1/",
             subSourceUrls = listOf(
+                "https://www.igoo.info/events/event/7770/",
                 "https://www.instagram.com/maebashi_jidoubunka_/",
                 "https://kosodate-hiroba.jp/events/sample-1/",
             ),
         )
-        assertEquals(2, normalLinks.size)
+        assertEquals(3, normalLinks.size)
         assertEquals("前橋市子育てひろばページ", normalLinks[0].label)
-        assertEquals("Instagram アカウント", normalLinks[1].label)
+        assertEquals("igooイベントページ", normalLinks[1].label)
+        assertEquals("Instagram アカウント", normalLinks[2].label)
 
         // 社協ページ出典で主催者SNS等がある場合は、最新情報を得やすい主催者側リンクを先に並べる
         val salonLinks = buildEventExternalLinks(

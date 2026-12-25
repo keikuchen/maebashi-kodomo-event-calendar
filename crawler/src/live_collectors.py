@@ -2280,7 +2280,7 @@ def collect_shakyo_kosodate_salon_pdf(
         title = _format_shakyo_salon_title(row)
         schedule_display = f"{row.schedule_rule} {row.time_text}".strip()
         summary_lines = [
-            f"前橋市社会福祉協議会が案内する{row.area}地区の子育てサロンです。" if row.area else "前橋市社会福祉協議会が案内する地域の子育てサロンです。",
+            f"{row.area}地区の子育てサロンです。" if row.area else "地域の子育てサロンです。",
             "",
             f"開催目安: {schedule_display}",
         ]
