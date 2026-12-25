@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T13:09:54+09:00",
+  "generatedAt": "2026-12-25T20:03:42+09:00",
   "windowStart": "2026-12-01",
   "windowEnd": "2027-03-31",
   "sourceCounts": {
@@ -8,6 +8,7 @@
     "maebashi_city_kosodate_updates": 4,
     "kosodate_hiroba": 13,
     "shakyo_kosodate_salon_pdf": 125,
+    "shakyo_kodomo_shokudo": 140,
     "igoo": 8
   },
   "preservedCounts": {},
@@ -39,6 +40,80 @@
       "isCancelled": false
     },
     {
+      "id": "3a47752d-30ac-5273-9219-90351e091ad5",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2026-12-02:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-02",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "8189aa86-d4df-5b10-87d9-f71a7d2770e0",
+      "facilityId": null,
+      "dedupKey": "なないろbase:2026-12-03:1600:なないろ堂",
+      "title": "なないろ堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎週木曜日 16:00~19:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-03",
+      "startTime": "16:00",
+      "endTime": "19:00",
+      "venueName": "なないろBase",
+      "address": "前橋市西片貝町4-14-9",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#24",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "f29fccf2-2333-53c9-afab-a501f877efaa",
+      "facilityId": null,
+      "dedupKey": "前橋市駒形町6953:2026-12-04:1600:こまがたつくし",
+      "title": "こまがたつくし",
+      "summary": "・お弁当配布と学生ボランティアとの外遊びを中心に実施しています。\n\n開催目安: 毎月第1金曜日 16:00~18:30\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-04",
+      "startTime": "16:00",
+      "endTime": "18:30",
+      "venueName": "前橋市駒形町695-3",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す",
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#05",
+      "subSourceUrls": [
+        "https://komagatatsukushi.wixsite.com/kids"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "e0dfe708-6726-5ca0-910f-4c166ebfc177",
       "facilityId": "chuo_dori_shotengai",
       "dedupKey": "chuo_dori_shotengai:2026-12-04:1600:風街夕やけマルシェ",
@@ -66,6 +141,54 @@
       "isCancelled": false
     },
     {
+      "id": "7bbd808b-409a-5287-9904-3c1b11e67aa9",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2026-12-04:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-04",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "87a2aab9-e77a-55ac-847d-0c8a0beb5a15",
+      "facilityId": null,
+      "dedupKey": "地域開放スペース広瀬団地第二県営住宅72a棟:2026-12-05:1030:ふらっとこども食堂ひろせ",
+      "title": "ふらっとこども食堂ひろせ",
+      "summary": "地域の方がふらっと遊びに来ることができるこども食堂です。\n\n開催目安: 毎月第1土曜日 10:30~14:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-05",
+      "startTime": "10:30",
+      "endTime": "14:00",
+      "venueName": "地域開放スペース 広瀬団地第二県営住宅72-A棟",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#28",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "a7aad7ce-94ce-5aa4-8f0a-2cd9148adfcc",
       "facilityId": "genki21_hiroba",
       "dedupKey": "genki21_hiroba:2026-12-07:1300:子育て相談",
@@ -86,6 +209,31 @@
       ],
       "primarySourceUrl": "https://kosodate-hiroba.jp/news/18305/",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "40306527-d74c-5e25-996a-91ab0709de42",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2026-12-07:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-07",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
       "isCancelled": false
     },
     {
@@ -208,6 +356,31 @@
       "isCancelled": false
     },
     {
+      "id": "4c6bc607-a54f-50e1-90cd-b8a3df4b3fb6",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2026-12-09:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-09",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "bc4f0bc6-ac43-5f5c-aabe-46a0c3bdbe7d",
       "facilityId": "shimokawabuchi_kominkan",
       "dedupKey": "shimokawabuchi_kominkan:2026-12-10:1000:下川淵地区子育て",
@@ -252,6 +425,29 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "000a3c67-8976-5004-a244-64554cddc427",
+      "facilityId": null,
+      "dedupKey": "なないろbase:2026-12-10:1600:なないろ堂",
+      "title": "なないろ堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎週木曜日 16:00~19:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-10",
+      "startTime": "16:00",
+      "endTime": "19:00",
+      "venueName": "なないろBase",
+      "address": "前橋市西片貝町4-14-9",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#24",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -306,6 +502,31 @@
       "isCancelled": false
     },
     {
+      "id": "54747415-e88a-5a1f-918e-ba905b5a6c0a",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2026-12-11:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-11",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "e98ace26-f42b-5648-9762-82aa6a63a46e",
       "facilityId": "genki21",
       "dedupKey": "genki21:2026-12-12:1000:みんなのフェスタ",
@@ -328,6 +549,56 @@
       ],
       "primarySourceUrl": "https://www.igoo.info/events/event/7869/",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "3b3b3255-1faa-5411-8d7a-54012ae7bc53",
+      "facilityId": null,
+      "dedupKey": "前橋市広瀬町330272a棟1階:2026-12-12:1100:ほぺたん広場",
+      "title": "ほぺたん広場",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月第2土曜日 11:00~13:30\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-12",
+      "startTime": "11:00",
+      "endTime": "13:30",
+      "venueName": "前橋市広瀬町3-30-2 72-A棟 1階",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#07",
+      "subSourceUrls": [
+        "https://www.mae-shakyo.or.jp/kodomo/item/d598c2761011e6e89d5148fc081ab194_1.pdf"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "48941475-1d39-522c-9632-a5ead6961c36",
+      "facilityId": null,
+      "dedupKey": "前橋市広瀬町2244:2026-12-12:1100:広瀬まんぷく食堂",
+      "title": "広瀬まんぷく食堂",
+      "summary": "☆クイズなどの楽しいコーナーもあります!\n☆一緒に活動してくれるボランティアさんも募集中です!\n\n開催目安: 毎月第2・第4土曜日 11:00~14:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-12",
+      "startTime": "11:00",
+      "endTime": "14:00",
+      "venueName": "前橋市広瀬町2-24-4",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#19",
+      "subSourceUrls": [
+        "https://hirose-manpuku.wsgunma.com/"
+      ],
       "isCancelled": false
     },
     {
@@ -376,6 +647,54 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "ce6e26d5-0dea-52c5-98b4-45720a48c96c",
+      "facilityId": null,
+      "dedupKey": "旧本間酒造店舗兼主屋:2026-12-13:1130:カレー食堂honmaya和み",
+      "title": "カレー食堂HONMAYA和み",
+      "summary": "・子どもから高齢者まで誰でもこられる地域食堂\n\n開催目安: 第2日曜日 11:30~13:30\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-13",
+      "startTime": "11:30",
+      "endTime": "13:30",
+      "venueName": "旧本間酒造店舗兼主屋",
+      "address": "前橋市総社町1500",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子どもから大人まで（どなたでも）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#13",
+      "subSourceUrls": [
+        "https://twitter.com/HONMAYA4"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "485f7142-5bc6-5556-97ed-00c118a6e4e7",
+      "facilityId": null,
+      "dedupKey": "南橘町第2集会室中央広場となり:2026-12-13:any:南橘こども食堂",
+      "title": "南橘こども食堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月第2・4日曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-13",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "南橘町第2集会室(中央広場となり)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#25",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -449,6 +768,31 @@
       "isCancelled": false
     },
     {
+      "id": "88875835-7799-5d7a-a315-f4aeebb42ad8",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2026-12-14:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-14",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "fdf367fe-7a21-5340-bfdd-4431695a9d61",
       "facilityId": "motosoja_service_center",
       "dedupKey": "motosoja_service_center:2026-12-15:1000:子育てかえるっ子",
@@ -494,6 +838,29 @@
       "subSourceUrls": [
         "https://www.facebook.com/yuruikugunma/"
       ],
+      "isCancelled": false
+    },
+    {
+      "id": "996b6991-fb5e-56f3-8aef-19be06d4db0f",
+      "facilityId": null,
+      "dedupKey": "前橋市二之宮町13861:2026-12-15:1600:はぴすまこども応援食堂",
+      "title": "はぴすま×こども応援食堂",
+      "summary": "・バイキングスタイルにて開催\n・テイクアウト可能\n・こども無料 大人300円\n\n開催目安: 毎月第3火曜日 16:00~20:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-15",
+      "startTime": "16:00",
+      "endTime": "20:00",
+      "venueName": "前橋市二之宮町1386-1",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#29",
+      "subSourceUrls": [],
       "isCancelled": false
     },
     {
@@ -543,6 +910,54 @@
       "isCancelled": false
     },
     {
+      "id": "99f7719d-4651-5e3f-9578-3b39cc2797e0",
+      "facilityId": "kaigaya_kominkan",
+      "dedupKey": "kaigaya_kominkan:2026-12-16:1800:食育サポートおむすび",
+      "title": "食育サポートおむすび",
+      "summary": "・お弁当の配布(5食程度であれば、学習会参加者以外の方にも配布可能)\n\n開催目安: 原則毎月第3水曜日 18:00~21:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-16",
+      "startTime": "18:00",
+      "endTime": "21:00",
+      "venueName": "桂萱公民館",
+      "address": "前橋市上泉町141番地3",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#02",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "db64c170-102a-5771-886b-53b6fb00f0a6",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2026-12-16:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-16",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "6c23f757-f4ab-52da-905b-1cf5d21742bb",
       "facilityId": "genki21_hiroba",
       "dedupKey": "genki21_hiroba:2026-12-17:1100:親子睡眠",
@@ -588,6 +1003,52 @@
       "subSourceUrls": [
         "https://horinoshita.com/"
       ],
+      "isCancelled": false
+    },
+    {
+      "id": "c72c19b3-56a2-5c59-a906-bdd4373ebaba",
+      "facilityId": null,
+      "dedupKey": "なないろbase:2026-12-17:1600:なないろ堂",
+      "title": "なないろ堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎週木曜日 16:00~19:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-17",
+      "startTime": "16:00",
+      "endTime": "19:00",
+      "venueName": "なないろBase",
+      "address": "前橋市西片貝町4-14-9",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#24",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "7a323947-ff58-5929-9872-497015c62243",
+      "facilityId": null,
+      "dedupKey": "前橋あそか会赤城野荘:2026-12-17:1630:前橋あそか会こども食堂大きなケヤ",
+      "title": "前橋あそか会こども食堂~大きなケヤキの木の下で~",
+      "summary": "対象:どなたでもOK!\n参加費:こども無料/大人300円\nこども食堂を通じて地域の居場所になれたらいいなと考えます。\n是非お気軽にお立ち寄りください。\n\n開催目安: 毎月第3木曜日 16:30~19:30(事前予約要)\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-17",
+      "startTime": "16:30",
+      "endTime": "19:30",
+      "venueName": "前橋あそか会 赤城野荘",
+      "address": "前橋市江木町1251-1",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子どもから大人まで（どなたでも）",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#21",
+      "subSourceUrls": [],
       "isCancelled": false
     },
     {
@@ -641,6 +1102,31 @@
       "isCancelled": false
     },
     {
+      "id": "40c455cb-001f-54bf-af15-aa1b9dbd4854",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2026-12-18:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-18",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "1fb36a24-d15a-507f-84e9-bcc4de2949c0",
       "facilityId": null,
       "dedupKey": "前橋総合卸売市場前橋市東片貝町398番地:2026-12-19:0815:前橋総合卸売市場だんべえ市",
@@ -660,6 +1146,55 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/noseibu/nosei/oshirase/23339.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "6cc98499-9cb1-59b0-88af-23c0f8e00566",
+      "facilityId": null,
+      "dedupKey": "ケービックス株式会社本社ビル:2026-12-19:1130:問屋町こども食堂",
+      "title": "問屋町こども食堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月第3土曜日 11:30~14:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-19",
+      "startTime": "11:30",
+      "endTime": "14:00",
+      "venueName": "ケービックス株式会社 本社ビル",
+      "address": "前橋市問屋町1-10-3",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#08",
+      "subSourceUrls": [
+        "https://www.instagram.com/kbix_sns/",
+        "https://twitter.com/kbix_sns"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "9e6e33e3-9bc6-54c7-b150-fb2cb502145b",
+      "facilityId": null,
+      "dedupKey": "前橋市高井町1303:2026-12-19:1200:麦わら屋の地域子ども食堂バラティ",
+      "title": "麦わら屋の地域・子ども食堂「バラティエ」",
+      "summary": "・子どもから高齢者まで誰でもこられる地域食堂\n\n開催目安: 毎月第3土曜日 12:00~13:30 下記申し込み先に要予約\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-19",
+      "startTime": "12:00",
+      "endTime": "13:30",
+      "venueName": "前橋市高井町1-30-3",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子どもから大人まで（どなたでも）",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#14",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -688,6 +1223,29 @@
       "subSourceUrls": [
         "https://www.instagram.com/p/De3eCd9xpZz/"
       ],
+      "isCancelled": false
+    },
+    {
+      "id": "e5b86af5-4034-5308-9b4b-5fffdad13416",
+      "facilityId": null,
+      "dedupKey": "コミュニティーセンターふらっと:2026-12-20:1200:ふらっとこども食堂",
+      "title": "ふらっとこども食堂",
+      "summary": "地域の方がふらっと遊びに来ることができるこども食堂です。\n\n開催目安: 毎月第3日曜日 12:00~14:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-20",
+      "startTime": "12:00",
+      "endTime": "14:00",
+      "venueName": "コミュニティーセンターふらっと",
+      "address": "前橋市茂木町95-1",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#27",
+      "subSourceUrls": [],
       "isCancelled": false
     },
     {
@@ -783,6 +1341,31 @@
       "isCancelled": false
     },
     {
+      "id": "782e5b3f-cc89-5335-a7fe-787dcd025e92",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2026-12-21:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-21",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "c44c56e1-e812-59b1-88d0-3cc9f0a03329",
       "facilityId": "chuo_kominkan",
       "dedupKey": "chuo_kominkan:2026-12-22:1000:子育てゆるいく",
@@ -828,6 +1411,31 @@
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "393f469f-bf87-5b14-b0cf-0d1043f30634",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2026-12-23:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-23",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
       "isCancelled": false
     },
     {
@@ -904,6 +1512,29 @@
       "isCancelled": false
     },
     {
+      "id": "9f0ee4d7-e99e-56b0-8e18-519e029c9a1a",
+      "facilityId": null,
+      "dedupKey": "なないろbase:2026-12-24:1600:なないろ堂",
+      "title": "なないろ堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎週木曜日 16:00~19:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-24",
+      "startTime": "16:00",
+      "endTime": "19:00",
+      "venueName": "なないろBase",
+      "address": "前橋市西片貝町4-14-9",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#24",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "3f89bdac-de4f-5783-a27b-431871d191b1",
       "facilityId": "kaigaya_kominkan",
       "dedupKey": "kaigaya_kominkan:2026-12-25:1000:子育て萱の芽",
@@ -950,6 +1581,133 @@
       "isCancelled": false
     },
     {
+      "id": "b1b5a898-371c-5b3e-982d-2201243f2587",
+      "facilityId": null,
+      "dedupKey": "musicbarmilk:2026-12-25:1700:みるく食堂",
+      "title": "みるく食堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月最終金曜日 17:00~18:00(ホームページに詳細有)\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-25",
+      "startTime": "17:00",
+      "endTime": "18:00",
+      "venueName": "music bar MILK",
+      "address": "前橋市西片貝町5-27-29 西片貝町高橋ビル2階",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#10",
+      "subSourceUrls": [
+        "https://www.milk61.com/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "b72b4071-b450-587f-bb63-08f9317fd8bc",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2026-12-25:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-25",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "c8bf2558-43f1-5c33-be46-b9501a9a424b",
+      "facilityId": null,
+      "dedupKey": "hanare:2026-12-26:1030:まえばしこども食堂",
+      "title": "まえばしこども食堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月第4土曜日 10:30~15:00(事前予約要)\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-26",
+      "startTime": "10:30",
+      "endTime": "15:00",
+      "venueName": "hanare",
+      "address": "前橋市小坂子町1593-2",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#04",
+      "subSourceUrls": [
+        "https://www.facebook.com/maebashikodomo",
+        "https://www.instagram.com/daredemo_kitchen/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "c97388cd-87d3-5102-8130-ea68fe9a48fa",
+      "facilityId": null,
+      "dedupKey": "ヤクルト平成大橋サービスセンター2fキッズルーム:2026-12-26:1100:ヤクルト子ども食堂genki食堂",
+      "title": "ヤクルト子ども食堂 GENKI★食堂",
+      "summary": "・食育や体験、遊びを通した地域の交流の場となっております。\n\n開催目安: 毎月第4土曜日 11:00~15:00(事前予約制)\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-26",
+      "startTime": "11:00",
+      "endTime": "15:00",
+      "venueName": "ヤクルト平成大橋サービスセンター2F キッズルーム",
+      "address": "前橋市下石倉町27-14",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#12",
+      "subSourceUrls": [
+        "https://www.gunma-yakult.co.jp/genki/#apply",
+        "https://www.instagram.com/yakult.gunma/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "b6f2d571-1117-576c-b994-e77108030e77",
+      "facilityId": null,
+      "dedupKey": "前橋市広瀬町2244:2026-12-26:1100:広瀬まんぷく食堂",
+      "title": "広瀬まんぷく食堂",
+      "summary": "☆クイズなどの楽しいコーナーもあります!\n☆一緒に活動してくれるボランティアさんも募集中です!\n\n開催目安: 毎月第2・第4土曜日 11:00~14:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-26",
+      "startTime": "11:00",
+      "endTime": "14:00",
+      "venueName": "前橋市広瀬町2-24-4",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#19",
+      "subSourceUrls": [
+        "https://hirose-manpuku.wsgunma.com/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "85a3b510-bf90-5789-9a8f-95319353d3dd",
       "facilityId": "kaigaya_kominkan",
       "dedupKey": "kaigaya_kominkan:2026-12-26:1300:子育て支援サークルにこにこ",
@@ -969,6 +1727,81 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "3809c1b2-6117-5dad-b5f8-a3d7e8a0c3ae",
+      "facilityId": null,
+      "dedupKey": "前橋キリスト教会:2026-12-26:1700:こども食堂のあ",
+      "title": "こども食堂のあ",
+      "summary": "・月一回の食糧支援(こども食堂)のほか週一回の学習支援も実施\n\n開催目安: 毎月最終土曜日 17:00~18:30\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-26",
+      "startTime": "17:00",
+      "endTime": "18:30",
+      "venueName": "前橋キリスト教会",
+      "address": "前橋市日吉町2-10-10",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#06",
+      "subSourceUrls": [
+        "https://maebashi-fdk.org/top/syokudonoa/",
+        "https://www.instagram.com/kodomoshokudonoa/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "38468190-cd3f-54d9-91a5-b88452cfc0aa",
+      "facilityId": "kamikawabuchi_kominkan",
+      "dedupKey": "kamikawabuchi_kominkan:2026-12-27:1130:あつまれ前橋スポット",
+      "title": "あつまれ前橋スポット",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月第4日曜日 11:30~12:15(事前予約要)\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-27",
+      "startTime": "11:30",
+      "endTime": "12:15",
+      "venueName": "上川淵公民館",
+      "address": "前橋市後閑町35番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#03",
+      "subSourceUrls": [
+        "https://www.facebook.com/atsumaremaebashispot",
+        "https://atsumaremaebashisp.wixsite.com/atsumaremaebashispot"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "1f530ce6-7c01-54e4-a062-02b74a41f330",
+      "facilityId": null,
+      "dedupKey": "南橘町第2集会室中央広場となり:2026-12-27:any:南橘こども食堂",
+      "title": "南橘こども食堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月第2・4日曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-27",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "南橘町第2集会室(中央広場となり)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#25",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -1111,6 +1944,31 @@
       "isCancelled": false
     },
     {
+      "id": "e16f75f4-33a8-5c1a-9dd8-2e5fa09076be",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2026-12-28:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2026-12-28",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "070148b7-eac7-54f7-9ef1-207df5d26eda",
       "facilityId": "maebashi_park",
       "dedupKey": "maebashi_park:2027-01-02:1000:えにしの初詣ここから始まるしあわ",
@@ -1186,6 +2044,31 @@
       "isCancelled": false
     },
     {
+      "id": "37efeb8c-3591-578d-be71-88622d996145",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-01-04:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-04",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "b27680cb-73d3-5c5b-afe3-81bbec0eca48",
       "facilityId": "chuo_kominkan",
       "dedupKey": "chuo_kominkan:2027-01-05:1000:子育てゆるいく",
@@ -1211,6 +2094,54 @@
       "isCancelled": false
     },
     {
+      "id": "89e12cd8-b1b1-5f73-9d09-a8f563384f8c",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-01-06:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-06",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "c246f7a5-c9db-599c-aa25-bba18724c767",
+      "facilityId": null,
+      "dedupKey": "なないろbase:2027-01-07:1600:なないろ堂",
+      "title": "なないろ堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎週木曜日 16:00~19:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-07",
+      "startTime": "16:00",
+      "endTime": "19:00",
+      "venueName": "なないろBase",
+      "address": "前橋市西片貝町4-14-9",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#24",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "6bebac80-11c4-50bb-a398-128ac3237a55",
       "facilityId": null,
       "dedupKey": "下阿内町公民館:2027-01-08:1530:下阿内町子育て支援の家",
@@ -1231,6 +2162,81 @@
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "bf994c5d-938a-5909-a196-fef23c049256",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-01-08:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-08",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "29e572d7-8ca2-5c47-9ee8-efb82eef2844",
+      "facilityId": null,
+      "dedupKey": "前橋市広瀬町330272a棟1階:2027-01-09:1100:ほぺたん広場",
+      "title": "ほぺたん広場",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月第2土曜日 11:00~13:30\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-09",
+      "startTime": "11:00",
+      "endTime": "13:30",
+      "venueName": "前橋市広瀬町3-30-2 72-A棟 1階",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#07",
+      "subSourceUrls": [
+        "https://www.mae-shakyo.or.jp/kodomo/item/d598c2761011e6e89d5148fc081ab194_1.pdf"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "8fc4b0c5-9b5c-5b51-a88c-956911abb5aa",
+      "facilityId": null,
+      "dedupKey": "前橋市広瀬町2244:2027-01-09:1100:広瀬まんぷく食堂",
+      "title": "広瀬まんぷく食堂",
+      "summary": "☆クイズなどの楽しいコーナーもあります!\n☆一緒に活動してくれるボランティアさんも募集中です!\n\n開催目安: 毎月第2・第4土曜日 11:00~14:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-09",
+      "startTime": "11:00",
+      "endTime": "14:00",
+      "venueName": "前橋市広瀬町2-24-4",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#19",
+      "subSourceUrls": [
+        "https://hirose-manpuku.wsgunma.com/"
+      ],
       "isCancelled": false
     },
     {
@@ -1280,6 +2286,54 @@
       "isCancelled": false
     },
     {
+      "id": "13f75241-fd74-5ed9-9342-7a6eebaf14c2",
+      "facilityId": null,
+      "dedupKey": "旧本間酒造店舗兼主屋:2027-01-10:1130:カレー食堂honmaya和み",
+      "title": "カレー食堂HONMAYA和み",
+      "summary": "・子どもから高齢者まで誰でもこられる地域食堂\n\n開催目安: 第2日曜日 11:30~13:30\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-10",
+      "startTime": "11:30",
+      "endTime": "13:30",
+      "venueName": "旧本間酒造店舗兼主屋",
+      "address": "前橋市総社町1500",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子どもから大人まで（どなたでも）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#13",
+      "subSourceUrls": [
+        "https://twitter.com/HONMAYA4"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "43b1fbe5-ebd5-55ac-bb5e-ec2999793cbf",
+      "facilityId": null,
+      "dedupKey": "南橘町第2集会室中央広場となり:2027-01-10:any:南橘こども食堂",
+      "title": "南橘こども食堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月第2・4日曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-10",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "南橘町第2集会室(中央広場となり)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#25",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "4a5948e4-3301-51b4-8f20-4dc9b3d7360f",
       "facilityId": "nankitsu_kominkan",
       "dedupKey": "nankitsu_kominkan:2027-01-11:1000:子育て井戸端",
@@ -1323,6 +2377,31 @@
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "b37ae047-b507-5a48-b789-4442d27ffd7f",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-01-11:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-11",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
       "isCancelled": false
     },
     {
@@ -1445,6 +2524,31 @@
       "isCancelled": false
     },
     {
+      "id": "db320899-eb57-5aa8-aa82-731cf86c12cb",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-01-13:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-13",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "ae3faf1d-3f15-58f8-8dc4-a1accdea6687",
       "facilityId": "shimokawabuchi_kominkan",
       "dedupKey": "shimokawabuchi_kominkan:2027-01-14:1000:下川淵地区子育て",
@@ -1493,6 +2597,29 @@
       "isCancelled": false
     },
     {
+      "id": "aa59912a-a03f-5e8d-83d8-24138e76d407",
+      "facilityId": null,
+      "dedupKey": "なないろbase:2027-01-14:1600:なないろ堂",
+      "title": "なないろ堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎週木曜日 16:00~19:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-14",
+      "startTime": "16:00",
+      "endTime": "19:00",
+      "venueName": "なないろBase",
+      "address": "前橋市西片貝町4-14-9",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#24",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "814dbb98-358d-5f19-997b-41551ddaeb41",
       "facilityId": "genki21_hiroba",
       "dedupKey": "genki21_hiroba:2027-01-15:1000:就活出張相談",
@@ -1513,6 +2640,31 @@
       ],
       "primarySourceUrl": "https://kosodate-hiroba.jp/news/18338/",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "d6da5b71-6207-5ddc-bf32-a814c2aa56ea",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-01-15:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-15",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
       "isCancelled": false
     },
     {
@@ -1558,6 +2710,78 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/chuokominkan/gyomu/1/50977.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "4e37e983-5b1d-57bf-8490-20765711420f",
+      "facilityId": null,
+      "dedupKey": "ケービックス株式会社本社ビル:2027-01-16:1130:問屋町こども食堂",
+      "title": "問屋町こども食堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月第3土曜日 11:30~14:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-16",
+      "startTime": "11:30",
+      "endTime": "14:00",
+      "venueName": "ケービックス株式会社 本社ビル",
+      "address": "前橋市問屋町1-10-3",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#08",
+      "subSourceUrls": [
+        "https://www.instagram.com/kbix_sns/",
+        "https://twitter.com/kbix_sns"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "1c165818-3ab4-501e-adee-c621e0d52780",
+      "facilityId": null,
+      "dedupKey": "前橋市高井町1303:2027-01-16:1200:麦わら屋の地域子ども食堂バラティ",
+      "title": "麦わら屋の地域・子ども食堂「バラティエ」",
+      "summary": "・子どもから高齢者まで誰でもこられる地域食堂\n\n開催目安: 毎月第3土曜日 12:00~13:30 下記申し込み先に要予約\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-16",
+      "startTime": "12:00",
+      "endTime": "13:30",
+      "venueName": "前橋市高井町1-30-3",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子どもから大人まで（どなたでも）",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#14",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "97c51ed3-5fdf-5ac3-b716-afda8c4f6fe0",
+      "facilityId": null,
+      "dedupKey": "コミュニティーセンターふらっと:2027-01-17:1200:ふらっとこども食堂",
+      "title": "ふらっとこども食堂",
+      "summary": "地域の方がふらっと遊びに来ることができるこども食堂です。\n\n開催目安: 毎月第3日曜日 12:00~14:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-17",
+      "startTime": "12:00",
+      "endTime": "14:00",
+      "venueName": "コミュニティーセンターふらっと",
+      "address": "前橋市茂木町95-1",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#27",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -1654,6 +2878,31 @@
       "isCancelled": false
     },
     {
+      "id": "a5833c36-78af-5bbe-b438-3e1817247ad6",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-01-18:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-18",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "5c1e83b9-b232-549c-9e3c-a4eafdc93c39",
       "facilityId": "motosoja_service_center",
       "dedupKey": "motosoja_service_center:2027-01-19:1000:子育てかえるっ子",
@@ -1702,6 +2951,29 @@
       "isCancelled": false
     },
     {
+      "id": "abecb035-6084-5e73-bd02-f5aa4dfa228d",
+      "facilityId": null,
+      "dedupKey": "前橋市二之宮町13861:2027-01-19:1600:はぴすまこども応援食堂",
+      "title": "はぴすま×こども応援食堂",
+      "summary": "・バイキングスタイルにて開催\n・テイクアウト可能\n・こども無料 大人300円\n\n開催目安: 毎月第3火曜日 16:00~20:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-19",
+      "startTime": "16:00",
+      "endTime": "20:00",
+      "venueName": "前橋市二之宮町1386-1",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#29",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "ffc0ac50-6d41-5f84-9298-bb296bf15b98",
       "facilityId": null,
       "dedupKey": "荒砥保育所:2027-01-20:1000:子育てこじかクラブ",
@@ -1745,6 +3017,54 @@
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "0c99889e-b8e5-5760-bc97-f339a3a3ac86",
+      "facilityId": "kaigaya_kominkan",
+      "dedupKey": "kaigaya_kominkan:2027-01-20:1800:食育サポートおむすび",
+      "title": "食育サポートおむすび",
+      "summary": "・お弁当の配布(5食程度であれば、学習会参加者以外の方にも配布可能)\n\n開催目安: 原則毎月第3水曜日 18:00~21:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-20",
+      "startTime": "18:00",
+      "endTime": "21:00",
+      "venueName": "桂萱公民館",
+      "address": "前橋市上泉町141番地3",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#02",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "71dd2ee0-160d-53bb-8200-212ad39ef028",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-01-20:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-20",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
       "isCancelled": false
     },
     {
@@ -1796,6 +3116,52 @@
       "isCancelled": false
     },
     {
+      "id": "80c3bfa2-e40b-5f39-9cce-9419d5a564b8",
+      "facilityId": null,
+      "dedupKey": "なないろbase:2027-01-21:1600:なないろ堂",
+      "title": "なないろ堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎週木曜日 16:00~19:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-21",
+      "startTime": "16:00",
+      "endTime": "19:00",
+      "venueName": "なないろBase",
+      "address": "前橋市西片貝町4-14-9",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#24",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "cd05b3f8-4cda-558d-81ca-07f679de6ea6",
+      "facilityId": null,
+      "dedupKey": "前橋あそか会赤城野荘:2027-01-21:1630:前橋あそか会こども食堂大きなケヤ",
+      "title": "前橋あそか会こども食堂~大きなケヤキの木の下で~",
+      "summary": "対象:どなたでもOK!\n参加費:こども無料/大人300円\nこども食堂を通じて地域の居場所になれたらいいなと考えます。\n是非お気軽にお立ち寄りください。\n\n開催目安: 毎月第3木曜日 16:30~19:30(事前予約要)\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-21",
+      "startTime": "16:30",
+      "endTime": "19:30",
+      "venueName": "前橋あそか会 赤城野荘",
+      "address": "前橋市江木町1251-1",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子どもから大人まで（どなたでも）",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#21",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "d3bc40cf-3ab7-5288-bf15-5c78746ddaa3",
       "facilityId": null,
       "dedupKey": "下阿内町公民館:2027-01-22:1530:下阿内町子育て支援の家",
@@ -1842,6 +3208,31 @@
       "isCancelled": false
     },
     {
+      "id": "e8045689-20a8-5321-9410-45e681588961",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-01-22:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-22",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "e5a2f759-a7c4-5543-aafd-3f8e2e80fa5a",
       "facilityId": null,
       "dedupKey": "前橋総合卸売市場前橋市東片貝町398番地:2027-01-23:0815:前橋総合卸売市場だんべえ市",
@@ -1862,6 +3253,83 @@
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/noseibu/nosei/oshirase/23339.html",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "e2a01800-f881-5974-a38e-9248e658769c",
+      "facilityId": null,
+      "dedupKey": "hanare:2027-01-23:1030:まえばしこども食堂",
+      "title": "まえばしこども食堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月第4土曜日 10:30~15:00(事前予約要)\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-23",
+      "startTime": "10:30",
+      "endTime": "15:00",
+      "venueName": "hanare",
+      "address": "前橋市小坂子町1593-2",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#04",
+      "subSourceUrls": [
+        "https://www.facebook.com/maebashikodomo",
+        "https://www.instagram.com/daredemo_kitchen/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "1cae4fc7-c28a-53b2-a9cd-4139c7e1b01e",
+      "facilityId": null,
+      "dedupKey": "ヤクルト平成大橋サービスセンター2fキッズルーム:2027-01-23:1100:ヤクルト子ども食堂genki食堂",
+      "title": "ヤクルト子ども食堂 GENKI★食堂",
+      "summary": "・食育や体験、遊びを通した地域の交流の場となっております。\n\n開催目安: 毎月第4土曜日 11:00~15:00(事前予約制)\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-23",
+      "startTime": "11:00",
+      "endTime": "15:00",
+      "venueName": "ヤクルト平成大橋サービスセンター2F キッズルーム",
+      "address": "前橋市下石倉町27-14",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#12",
+      "subSourceUrls": [
+        "https://www.gunma-yakult.co.jp/genki/#apply",
+        "https://www.instagram.com/yakult.gunma/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "a958b189-c8fa-57a3-b010-52384315e489",
+      "facilityId": null,
+      "dedupKey": "前橋市広瀬町2244:2027-01-23:1100:広瀬まんぷく食堂",
+      "title": "広瀬まんぷく食堂",
+      "summary": "☆クイズなどの楽しいコーナーもあります!\n☆一緒に活動してくれるボランティアさんも募集中です!\n\n開催目安: 毎月第2・第4土曜日 11:00~14:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-23",
+      "startTime": "11:00",
+      "endTime": "14:00",
+      "venueName": "前橋市広瀬町2-24-4",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#19",
+      "subSourceUrls": [
+        "https://hirose-manpuku.wsgunma.com/"
+      ],
       "isCancelled": false
     },
     {
@@ -1908,6 +3376,55 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/kosodate_kyoiku/5_1/2_1/11/49622.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "afefbe5d-39e9-5a0a-b252-c224bce8efe9",
+      "facilityId": "kamikawabuchi_kominkan",
+      "dedupKey": "kamikawabuchi_kominkan:2027-01-24:1130:あつまれ前橋スポット",
+      "title": "あつまれ前橋スポット",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月第4日曜日 11:30~12:15(事前予約要)\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-24",
+      "startTime": "11:30",
+      "endTime": "12:15",
+      "venueName": "上川淵公民館",
+      "address": "前橋市後閑町35番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#03",
+      "subSourceUrls": [
+        "https://www.facebook.com/atsumaremaebashispot",
+        "https://atsumaremaebashisp.wixsite.com/atsumaremaebashispot"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "fff14f26-4c2a-5b41-8684-78c154470107",
+      "facilityId": null,
+      "dedupKey": "南橘町第2集会室中央広場となり:2027-01-24:any:南橘こども食堂",
+      "title": "南橘こども食堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月第2・4日曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-24",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "南橘町第2集会室(中央広場となり)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#25",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -2027,6 +3544,31 @@
       "isCancelled": false
     },
     {
+      "id": "dc206f08-70b6-50ee-b65d-c881abf381b0",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-01-25:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-25",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "76425bdf-ca90-5814-bab3-b8fd97af4a06",
       "facilityId": "chuo_kominkan",
       "dedupKey": "chuo_kominkan:2027-01-26:1000:子育てゆるいく",
@@ -2095,6 +3637,31 @@
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/kosodate_kyoiku/5_1/2_1/4/51814.html",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "de2e3b78-338c-50d2-8d67-a256b556b912",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-01-27:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-27",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
       "isCancelled": false
     },
     {
@@ -2171,6 +3738,29 @@
       "isCancelled": false
     },
     {
+      "id": "172cef7e-876b-58a4-93ae-91d3c77db2a5",
+      "facilityId": null,
+      "dedupKey": "なないろbase:2027-01-28:1600:なないろ堂",
+      "title": "なないろ堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎週木曜日 16:00~19:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-28",
+      "startTime": "16:00",
+      "endTime": "19:00",
+      "venueName": "なないろBase",
+      "address": "前橋市西片貝町4-14-9",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#24",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "55437469-075d-5fbc-9a5f-4689efecb031",
       "facilityId": "kaigaya_kominkan",
       "dedupKey": "kaigaya_kominkan:2027-01-29:1000:子育て萱の芽",
@@ -2191,6 +3781,56 @@
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "3167e51b-6cb4-5eb5-a3fb-541160dd5af2",
+      "facilityId": null,
+      "dedupKey": "musicbarmilk:2027-01-29:1700:みるく食堂",
+      "title": "みるく食堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月最終金曜日 17:00~18:00(ホームページに詳細有)\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-29",
+      "startTime": "17:00",
+      "endTime": "18:00",
+      "venueName": "music bar MILK",
+      "address": "前橋市西片貝町5-27-29 西片貝町高橋ビル2階",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#10",
+      "subSourceUrls": [
+        "https://www.milk61.com/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "25868589-0b12-5fb3-9d19-e3d128e014a1",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-01-29:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-29",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
       "isCancelled": false
     },
     {
@@ -2216,6 +3856,32 @@
       "subSourceUrls": [
         "https://www.instagram.com/akagi_white_week/",
         "https://www.instagram.com/maebashi_trip/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "3291414a-9695-57bd-b6f2-60eeb3cad3a9",
+      "facilityId": null,
+      "dedupKey": "前橋キリスト教会:2027-01-30:1700:こども食堂のあ",
+      "title": "こども食堂のあ",
+      "summary": "・月一回の食糧支援(こども食堂)のほか週一回の学習支援も実施\n\n開催目安: 毎月最終土曜日 17:00~18:30\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-01-30",
+      "startTime": "17:00",
+      "endTime": "18:30",
+      "venueName": "前橋キリスト教会",
+      "address": "前橋市日吉町2-10-10",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#06",
+      "subSourceUrls": [
+        "https://maebashi-fdk.org/top/syokudonoa/",
+        "https://www.instagram.com/kodomoshokudonoa/"
       ],
       "isCancelled": false
     },
@@ -2246,6 +3912,31 @@
       "isCancelled": false
     },
     {
+      "id": "07cf8eee-5f37-50d9-a41c-0e1a37b7f21e",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-02-01:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-01",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "3df438e6-21ae-54d0-bc6c-4665d6799f12",
       "facilityId": "chuo_kominkan",
       "dedupKey": "chuo_kominkan:2027-02-02:1000:子育てゆるいく",
@@ -2267,6 +3958,31 @@
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [
         "https://www.facebook.com/yuruikugunma/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "08907893-233e-5544-8c8c-979e82f3e149",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-02-03:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-03",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
       ],
       "isCancelled": false
     },
@@ -2297,6 +4013,29 @@
       "isCancelled": false
     },
     {
+      "id": "ed65d2e6-6f41-5279-8517-eaf1b0fab1d8",
+      "facilityId": null,
+      "dedupKey": "なないろbase:2027-02-04:1600:なないろ堂",
+      "title": "なないろ堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎週木曜日 16:00~19:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-04",
+      "startTime": "16:00",
+      "endTime": "19:00",
+      "venueName": "なないろBase",
+      "address": "前橋市西片貝町4-14-9",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#24",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "32587520-eca4-5c45-9c4a-92f34aa3dddd",
       "facilityId": "daiyon_community",
       "dedupKey": "daiyon_community:2027-02-05:1000:ベビープログラムbpをします",
@@ -2317,6 +4056,57 @@
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/chuokominkan/gyomu/1/47270.html",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "06c838d7-b2b1-505c-b292-68abea94f48c",
+      "facilityId": null,
+      "dedupKey": "前橋市駒形町6953:2027-02-05:1600:こまがたつくし",
+      "title": "こまがたつくし",
+      "summary": "・お弁当配布と学生ボランティアとの外遊びを中心に実施しています。\n\n開催目安: 毎月第1金曜日 16:00~18:30\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-05",
+      "startTime": "16:00",
+      "endTime": "18:30",
+      "venueName": "前橋市駒形町695-3",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す",
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#05",
+      "subSourceUrls": [
+        "https://komagatatsukushi.wixsite.com/kids"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "32ac6ddb-d8e0-59bf-8d26-be7560735736",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-02-05:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-05",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
       "isCancelled": false
     },
     {
@@ -2343,6 +4133,29 @@
         "https://www.instagram.com/akagi_white_week/",
         "https://www.instagram.com/maebashi_trip/"
       ],
+      "isCancelled": false
+    },
+    {
+      "id": "4189c712-8908-59dd-af0a-9ec7e39c71b1",
+      "facilityId": null,
+      "dedupKey": "地域開放スペース広瀬団地第二県営住宅72a棟:2027-02-06:1030:ふらっとこども食堂ひろせ",
+      "title": "ふらっとこども食堂ひろせ",
+      "summary": "地域の方がふらっと遊びに来ることができるこども食堂です。\n\n開催目安: 毎月第1土曜日 10:30~14:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-06",
+      "startTime": "10:30",
+      "endTime": "14:00",
+      "venueName": "地域開放スペース 広瀬団地第二県営住宅72-A棟",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#28",
+      "subSourceUrls": [],
       "isCancelled": false
     },
     {
@@ -2389,6 +4202,31 @@
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "ccb57e57-818b-5526-b37d-5ae913eb4615",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-02-08:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-08",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
       "isCancelled": false
     },
     {
@@ -2511,6 +4349,31 @@
       "isCancelled": false
     },
     {
+      "id": "5ea0d68b-d094-5161-9a15-77c6d4e13f22",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-02-10:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-10",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "974c3d5e-f0c0-52c1-8d5a-e357fa06ca33",
       "facilityId": "shimokawabuchi_kominkan",
       "dedupKey": "shimokawabuchi_kominkan:2027-02-11:1000:下川淵地区子育て",
@@ -2555,6 +4418,29 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "3a043c6b-43cc-55a0-a298-c86441aeede6",
+      "facilityId": null,
+      "dedupKey": "なないろbase:2027-02-11:1600:なないろ堂",
+      "title": "なないろ堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎週木曜日 16:00~19:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-11",
+      "startTime": "16:00",
+      "endTime": "19:00",
+      "venueName": "なないろBase",
+      "address": "前橋市西片貝町4-14-9",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#24",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -2605,6 +4491,81 @@
       "isCancelled": false
     },
     {
+      "id": "66c44d7f-53ab-5746-8719-273afb670b0b",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-02-12:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-12",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "baa43cca-ca6e-59b9-8340-93109c77b9fa",
+      "facilityId": null,
+      "dedupKey": "前橋市広瀬町330272a棟1階:2027-02-13:1100:ほぺたん広場",
+      "title": "ほぺたん広場",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月第2土曜日 11:00~13:30\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-13",
+      "startTime": "11:00",
+      "endTime": "13:30",
+      "venueName": "前橋市広瀬町3-30-2 72-A棟 1階",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#07",
+      "subSourceUrls": [
+        "https://www.mae-shakyo.or.jp/kodomo/item/d598c2761011e6e89d5148fc081ab194_1.pdf"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "30623792-71b4-5973-9546-912e0c85c8af",
+      "facilityId": null,
+      "dedupKey": "前橋市広瀬町2244:2027-02-13:1100:広瀬まんぷく食堂",
+      "title": "広瀬まんぷく食堂",
+      "summary": "☆クイズなどの楽しいコーナーもあります!\n☆一緒に活動してくれるボランティアさんも募集中です!\n\n開催目安: 毎月第2・第4土曜日 11:00~14:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-13",
+      "startTime": "11:00",
+      "endTime": "14:00",
+      "venueName": "前橋市広瀬町2-24-4",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#19",
+      "subSourceUrls": [
+        "https://hirose-manpuku.wsgunma.com/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "3ee4c897-5f83-5b44-ad23-6bbeba2b3e1f",
       "facilityId": "kaigaya_kominkan",
       "dedupKey": "kaigaya_kominkan:2027-02-13:1300:子育て支援サークルにこにこ",
@@ -2624,6 +4585,54 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "0e9e45f1-596a-551d-b6cc-25c4e5e44390",
+      "facilityId": null,
+      "dedupKey": "旧本間酒造店舗兼主屋:2027-02-14:1130:カレー食堂honmaya和み",
+      "title": "カレー食堂HONMAYA和み",
+      "summary": "・子どもから高齢者まで誰でもこられる地域食堂\n\n開催目安: 第2日曜日 11:30~13:30\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-14",
+      "startTime": "11:30",
+      "endTime": "13:30",
+      "venueName": "旧本間酒造店舗兼主屋",
+      "address": "前橋市総社町1500",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子どもから大人まで（どなたでも）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#13",
+      "subSourceUrls": [
+        "https://twitter.com/HONMAYA4"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "eb191fa8-1aec-5044-9a44-3f9067226485",
+      "facilityId": null,
+      "dedupKey": "南橘町第2集会室中央広場となり:2027-02-14:any:南橘こども食堂",
+      "title": "南橘こども食堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月第2・4日曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-14",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "南橘町第2集会室(中央広場となり)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#25",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -2671,6 +4680,31 @@
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "8e0d1b24-d6cf-5412-86f2-41f761360bad",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-02-15:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-15",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
       "isCancelled": false
     },
     {
@@ -2722,6 +4756,29 @@
       "isCancelled": false
     },
     {
+      "id": "84bc3dc3-e28c-509f-9530-13b0d45fd929",
+      "facilityId": null,
+      "dedupKey": "前橋市二之宮町13861:2027-02-16:1600:はぴすまこども応援食堂",
+      "title": "はぴすま×こども応援食堂",
+      "summary": "・バイキングスタイルにて開催\n・テイクアウト可能\n・こども無料 大人300円\n\n開催目安: 毎月第3火曜日 16:00~20:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-16",
+      "startTime": "16:00",
+      "endTime": "20:00",
+      "venueName": "前橋市二之宮町1386-1",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#29",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "20caa1ba-5c6c-5886-9259-a48c909434b1",
       "facilityId": null,
       "dedupKey": "荒砥保育所:2027-02-17:1000:子育てこじかクラブ",
@@ -2768,6 +4825,54 @@
       "isCancelled": false
     },
     {
+      "id": "87eefc32-78ad-5e20-9661-6c5e5d43943a",
+      "facilityId": "kaigaya_kominkan",
+      "dedupKey": "kaigaya_kominkan:2027-02-17:1800:食育サポートおむすび",
+      "title": "食育サポートおむすび",
+      "summary": "・お弁当の配布(5食程度であれば、学習会参加者以外の方にも配布可能)\n\n開催目安: 原則毎月第3水曜日 18:00~21:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-17",
+      "startTime": "18:00",
+      "endTime": "21:00",
+      "venueName": "桂萱公民館",
+      "address": "前橋市上泉町141番地3",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#02",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "e7ac43e1-fd89-59e0-b7c0-2105f88b936d",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-02-17:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-17",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "89feb516-a109-59b3-8190-b83f1c001f6f",
       "facilityId": null,
       "dedupKey": "堀之下町公民館:2027-02-18:1530:子育て堀之下ベース",
@@ -2793,6 +4898,52 @@
       "isCancelled": false
     },
     {
+      "id": "afff1224-4936-5b04-ae4b-a0950e373dcb",
+      "facilityId": null,
+      "dedupKey": "なないろbase:2027-02-18:1600:なないろ堂",
+      "title": "なないろ堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎週木曜日 16:00~19:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-18",
+      "startTime": "16:00",
+      "endTime": "19:00",
+      "venueName": "なないろBase",
+      "address": "前橋市西片貝町4-14-9",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#24",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "98062f2d-841d-55a2-aca5-586bdee69f25",
+      "facilityId": null,
+      "dedupKey": "前橋あそか会赤城野荘:2027-02-18:1630:前橋あそか会こども食堂大きなケヤ",
+      "title": "前橋あそか会こども食堂~大きなケヤキの木の下で~",
+      "summary": "対象:どなたでもOK!\n参加費:こども無料/大人300円\nこども食堂を通じて地域の居場所になれたらいいなと考えます。\n是非お気軽にお立ち寄りください。\n\n開催目安: 毎月第3木曜日 16:30~19:30(事前予約要)\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-18",
+      "startTime": "16:30",
+      "endTime": "19:30",
+      "venueName": "前橋あそか会 赤城野荘",
+      "address": "前橋市江木町1251-1",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子どもから大人まで（どなたでも）",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#21",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "da3121d1-9f71-591c-bc54-9ef72ea93291",
       "facilityId": "daiyon_community",
       "dedupKey": "daiyon_community:2027-02-19:1000:ベビープログラムbpをします",
@@ -2812,6 +4963,103 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/chuokominkan/gyomu/1/47270.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "a3ce284c-3b9e-5330-9dc8-0cb63c677aaf",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-02-19:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-19",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "d0d530ab-dc75-5a63-a7ad-58e700986cbb",
+      "facilityId": null,
+      "dedupKey": "ケービックス株式会社本社ビル:2027-02-20:1130:問屋町こども食堂",
+      "title": "問屋町こども食堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月第3土曜日 11:30~14:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-20",
+      "startTime": "11:30",
+      "endTime": "14:00",
+      "venueName": "ケービックス株式会社 本社ビル",
+      "address": "前橋市問屋町1-10-3",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#08",
+      "subSourceUrls": [
+        "https://www.instagram.com/kbix_sns/",
+        "https://twitter.com/kbix_sns"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "73f26abd-f229-5e52-b78b-1260922c1534",
+      "facilityId": null,
+      "dedupKey": "前橋市高井町1303:2027-02-20:1200:麦わら屋の地域子ども食堂バラティ",
+      "title": "麦わら屋の地域・子ども食堂「バラティエ」",
+      "summary": "・子どもから高齢者まで誰でもこられる地域食堂\n\n開催目安: 毎月第3土曜日 12:00~13:30 下記申し込み先に要予約\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-20",
+      "startTime": "12:00",
+      "endTime": "13:30",
+      "venueName": "前橋市高井町1-30-3",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子どもから大人まで（どなたでも）",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#14",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "7a8abc85-d916-5769-bee7-ae65098bba04",
+      "facilityId": null,
+      "dedupKey": "コミュニティーセンターふらっと:2027-02-21:1200:ふらっとこども食堂",
+      "title": "ふらっとこども食堂",
+      "summary": "地域の方がふらっと遊びに来ることができるこども食堂です。\n\n開催目安: 毎月第3日曜日 12:00~14:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-21",
+      "startTime": "12:00",
+      "endTime": "14:00",
+      "venueName": "コミュニティーセンターふらっと",
+      "address": "前橋市茂木町95-1",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#27",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -2908,6 +5156,31 @@
       "isCancelled": false
     },
     {
+      "id": "a9be40de-adc6-526d-bdc1-a509ecd22048",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-02-22:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-22",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "df92f8f3-5255-55fd-8e12-ea96a94413de",
       "facilityId": "chuo_kominkan",
       "dedupKey": "chuo_kominkan:2027-02-23:1000:子育てゆるいく",
@@ -2953,6 +5226,31 @@
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "6e8c2ee7-17ed-5b0b-b9ad-43f3ed189f1c",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-02-24:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-24",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
       "isCancelled": false
     },
     {
@@ -3029,6 +5327,29 @@
       "isCancelled": false
     },
     {
+      "id": "685495a8-c8d4-5670-8bff-9f8a2b62f643",
+      "facilityId": null,
+      "dedupKey": "なないろbase:2027-02-25:1600:なないろ堂",
+      "title": "なないろ堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎週木曜日 16:00~19:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-25",
+      "startTime": "16:00",
+      "endTime": "19:00",
+      "venueName": "なないろBase",
+      "address": "前橋市西片貝町4-14-9",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#24",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "67daefb4-c7b7-5834-8b10-92884bded856",
       "facilityId": "daiyon_community",
       "dedupKey": "daiyon_community:2027-02-26:1000:ベビープログラムbpをします",
@@ -3098,6 +5419,56 @@
       "isCancelled": false
     },
     {
+      "id": "2e5b0184-bb1e-5838-b05d-259869467ea7",
+      "facilityId": null,
+      "dedupKey": "musicbarmilk:2027-02-26:1700:みるく食堂",
+      "title": "みるく食堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月最終金曜日 17:00~18:00(ホームページに詳細有)\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-26",
+      "startTime": "17:00",
+      "endTime": "18:00",
+      "venueName": "music bar MILK",
+      "address": "前橋市西片貝町5-27-29 西片貝町高橋ビル2階",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#10",
+      "subSourceUrls": [
+        "https://www.milk61.com/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "f52dd3f7-63e0-5a32-aff8-19304bee33f0",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-02-26:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-26",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "247a177c-6530-5f55-a6d1-2b10128c81b9",
       "facilityId": null,
       "dedupKey": "前橋総合卸売市場前橋市東片貝町398番地:2027-02-27:0815:前橋総合卸売市場だんべえ市",
@@ -3118,6 +5489,83 @@
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/noseibu/nosei/oshirase/23339.html",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "a1ec8acf-8adb-5d36-98e7-ef184d0ed9e4",
+      "facilityId": null,
+      "dedupKey": "hanare:2027-02-27:1030:まえばしこども食堂",
+      "title": "まえばしこども食堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月第4土曜日 10:30~15:00(事前予約要)\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-27",
+      "startTime": "10:30",
+      "endTime": "15:00",
+      "venueName": "hanare",
+      "address": "前橋市小坂子町1593-2",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#04",
+      "subSourceUrls": [
+        "https://www.facebook.com/maebashikodomo",
+        "https://www.instagram.com/daredemo_kitchen/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "4e89f4a9-de06-52aa-89fc-9abe4890c146",
+      "facilityId": null,
+      "dedupKey": "ヤクルト平成大橋サービスセンター2fキッズルーム:2027-02-27:1100:ヤクルト子ども食堂genki食堂",
+      "title": "ヤクルト子ども食堂 GENKI★食堂",
+      "summary": "・食育や体験、遊びを通した地域の交流の場となっております。\n\n開催目安: 毎月第4土曜日 11:00~15:00(事前予約制)\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-27",
+      "startTime": "11:00",
+      "endTime": "15:00",
+      "venueName": "ヤクルト平成大橋サービスセンター2F キッズルーム",
+      "address": "前橋市下石倉町27-14",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#12",
+      "subSourceUrls": [
+        "https://www.gunma-yakult.co.jp/genki/#apply",
+        "https://www.instagram.com/yakult.gunma/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "f811ae6a-5daa-5bb9-811c-438a880588aa",
+      "facilityId": null,
+      "dedupKey": "前橋市広瀬町2244:2027-02-27:1100:広瀬まんぷく食堂",
+      "title": "広瀬まんぷく食堂",
+      "summary": "☆クイズなどの楽しいコーナーもあります!\n☆一緒に活動してくれるボランティアさんも募集中です!\n\n開催目安: 毎月第2・第4土曜日 11:00~14:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-27",
+      "startTime": "11:00",
+      "endTime": "14:00",
+      "venueName": "前橋市広瀬町2-24-4",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#19",
+      "subSourceUrls": [
+        "https://hirose-manpuku.wsgunma.com/"
+      ],
       "isCancelled": false
     },
     {
@@ -3144,6 +5592,106 @@
       "isCancelled": false
     },
     {
+      "id": "6ecc63e1-544c-59b1-926f-e3b3372ff350",
+      "facilityId": null,
+      "dedupKey": "前橋キリスト教会:2027-02-27:1700:こども食堂のあ",
+      "title": "こども食堂のあ",
+      "summary": "・月一回の食糧支援(こども食堂)のほか週一回の学習支援も実施\n\n開催目安: 毎月最終土曜日 17:00~18:30\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-27",
+      "startTime": "17:00",
+      "endTime": "18:30",
+      "venueName": "前橋キリスト教会",
+      "address": "前橋市日吉町2-10-10",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#06",
+      "subSourceUrls": [
+        "https://maebashi-fdk.org/top/syokudonoa/",
+        "https://www.instagram.com/kodomoshokudonoa/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "66850bdb-33f2-5a6c-8107-2a4c39ea77a8",
+      "facilityId": "kamikawabuchi_kominkan",
+      "dedupKey": "kamikawabuchi_kominkan:2027-02-28:1130:あつまれ前橋スポット",
+      "title": "あつまれ前橋スポット",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月第4日曜日 11:30~12:15(事前予約要)\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-28",
+      "startTime": "11:30",
+      "endTime": "12:15",
+      "venueName": "上川淵公民館",
+      "address": "前橋市後閑町35番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#03",
+      "subSourceUrls": [
+        "https://www.facebook.com/atsumaremaebashispot",
+        "https://atsumaremaebashisp.wixsite.com/atsumaremaebashispot"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "c43c6c73-dad3-5caf-824a-2fa22b87782b",
+      "facilityId": null,
+      "dedupKey": "南橘町第2集会室中央広場となり:2027-02-28:any:南橘こども食堂",
+      "title": "南橘こども食堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月第2・4日曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-02-28",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "南橘町第2集会室(中央広場となり)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#25",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "a2a7ec3f-4aa0-5736-9cb3-4303189357e5",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-03-01:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-01",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "8584037b-d518-5e10-aafc-689d604487ff",
       "facilityId": "chuo_kominkan",
       "dedupKey": "chuo_kominkan:2027-03-02:1000:子育てゆるいく",
@@ -3166,6 +5714,128 @@
       "subSourceUrls": [
         "https://www.facebook.com/yuruikugunma/"
       ],
+      "isCancelled": false
+    },
+    {
+      "id": "939c39fa-7148-5bc9-bd2f-210a6c214a8c",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-03-03:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-03",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "9f71a509-780c-55ba-8b8b-4114505491a7",
+      "facilityId": null,
+      "dedupKey": "なないろbase:2027-03-04:1600:なないろ堂",
+      "title": "なないろ堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎週木曜日 16:00~19:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-04",
+      "startTime": "16:00",
+      "endTime": "19:00",
+      "venueName": "なないろBase",
+      "address": "前橋市西片貝町4-14-9",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#24",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "881a3d47-2f63-588f-9ca8-770ccfa410bf",
+      "facilityId": null,
+      "dedupKey": "前橋市駒形町6953:2027-03-05:1600:こまがたつくし",
+      "title": "こまがたつくし",
+      "summary": "・お弁当配布と学生ボランティアとの外遊びを中心に実施しています。\n\n開催目安: 毎月第1金曜日 16:00~18:30\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-05",
+      "startTime": "16:00",
+      "endTime": "18:30",
+      "venueName": "前橋市駒形町695-3",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す",
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#05",
+      "subSourceUrls": [
+        "https://komagatatsukushi.wixsite.com/kids"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "69a5e091-1630-5a21-b036-3d68b7323311",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-03-05:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-05",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "fd816026-30bc-56e4-b57d-56bf82032f7a",
+      "facilityId": null,
+      "dedupKey": "地域開放スペース広瀬団地第二県営住宅72a棟:2027-03-06:1030:ふらっとこども食堂ひろせ",
+      "title": "ふらっとこども食堂ひろせ",
+      "summary": "地域の方がふらっと遊びに来ることができるこども食堂です。\n\n開催目安: 毎月第1土曜日 10:30~14:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-06",
+      "startTime": "10:30",
+      "endTime": "14:00",
+      "venueName": "地域開放スペース 広瀬団地第二県営住宅72-A棟",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#28",
+      "subSourceUrls": [],
       "isCancelled": false
     },
     {
@@ -3235,6 +5905,31 @@
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "4256063b-e9eb-5239-8be0-3dcce4d95bce",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-03-08:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-08",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
       "isCancelled": false
     },
     {
@@ -3380,6 +6075,31 @@
       "isCancelled": false
     },
     {
+      "id": "4461038d-cd84-571d-9cf7-250fbba2bc67",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-03-10:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-10",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "362c468c-a5b0-5279-a882-de93e306d7c2",
       "facilityId": "shimokawabuchi_kominkan",
       "dedupKey": "shimokawabuchi_kominkan:2027-03-11:1000:下川淵地区子育て",
@@ -3428,6 +6148,29 @@
       "isCancelled": false
     },
     {
+      "id": "a56da61b-02bb-5f37-afb0-3bdc7fd19435",
+      "facilityId": null,
+      "dedupKey": "なないろbase:2027-03-11:1600:なないろ堂",
+      "title": "なないろ堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎週木曜日 16:00~19:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-11",
+      "startTime": "16:00",
+      "endTime": "19:00",
+      "venueName": "なないろBase",
+      "address": "前橋市西片貝町4-14-9",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#24",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "b57025e8-3979-59a2-93db-ed0ea8bb177a",
       "facilityId": null,
       "dedupKey": "下阿内町公民館:2027-03-12:1530:下阿内町子育て支援の家",
@@ -3451,6 +6194,81 @@
       "isCancelled": false
     },
     {
+      "id": "050ffc62-2fc6-53a9-a1f3-96f8ae014615",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-03-12:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-12",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "7d78b00d-e27e-57c6-8a77-4a4b355e3f3d",
+      "facilityId": null,
+      "dedupKey": "前橋市広瀬町330272a棟1階:2027-03-13:1100:ほぺたん広場",
+      "title": "ほぺたん広場",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月第2土曜日 11:00~13:30\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-13",
+      "startTime": "11:00",
+      "endTime": "13:30",
+      "venueName": "前橋市広瀬町3-30-2 72-A棟 1階",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#07",
+      "subSourceUrls": [
+        "https://www.mae-shakyo.or.jp/kodomo/item/d598c2761011e6e89d5148fc081ab194_1.pdf"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "7430a29f-357a-50b6-8cd5-742ae18e1a13",
+      "facilityId": null,
+      "dedupKey": "前橋市広瀬町2244:2027-03-13:1100:広瀬まんぷく食堂",
+      "title": "広瀬まんぷく食堂",
+      "summary": "☆クイズなどの楽しいコーナーもあります!\n☆一緒に活動してくれるボランティアさんも募集中です!\n\n開催目安: 毎月第2・第4土曜日 11:00~14:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-13",
+      "startTime": "11:00",
+      "endTime": "14:00",
+      "venueName": "前橋市広瀬町2-24-4",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#19",
+      "subSourceUrls": [
+        "https://hirose-manpuku.wsgunma.com/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "780b6b28-bdb1-5f96-affa-6ae0ae16e076",
       "facilityId": "kaigaya_kominkan",
       "dedupKey": "kaigaya_kominkan:2027-03-13:1300:子育て支援サークルにこにこ",
@@ -3470,6 +6288,54 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "3a1a5b45-6a23-5290-9b09-10abadef12e1",
+      "facilityId": null,
+      "dedupKey": "旧本間酒造店舗兼主屋:2027-03-14:1130:カレー食堂honmaya和み",
+      "title": "カレー食堂HONMAYA和み",
+      "summary": "・子どもから高齢者まで誰でもこられる地域食堂\n\n開催目安: 第2日曜日 11:30~13:30\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-14",
+      "startTime": "11:30",
+      "endTime": "13:30",
+      "venueName": "旧本間酒造店舗兼主屋",
+      "address": "前橋市総社町1500",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子どもから大人まで（どなたでも）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#13",
+      "subSourceUrls": [
+        "https://twitter.com/HONMAYA4"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "90440469-27d9-520e-b61c-10c37df9c988",
+      "facilityId": null,
+      "dedupKey": "南橘町第2集会室中央広場となり:2027-03-14:any:南橘こども食堂",
+      "title": "南橘こども食堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月第2・4日曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-14",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "南橘町第2集会室(中央広場となり)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#25",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -3517,6 +6383,31 @@
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "317f380c-67a4-56bf-8508-00c0136ac4bf",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-03-15:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-15",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
       "isCancelled": false
     },
     {
@@ -3568,6 +6459,29 @@
       "isCancelled": false
     },
     {
+      "id": "cc3c170b-a7c3-5aae-b90a-5a9cbe08a171",
+      "facilityId": null,
+      "dedupKey": "前橋市二之宮町13861:2027-03-16:1600:はぴすまこども応援食堂",
+      "title": "はぴすま×こども応援食堂",
+      "summary": "・バイキングスタイルにて開催\n・テイクアウト可能\n・こども無料 大人300円\n\n開催目安: 毎月第3火曜日 16:00~20:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-16",
+      "startTime": "16:00",
+      "endTime": "20:00",
+      "venueName": "前橋市二之宮町1386-1",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#29",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "8b02d7f1-d80f-5149-af8e-d3d6cfb292ab",
       "facilityId": null,
       "dedupKey": "荒砥保育所:2027-03-17:1000:子育てこじかクラブ",
@@ -3614,6 +6528,54 @@
       "isCancelled": false
     },
     {
+      "id": "74b9b97d-3f84-5fe5-94cc-c630bba5e9e4",
+      "facilityId": "kaigaya_kominkan",
+      "dedupKey": "kaigaya_kominkan:2027-03-17:1800:食育サポートおむすび",
+      "title": "食育サポートおむすび",
+      "summary": "・お弁当の配布(5食程度であれば、学習会参加者以外の方にも配布可能)\n\n開催目安: 原則毎月第3水曜日 18:00~21:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-17",
+      "startTime": "18:00",
+      "endTime": "21:00",
+      "venueName": "桂萱公民館",
+      "address": "前橋市上泉町141番地3",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#02",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "6068b595-fdd8-5007-b0d8-f8a0333f9d9e",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-03-17:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-17",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "24c570a5-fc6d-5fba-b4b7-8aff91de3d2e",
       "facilityId": null,
       "dedupKey": "堀之下町公民館:2027-03-18:1530:子育て堀之下ベース",
@@ -3636,6 +6598,149 @@
       "subSourceUrls": [
         "https://horinoshita.com/"
       ],
+      "isCancelled": false
+    },
+    {
+      "id": "47a4c6c7-5b70-5735-9aab-7f8e8f8d6caa",
+      "facilityId": null,
+      "dedupKey": "なないろbase:2027-03-18:1600:なないろ堂",
+      "title": "なないろ堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎週木曜日 16:00~19:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-18",
+      "startTime": "16:00",
+      "endTime": "19:00",
+      "venueName": "なないろBase",
+      "address": "前橋市西片貝町4-14-9",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#24",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "f10f09de-a70a-55a7-880f-efd4c5ba1c64",
+      "facilityId": null,
+      "dedupKey": "前橋あそか会赤城野荘:2027-03-18:1630:前橋あそか会こども食堂大きなケヤ",
+      "title": "前橋あそか会こども食堂~大きなケヤキの木の下で~",
+      "summary": "対象:どなたでもOK!\n参加費:こども無料/大人300円\nこども食堂を通じて地域の居場所になれたらいいなと考えます。\n是非お気軽にお立ち寄りください。\n\n開催目安: 毎月第3木曜日 16:30~19:30(事前予約要)\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-18",
+      "startTime": "16:30",
+      "endTime": "19:30",
+      "venueName": "前橋あそか会 赤城野荘",
+      "address": "前橋市江木町1251-1",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子どもから大人まで（どなたでも）",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#21",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "831e7460-e6ba-59ec-9f55-2e5a27a1883b",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-03-19:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-19",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "30acd433-84ef-5d68-80b0-a16309e7ece8",
+      "facilityId": null,
+      "dedupKey": "ケービックス株式会社本社ビル:2027-03-20:1130:問屋町こども食堂",
+      "title": "問屋町こども食堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月第3土曜日 11:30~14:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-20",
+      "startTime": "11:30",
+      "endTime": "14:00",
+      "venueName": "ケービックス株式会社 本社ビル",
+      "address": "前橋市問屋町1-10-3",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#08",
+      "subSourceUrls": [
+        "https://www.instagram.com/kbix_sns/",
+        "https://twitter.com/kbix_sns"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "f33990c6-83f2-5d76-92c0-91a6580f30cb",
+      "facilityId": null,
+      "dedupKey": "前橋市高井町1303:2027-03-20:1200:麦わら屋の地域子ども食堂バラティ",
+      "title": "麦わら屋の地域・子ども食堂「バラティエ」",
+      "summary": "・子どもから高齢者まで誰でもこられる地域食堂\n\n開催目安: 毎月第3土曜日 12:00~13:30 下記申し込み先に要予約\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-20",
+      "startTime": "12:00",
+      "endTime": "13:30",
+      "venueName": "前橋市高井町1-30-3",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子どもから大人まで（どなたでも）",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#14",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "7f8a0d3f-d18a-5b75-9f43-7b71c3a29682",
+      "facilityId": null,
+      "dedupKey": "コミュニティーセンターふらっと:2027-03-21:1200:ふらっとこども食堂",
+      "title": "ふらっとこども食堂",
+      "summary": "地域の方がふらっと遊びに来ることができるこども食堂です。\n\n開催目安: 毎月第3日曜日 12:00~14:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-21",
+      "startTime": "12:00",
+      "endTime": "14:00",
+      "venueName": "コミュニティーセンターふらっと",
+      "address": "前橋市茂木町95-1",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#27",
+      "subSourceUrls": [],
       "isCancelled": false
     },
     {
@@ -3731,6 +6836,31 @@
       "isCancelled": false
     },
     {
+      "id": "440bd3e0-8cc8-5240-b4c7-a9d0a50b767d",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-03-22:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-22",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "c070559f-7172-503a-a841-96b1922fc2c7",
       "facilityId": "chuo_kominkan",
       "dedupKey": "chuo_kominkan:2027-03-23:1000:子育てゆるいく",
@@ -3776,6 +6906,31 @@
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "bc9d914a-2d30-50d8-a7a3-2c02323cb284",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-03-24:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-24",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
       "isCancelled": false
     },
     {
@@ -3852,6 +7007,29 @@
       "isCancelled": false
     },
     {
+      "id": "7b701f34-e4b4-540e-8c49-6e8f6ab74505",
+      "facilityId": null,
+      "dedupKey": "なないろbase:2027-03-25:1600:なないろ堂",
+      "title": "なないろ堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎週木曜日 16:00~19:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-25",
+      "startTime": "16:00",
+      "endTime": "19:00",
+      "venueName": "なないろBase",
+      "address": "前橋市西片貝町4-14-9",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#24",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "7444ad3f-6336-5dd9-88cc-f2c1502d8d27",
       "facilityId": "kaigaya_kominkan",
       "dedupKey": "kaigaya_kominkan:2027-03-26:1000:子育て萱の芽",
@@ -3898,6 +7076,56 @@
       "isCancelled": false
     },
     {
+      "id": "a55b59d6-e9dd-5dc3-84e6-e81b96fa58a0",
+      "facilityId": null,
+      "dedupKey": "musicbarmilk:2027-03-26:1700:みるく食堂",
+      "title": "みるく食堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月最終金曜日 17:00~18:00(ホームページに詳細有)\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-26",
+      "startTime": "17:00",
+      "endTime": "18:00",
+      "venueName": "music bar MILK",
+      "address": "前橋市西片貝町5-27-29 西片貝町高橋ビル2階",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#10",
+      "subSourceUrls": [
+        "https://www.milk61.com/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "c3b5cef9-cd06-5f65-b974-330bde39ca5d",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-03-26:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-26",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "12a99277-ee2b-5b15-ba65-de50029c8d6a",
       "facilityId": null,
       "dedupKey": "前橋総合卸売市場前橋市東片貝町398番地:2027-03-27:0815:前橋総合卸売市場だんべえ市",
@@ -3918,6 +7146,83 @@
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/noseibu/nosei/oshirase/23339.html",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "1f26d0b8-f885-50f1-bffe-e37a0bc5a957",
+      "facilityId": null,
+      "dedupKey": "hanare:2027-03-27:1030:まえばしこども食堂",
+      "title": "まえばしこども食堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月第4土曜日 10:30~15:00(事前予約要)\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-27",
+      "startTime": "10:30",
+      "endTime": "15:00",
+      "venueName": "hanare",
+      "address": "前橋市小坂子町1593-2",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#04",
+      "subSourceUrls": [
+        "https://www.facebook.com/maebashikodomo",
+        "https://www.instagram.com/daredemo_kitchen/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "033fd084-1717-5ce3-bf04-3d72fbae882c",
+      "facilityId": null,
+      "dedupKey": "ヤクルト平成大橋サービスセンター2fキッズルーム:2027-03-27:1100:ヤクルト子ども食堂genki食堂",
+      "title": "ヤクルト子ども食堂 GENKI★食堂",
+      "summary": "・食育や体験、遊びを通した地域の交流の場となっております。\n\n開催目安: 毎月第4土曜日 11:00~15:00(事前予約制)\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-27",
+      "startTime": "11:00",
+      "endTime": "15:00",
+      "venueName": "ヤクルト平成大橋サービスセンター2F キッズルーム",
+      "address": "前橋市下石倉町27-14",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#12",
+      "subSourceUrls": [
+        "https://www.gunma-yakult.co.jp/genki/#apply",
+        "https://www.instagram.com/yakult.gunma/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "19d084a5-41c1-5c09-a234-11c5c8f943e0",
+      "facilityId": null,
+      "dedupKey": "前橋市広瀬町2244:2027-03-27:1100:広瀬まんぷく食堂",
+      "title": "広瀬まんぷく食堂",
+      "summary": "☆クイズなどの楽しいコーナーもあります!\n☆一緒に活動してくれるボランティアさんも募集中です!\n\n開催目安: 毎月第2・第4土曜日 11:00~14:00\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-27",
+      "startTime": "11:00",
+      "endTime": "14:00",
+      "venueName": "前橋市広瀬町2-24-4",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#19",
+      "subSourceUrls": [
+        "https://hirose-manpuku.wsgunma.com/"
+      ],
       "isCancelled": false
     },
     {
@@ -3944,6 +7249,106 @@
       "isCancelled": false
     },
     {
+      "id": "171207c6-e530-5c9f-b204-2f6f0668adbb",
+      "facilityId": null,
+      "dedupKey": "前橋キリスト教会:2027-03-27:1700:こども食堂のあ",
+      "title": "こども食堂のあ",
+      "summary": "・月一回の食糧支援(こども食堂)のほか週一回の学習支援も実施\n\n開催目安: 毎月最終土曜日 17:00~18:30\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-27",
+      "startTime": "17:00",
+      "endTime": "18:30",
+      "venueName": "前橋キリスト教会",
+      "address": "前橋市日吉町2-10-10",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#06",
+      "subSourceUrls": [
+        "https://maebashi-fdk.org/top/syokudonoa/",
+        "https://www.instagram.com/kodomoshokudonoa/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "af6806ce-1715-56f9-9764-fa9cca8db7e8",
+      "facilityId": "kamikawabuchi_kominkan",
+      "dedupKey": "kamikawabuchi_kominkan:2027-03-28:1130:あつまれ前橋スポット",
+      "title": "あつまれ前橋スポット",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月第4日曜日 11:30~12:15(事前予約要)\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-28",
+      "startTime": "11:30",
+      "endTime": "12:15",
+      "venueName": "上川淵公民館",
+      "address": "前橋市後閑町35番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#03",
+      "subSourceUrls": [
+        "https://www.facebook.com/atsumaremaebashispot",
+        "https://atsumaremaebashisp.wixsite.com/atsumaremaebashispot"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "45a9be1e-2e33-5ef0-bbc7-5d9ee3d39cef",
+      "facilityId": null,
+      "dedupKey": "南橘町第2集会室中央広場となり:2027-03-28:any:南橘こども食堂",
+      "title": "南橘こども食堂",
+      "summary": "地域で活動するこども食堂です。\n\n開催目安: 毎月第2・4日曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-28",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "南橘町第2集会室(中央広場となり)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#25",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "e09820d7-184c-52f0-819b-522f0501644b",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-03-29:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-29",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "2eb45eca-c730-5e37-bea9-bfa2e1081efa",
       "facilityId": "chuo_kominkan",
       "dedupKey": "chuo_kominkan:2027-03-30:1000:子育てゆるいく",
@@ -3965,6 +7370,31 @@
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [
         "https://www.facebook.com/yuruikugunma/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "aadd2f8a-3fff-52ea-825b-35db0a181677",
+      "facilityId": null,
+      "dedupKey": "前橋市堀越町933:2027-03-31:any:子ども食堂soar",
+      "title": "子ども食堂SOAR",
+      "summary": "・子ども食堂(18歳まで無料)\n・子どもや地域の方の居場所作り\n\n開催目安: 毎週月、水、金曜日\n※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。",
+      "eventDate": "2027-03-31",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市堀越町933",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳〜18歳（子どもと地域の方）",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#01",
+      "subSourceUrls": [
+        "https://www.instagram.com/kodomosyokudou.soar/"
       ],
       "isCancelled": false
     }
