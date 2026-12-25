@@ -58,6 +58,8 @@ def serialize_event_for_app(event: NormalizedEvent) -> dict:
 def infer_collector_names_for_serialized_event(ev: dict) -> tuple[str, ...]:
     """シリアライズ済みイベントの primarySourceUrl から元コレクター候補（優先順）を推定する"""
     url = str(ev.get("primarySourceUrl") or "").lower()
+    if "mae-shakyo.or.jp/kodomo/kodomo-shokudou/" in url:
+        return ("shakyo_kodomo_shokudo",)
     if "mae-shakyo.or.jp" in url:
         return ("shakyo_kosodate_salon_pdf",)
     if "kosodate-hiroba.jp" in url:

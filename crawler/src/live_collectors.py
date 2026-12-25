@@ -39,6 +39,7 @@ CITY_KOSODATE_UPDATES_JSON_URL = "https://www.city.maebashi.gunma.jp/kosodate_ky
 KOSODATE_HIROBA_FEED_URL = "https://kosodate-hiroba.jp/events/feed/"
 KOSODATE_HIROBA_NEWS_FEED_URL = "https://kosodate-hiroba.jp/feed/"
 SHAKYO_KOSODATE_SALON_PAGE_URL = "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html"
+SHAKYO_KODOMO_SHOKUDO_PAGE_URL = "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html"
 IGOO_FULLCAL_BASE_URL = "https://www.igoo.info/wp/wp-admin/admin-ajax.php"
 
 # 前橋市「子育て・教育」更新一覧のうち、すでに終了した開催報告・アーカイブ記事を除外するキーワード
@@ -2327,6 +2328,359 @@ def collect_shakyo_kosodate_salon_pdf(
     return records
 
 
+@dataclass
+class ShakyoKodomoShokudoEntry:
+    anchor: str
+    name: str
+    schedule_text: str
+    location_text: str
+    activity_text: str
+    external_urls: list[str] = field(default_factory=list)
+
+
+_SHAKYO_SHOKUDO_TRACKING_PARAMS: frozenset[str] = frozenset({
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_content",
+    "utm_term",
+    "fbclid",
+    "igshid",
+    "igsh",
+    "stkn",
+    "ref_src",
+    "hl",
+    "oat_content",
+})
+
+
+def _clean_shokudo_external_url(raw_href: str) -> Optional[str]:
+    """こども食堂ページ内の主催者リンク・案内PDFリンクを正規化し、トラッキングパラメータやサイト内ナビを除外する"""
+    href = unescape(raw_href or "").strip()
+    if not href or href.startswith("#") or href.lower().startswith(("mailto:", "tel:", "javascript:")):
+        return None
+
+    full = urllib.parse.urljoin(SHAKYO_KODOMO_SHOKUDO_PAGE_URL, href)
+    parsed = urllib.parse.urlsplit(full)
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        return None
+
+    host = parsed.netloc.lower()
+    path_lower = parsed.path.lower()
+    # 社協サイト内の一般ナビリンク（PDFチラシ以外）は関連リンクから除外
+    if "mae-shakyo.or.jp" in host and not path_lower.endswith(".pdf"):
+        return None
+
+    # トラッキング系クエリパラメータを除去
+    if parsed.query:
+        kept_params = [
+            (k, v)
+            for k, v in urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+            if k.lower() not in _SHAKYO_SHOKUDO_TRACKING_PARAMS
+        ]
+        new_query = urllib.parse.urlencode(kept_params)
+    else:
+        new_query = ""
+
+    return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, parsed.path, new_query, parsed.fragment))
+
+
+def parse_shakyo_kodomo_shokudo_html(html_text: str) -> list[ShakyoKodomoShokudoEntry]:
+    """
+    前橋市社会福祉協議会「こどもの居場所一覧（こども食堂）」HTML を解析し、各団体の構造化エントリを返す。
+    ※PII保護のため「申込・連絡先」「お問合せ先」の本文（個人名・電話番号・メールアドレス）は抽出しない。
+    """
+    # フッター・サイドバーを切り落とす
+    body = re.split(r"<!--\s*/#main\s*-->|<footer\b|<aside\b|<div[^>]+id=[\"'](?:sub|side|footer)[\"']", html_text, maxsplit=1, flags=re.I)[0]
+    parts = re.split(r"(?=<h2\b)", body, flags=re.I)
+
+    entries: list[ShakyoKodomoShokudoEntry] = []
+    for sec in parts[1:]:
+        m_h2 = re.match(r"<h2[^>]*>(.*?)</h2>", sec, flags=re.S | re.I)
+        if not m_h2:
+            continue
+        title = " ".join(re.sub(r"<[^>]+>", "", unescape(m_h2.group(1))).split())
+        if not title or title in ("こどもの居場所一覧", "メニュー", "子どものこと"):
+            continue
+        m_id = re.search(r'\bid=["\']([^"\']+)["\']', m_h2.group(0), flags=re.I)
+        anchor = m_id.group(1).strip() if m_id else ""
+
+        rest = sec[m_h2.end():]
+        subs = re.split(r"(?=<h3\b)", rest, flags=re.I)
+        schedule_text = ""
+        location_text = ""
+        activity_text = ""
+        external_urls: list[str] = []
+
+        for sub in subs[1:]:
+            m_h3 = re.match(r"<h3[^>]*>(.*?)</h3>(.*)", sub, flags=re.S | re.I)
+            if not m_h3:
+                continue
+            heading = " ".join(re.sub(r"<[^>]+>", "", unescape(m_h3.group(1))).split())
+            sub_html = m_h3.group(2)
+
+            # 公開リンク（主催者SNS・HP・チラシPDF）はセクション内 <a> から収集
+            for raw_href in re.findall(r'<a[^>]+href=["\']([^"\']+)["\']', sub_html, flags=re.I):
+                cleaned_url = _clean_shokudo_external_url(raw_href)
+                if cleaned_url and cleaned_url not in external_urls:
+                    external_urls.append(cleaned_url)
+
+            # PIIを含む「申込・連絡先」「お問合せ先」の本文テキストは絶対に読み込まない
+            if any(k in heading for k in ("連絡先", "問合せ", "問い合せ", "申込")):
+                continue
+
+            v = re.sub(r"<br\s*/?>", "\n", sub_html, flags=re.I)
+            v = re.sub(r"</(?:p|div|li|tr)>", "\n", v, flags=re.I)
+            v = re.sub(r"<[^>]+>", "", unescape(v))
+            lines = [
+                " ".join(line.split())
+                for line in v.splitlines()
+                if line.strip() and "ページの先頭へ" not in line
+            ]
+            clean_val = "\n".join(lines).strip()
+
+            if "開催日" in heading or "日時" in heading:
+                schedule_text = clean_val
+            elif "場所" in heading or "会場" in heading:
+                location_text = clean_val
+            elif "活動内容" in heading or "内容" in heading:
+                activity_text = clean_val
+
+        if not schedule_text and not location_text:
+            continue
+
+        entries.append(
+            ShakyoKodomoShokudoEntry(
+                anchor=anchor,
+                name=title,
+                schedule_text=schedule_text,
+                location_text=location_text,
+                activity_text=activity_text,
+                external_urls=external_urls,
+            )
+        )
+
+    return entries
+
+
+def _parse_shokudo_venue_and_address(location_text: str) -> tuple[str, Optional[str], Optional[str]]:
+    """
+    こども食堂の「場所」テキストから (venue_name, address, facility_hint_id) を抽出する。
+    住所のみ記載されている場合は venue_name=住所, address=None とし、詳細表示での重複を避ける。
+    """
+    raw_lines = [
+        unicodedata.normalize("NFKC", line).strip()
+        for line in location_text.splitlines()
+        if line.strip() and not line.strip().startswith("※")
+    ]
+    cleaned_lines: list[str] = []
+    for line in raw_lines:
+        line = re.sub(r"〒\s*\d{3}[-－]\d{4}\s*", "", line)
+        line = re.sub(r"^群馬県\s*", "", line)
+        line = line.strip()
+        if line:
+            cleaned_lines.append(line)
+
+    joined = " ".join(cleaned_lines).strip()
+    if not joined:
+        return "前橋市内", None, None
+
+    venue_name = ""
+    address: Optional[str] = None
+
+    # パターン1: 「前橋市〇〇町1-2-3（施設名）」
+    m_addr_paren = re.match(r"^(前橋市[^\s（(]+(?:\s+[^\s（(]+)?)\s*[（(]([^）)]+)[）)]$", joined)
+    if m_addr_paren:
+        address = m_addr_paren.group(1).strip()
+        venue_name = m_addr_paren.group(2).strip()
+    else:
+        # パターン2: 「施設名（前橋市〇〇町1-2-3）」
+        m_venue_paren = re.match(r"^(.+?)\s*[（(](前橋市[^）)]+)[）)]$", joined)
+        if m_venue_paren:
+            venue_name = m_venue_paren.group(1).strip()
+            address = m_venue_paren.group(2).strip()
+        elif len(cleaned_lines) >= 2 and cleaned_lines[1].startswith("前橋市"):
+            # パターン3: 1行目が施設名、2行目が前橋市住所
+            venue_name = cleaned_lines[0].strip()
+            address = cleaned_lines[1].strip()
+        else:
+            # パターン4: 「前橋市日吉町2-10-10 前橋キリスト教会」のように住所の後に施設名
+            m_addr_then_venue = re.match(r"^(前橋市\S+町\d[\d\-－]*)\s+(.+)$", joined)
+            if m_addr_then_venue and not re.match(r"^(?:\d+[-－]?[A-Z]?棟|\d+階|\d+F)", m_addr_then_venue.group(2)):
+                address = m_addr_then_venue.group(1).strip()
+                venue_name = m_addr_then_venue.group(2).strip()
+            else:
+                # 住所のみ、または施設名のみ
+                venue_name = joined
+                address = None
+
+    facility = resolve_facility(venue_name)
+    if facility is not None:
+        return (
+            facility.official_name,
+            facility.address or address,
+            facility.id,
+        )
+    return venue_name, address, None
+
+
+def _infer_shokudo_reservation(schedule_text: str, activity_text: str) -> Optional[bool]:
+    combined = unicodedata.normalize("NFKC", f"{schedule_text}\n{activity_text}")
+    if any(k in combined for k in ("予約なしでも", "ご予約なし", "予約不要", "申込不要")):
+        return False
+    if any(k in combined for k in ("要予約", "事前予約", "予約制", "要事前予約")):
+        return True
+    return None
+
+
+def _infer_shokudo_target_age(activity_text: str) -> str:
+    norm = unicodedata.normalize("NFKC", activity_text)
+    if "18歳まで" in norm:
+        return "0歳〜18歳（子どもと地域の方）"
+    if any(k in norm for k in ("子どもから高齢者まで", "どなたでも", "誰でも")):
+        return "子どもから大人まで（どなたでも）"
+    return ""
+
+
+def _clean_shokudo_activity_lines(activity_text: str, entry_name: str) -> list[str]:
+    """活動内容テキストから PII とリンク案内のみの行（Instagram↓ 等）を取り除いて整形する"""
+    scrubbed = _scrub_pii(activity_text)
+    cleaned: list[str] = []
+    link_only_pattern = re.compile(
+        r"^[・\-☆※↓↑\s]*(?:"
+        r".*[（(](?:Instagram|Facebook|Twitter|X|HP|ホームページ|YouTube|公式LINE)[）)]"
+        r"|.*(?:Instagram|Facebook|Twitter|ホームページ|HP|公式LINE|YouTube)[：:↓↑\s]*"
+        r"|(?:↓|↑)?.*(?:チラシをご覧ください|ご確認ください|周知|ご覧いただけます|チェックしてみてください)"
+        r")[!！。↓↑\s]*$",
+        flags=re.I,
+    )
+    norm_entry = re.sub(r"[\s　]+", "", entry_name)
+    for raw_line in scrubbed.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        if re.sub(r"[\s　]+", "", line) == norm_entry:
+            continue
+        if link_only_pattern.match(line):
+            continue
+        cleaned.append(line)
+    return cleaned
+
+
+def _is_fixed_shokudo_schedule(schedule_text: str) -> bool:
+    """不定期・曖昧スケジュールを除外し、カレンダー日へ安全に展開できる定期ルールのみ許可する"""
+    norm = unicodedata.normalize("NFKC", schedule_text)
+    if not norm:
+        return False
+    # 1行目（メイン開催ルール）を基準に判定
+    first_line = norm.splitlines()[0].strip()
+    ambiguous_markers = ("不定期", "または", "もしくは", "程度", "次回開催日", "開催されました")
+    if any(m in first_line for m in ambiguous_markers):
+        return False
+    # 「毎月1回 11:00〜14:00」のように曜日・第N・日付の指定がない場合は除外
+    if not any(k in first_line for k in ("曜日", "曜", "毎週", "第", "最終")) and not re.search(r"毎月\s*\d{1,2}\s*日", first_line):
+        return False
+    # 「毎月1回 日曜日」のように第何週か不明なルールを除外
+    if re.search(r"毎月\s*1\s*回", first_line) and "第" not in first_line and "最終" not in first_line:
+        return False
+    return True
+
+
+def collect_shakyo_kodomo_shokudo(
+    window_start: date,
+    window_end: date,
+) -> list[RawEventRecord]:
+    """
+    前橋市HPからリンクされる「こどもの居場所一覧（こども食堂）」HTML を取得し、
+    定期開催ルールが明確なこども食堂を [window_start, window_end] 内のイベントとして展開する。
+    """
+    html_text = _http_get_text(SHAKYO_KODOMO_SHOKUDO_PAGE_URL)
+    entries = parse_shakyo_kodomo_shokudo_html(html_text)
+    if not entries:
+        raise ValueError("No kodomo shokudo entries parsed from Shakyo HTML")
+
+    target_months: list[tuple[int, int]] = []
+    cur_y, cur_m = window_start.year, window_start.month
+    while (cur_y, cur_m) <= (window_end.year, window_end.month):
+        target_months.append((cur_y, cur_m))
+        cur_y, cur_m = _shift_year_month(cur_y, cur_m, 1)
+
+    records: list[RawEventRecord] = []
+    for entry in entries:
+        if not _is_fixed_shokudo_schedule(entry.schedule_text):
+            continue
+
+        # 1行目（定期開催ルール本体）のみを使って展開し、2行目以降の特記事項（年1回8月調理実習等）の誤展開を防ぐ
+        primary_rule_line = re.sub(r"\s+([）)])", r"\1", entry.schedule_text.splitlines()[0].strip())
+        expanded: list[tuple[date, Optional[str], Optional[str]]] = []
+        seen_dates: set[date] = set()
+        for y, m in target_months:
+            for ev_date, st, et in expand_schedule_rule(primary_rule_line, y, m):
+                if not (window_start <= ev_date <= window_end):
+                    continue
+                # 年末年始（12/29〜1/3）は休止の可能性が高いため展開しない
+                if (ev_date.month == 12 and ev_date.day >= 29) or (ev_date.month == 1 and ev_date.day <= 3):
+                    continue
+                if ev_date in seen_dates:
+                    continue
+                seen_dates.add(ev_date)
+                expanded.append((ev_date, st, et))
+
+        if not expanded:
+            continue
+
+        venue_name, address, facility_hint_id = _parse_shokudo_venue_and_address(entry.location_text)
+        facility = resolve_facility(venue_name)
+        requires_reservation = _infer_shokudo_reservation(entry.schedule_text, entry.activity_text)
+        target_age = _infer_shokudo_target_age(entry.activity_text)
+
+        source_url = (
+            f"{SHAKYO_KODOMO_SHOKUDO_PAGE_URL}#{entry.anchor}"
+            if entry.anchor
+            else SHAKYO_KODOMO_SHOKUDO_PAGE_URL
+        )
+        sub_links = _build_related_links(
+            primary_url=source_url,
+            facility=facility,
+            extra_related_urls=entry.external_urls,
+        )
+
+        activity_lines = _clean_shokudo_activity_lines(entry.activity_text, entry.name)
+        summary_lines: list[str] = []
+        if activity_lines:
+            summary_lines.extend(activity_lines)
+        else:
+            summary_lines.append("地域で活動するこども食堂です。")
+        summary_lines.append("")
+        summary_lines.append(f"開催目安: {primary_rule_line}")
+        summary_lines.append(
+            "※定期開催予定のため、祝日・年末年始・都合等により変更または休止となる場合があります。最新の開催状況や申込方法は主催者のSNS・公式サイト等でご確認ください。"
+        )
+        description = "\n".join(summary_lines)
+
+        for ev_date, st, et in expanded:
+            records.append(
+                RawEventRecord(
+                    source_type=SourceType.MAEBASHI_SHAKYO,
+                    source_url=source_url,
+                    raw_title=entry.name,
+                    event_date=ev_date,
+                    raw_venue_name=venue_name,
+                    raw_start_time=st,
+                    raw_end_time=et,
+                    raw_description=description,
+                    raw_target_age=target_age,
+                    raw_categories=["こども食堂"],
+                    requires_reservation=requires_reservation,
+                    address=address,
+                    facility_hint_id=facility_hint_id,
+                    sub_source_urls=list(sub_links),
+                )
+            )
+
+    return records
+
+
 def _shift_year_month(year: int, month: int, delta_months: int) -> tuple[int, int]:
     total_months = year * 12 + (month - 1) + delta_months
     shifted_year, zero_based_month = divmod(total_months, 12)
@@ -2390,6 +2744,7 @@ def collect_all_live_events(
     other_collectors = (
         ("kosodate_hiroba", collect_kosodate_hiroba_rss),
         ("shakyo_kosodate_salon_pdf", collect_shakyo_kosodate_salon_pdf),
+        ("shakyo_kodomo_shokudo", collect_shakyo_kodomo_shokudo),
         ("igoo", collect_igoo_fullcal_json),
     )
 

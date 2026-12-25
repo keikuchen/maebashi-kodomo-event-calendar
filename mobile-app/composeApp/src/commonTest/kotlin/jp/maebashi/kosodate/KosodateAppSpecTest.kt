@@ -1094,6 +1094,21 @@ class KosodateAppSpecTest {
         assertEquals("Instagramアカウント", salonLinks[0].label)
         assertEquals("前橋市社会福祉協議会ページ", salonLinks[1].label)
 
+        // こども食堂の X / 公式LINE / 案内チラシPDF も適切なラベルになること
+        val shokudoLinks = buildEventExternalLinks(
+            primarySourceUrl = "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#08",
+            subSourceUrls = listOf(
+                "https://twitter.com/kbix_sns",
+                "https://line.me/R/ti/p/@example",
+                "https://www.mae-shakyo.or.jp/kodomo/item/sample.pdf",
+            ),
+        )
+        assertEquals(4, shokudoLinks.size)
+        assertEquals("X（旧Twitter）", shokudoLinks[0].label)
+        assertEquals("公式LINE", shokudoLinks[1].label)
+        assertEquals("案内チラシ（PDF）", shokudoLinks[2].label)
+        assertEquals("前橋市社会福祉協議会ページ", shokudoLinks[3].label)
+
         // ウェブ検索クエリは「前橋」・会場名を重複なく補完し、UTF-8 パーセントエンコードされた Google 検索 URL を返す
         val salonEvent = ChildEvent(
             id = "evt_salon",

@@ -142,6 +142,11 @@ _TAG_KEYWORDS: dict[EventTag, tuple[str, ...]] = {
     ),
     EventTag.TALK: (
         "子育てサロン",
+        "こども食堂",
+        "子ども食堂",
+        "地域食堂",
+        "コミュニティ食堂",
+        "居場所",
         "おしゃべり会",
         "おしゃべりサロン",
         "おしゃべり",
@@ -206,6 +211,7 @@ _RAW_CATEGORY_MAPPING: dict[str, EventTag] = {
     "相談": EventTag.TALK,
     "交流": EventTag.TALK,
     "サロン": EventTag.TALK,
+    "こども食堂": EventTag.TALK,
 }
 
 # 同点時の優先順序

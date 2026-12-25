@@ -1253,5 +1253,124 @@ class TestPartialFailureEventPreservation(unittest.TestCase):
         self.assertEqual(mock_sleep_403.call_count, 0)
 
 
+class TestShakyoKodomoShokudoCollector(unittest.TestCase):
+    """社協「こどもの居場所一覧（こども食堂）」HTML からの定期開催展開・PII除外・リンク抽出検証"""
+
+    def test_collect_shakyo_kodomo_shokudo_expands_fixed_skips_ambiguous_and_scrubs_pii(self) -> None:
+        from src.live_collectors import collect_shakyo_kodomo_shokudo, parse_shakyo_kodomo_shokudo_html
+        from src.export_events import infer_collector_names_for_serialized_event
+
+        sample_html = """
+        <div id="main">
+          <h2 id="01">子ども食堂SOAR</h2>
+          <h3>開催日</h3>
+          <p>毎週月、水、金曜日<br>変更がある場合はInstagramでお知らせします。</p>
+          <h3>場所</h3>
+          <p>前橋市堀越町933</p>
+          <h3>活動内容</h3>
+          <p>・子ども食堂（18歳まで無料）<br>・子どもや地域の方の居場所作り</p>
+          <h3>申込・連絡先</h3>
+          <p>代表 山田太郎 電話：090-1234-5678 メール：secret@example.com<br>
+             <a href="https://www.instagram.com/kodomosyokudou.soar?stkn=abc&amp;utm_source=qr">Instagram</a></p>
+
+          <h2 id="05">こまがたつくし</h2>
+          <h3>開催日</h3>
+          <p>毎月第１金曜日 16:00~18:30</p>
+          <h3>場所</h3>
+          <p>前橋市駒形町695-3</p>
+          <h3>活動内容</h3>
+          <p>・お弁当配布と学生ボランティアとの外遊びを中心に実施しています。<br>
+             ・<a href="https://komagatatsukushi.wixsite.com/kids?fbclid=xyz">こまがたつくし（ホームページ）</a></p>
+          <h3>申込・連絡先</h3>
+          <p>代表 佐藤花子 電話：027-200-0000</p>
+
+          <h2 id="06">こども食堂のあ</h2>
+          <h3>開催日</h3>
+          <p>毎月最終土曜日 17:00~18:30（事前予約要）</p>
+          <h3>場所</h3>
+          <p>前橋市日吉町2-10-10 前橋キリスト教会</p>
+          <h3>活動内容</h3>
+          <p>・月一回の食糧支援<br>
+             <a href="https://maebashi-fdk.org/top/syokudonoa/">HP</a>
+             <a href="https://www.instagram.com/kodomoshokudonoa/?utm_source=qr">Instagram</a></p>
+
+          <h2 id="11">ユニバーサルカフェはーと</h2>
+          <h3>開催日</h3>
+          <p>毎月１回（第１または第２日曜日）10:00~13:30（要事前予約）</p>
+          <h3>場所</h3>
+          <p>前橋市鼻毛石町1991-49</p>
+          <h3>活動内容</h3>
+          <p>・月1回のこども食堂</p>
+
+          <h2 id="20">おおごカフェ</h2>
+          <h3>開催日</h3>
+          <p>☆次回開催日：<br>☆第1回は2024年6月17日に開催されました！</p>
+          <h3>場所</h3>
+          <p>大胡公民館（前橋市河原浜町480）</p>
+          <h3>活動内容</h3>
+          <p>・どなたでも参加可能です</p>
+
+          <h2 id="27">ふらっとこども食堂</h2>
+          <h3>開催日</h3>
+          <p>毎月第3日曜日 12：00～14：00<br>※予約なしでも参加可能です。</p>
+          <h3>場所</h3>
+          <p>コミュニティーセンターふらっと<br>〒371-0232 群馬県前橋市茂木町95-1</p>
+          <h3>活動内容</h3>
+          <p>地域の方がふらっと遊びに来ることができるこども食堂です。<br>↓詳しくはチラシをご覧ください！↓</p>
+          <h3>お問合せ先</h3>
+          <p>担当：鈴木 090-9999-8888 <a href="/kodomo/">サイト内ナビ</a></p>
+        </div>
+        """
+
+        entries = parse_shakyo_kodomo_shokudo_html(sample_html)
+        self.assertEqual(len(entries), 6)
+
+        with patch("src.live_collectors._http_get_text", return_value=sample_html):
+            records = collect_shakyo_kodomo_shokudo(date(2027, 1, 1), date(2027, 2, 28))
+
+        titles = {r.raw_title for r in records}
+        # 定期ルールが明確な4団体のみ展開され、曖昧・不定期（#11, #20）は除外されること
+        self.assertEqual(titles, {"子ども食堂SOAR", "こまがたつくし", "こども食堂のあ", "ふらっとこども食堂"})
+
+        # #05 こまがたつくし（毎月第1金曜日）: 2027-01-01 は年末年始ガードでスキップされ、2027-02-05 のみ展開
+        tsukushi = [r for r in records if r.raw_title == "こまがたつくし"]
+        self.assertEqual([r.event_date for r in tsukushi], [date(2027, 2, 5)])
+        self.assertEqual(tsukushi[0].sub_source_urls, ["https://komagatatsukushi.wixsite.com/kids"])
+
+        # #06 こども食堂のあ（毎月最終土曜日）: 1/30, 2/27、予約要、会場・住所分離、トラッキング除去
+        noa = [r for r in records if r.raw_title == "こども食堂のあ"]
+        self.assertEqual([r.event_date for r in noa], [date(2027, 1, 30), date(2027, 2, 27)])
+        self.assertEqual(noa[0].raw_venue_name, "前橋キリスト教会")
+        self.assertEqual(noa[0].address, "前橋市日吉町2-10-10")
+        self.assertTrue(noa[0].requires_reservation)
+        self.assertEqual(
+            noa[0].sub_source_urls,
+            ["https://maebashi-fdk.org/top/syokudonoa/", "https://www.instagram.com/kodomoshokudonoa/"],
+        )
+        self.assertEqual(
+            noa[0].source_url,
+            "https://www.mae-shakyo.or.jp/kodomo/kodomo-shokudou/post.html#06",
+        )
+        self.assertEqual(
+            infer_collector_names_for_serialized_event({"primarySourceUrl": noa[0].source_url}),
+            ("shakyo_kodomo_shokudo",),
+        )
+
+        # #27 ふらっとこども食堂: 予約不要、郵便番号・県名除去、不要なチラシ案内行除去、サイト内ナビURL除外
+        flat = [r for r in records if r.raw_title == "ふらっとこども食堂"]
+        self.assertEqual([r.event_date for r in flat], [date(2027, 1, 17), date(2027, 2, 21)])
+        self.assertFalse(flat[0].requires_reservation)
+        self.assertEqual(flat[0].raw_venue_name, "コミュニティーセンターふらっと")
+        self.assertEqual(flat[0].address, "前橋市茂木町95-1")
+        self.assertEqual(flat[0].sub_source_urls, [])
+        self.assertNotIn("チラシをご覧ください", flat[0].raw_description)
+
+        # PII（個人名・電話・メール）が全レコードに一切混入しないこと
+        for r in records:
+            blob = f"{r.raw_title} {r.raw_venue_name} {r.address or ''} {r.raw_description}"
+            for pii in ("山田太郎", "佐藤花子", "鈴木", "090-", "027-", "secret@example.com"):
+                self.assertNotIn(pii, blob)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
