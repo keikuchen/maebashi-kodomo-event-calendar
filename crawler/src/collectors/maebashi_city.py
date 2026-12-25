@@ -16,7 +16,7 @@ import urllib.parse
 
 from ..facilities import resolve_facility
 from ..models import RawEventRecord, SourceType
-from ..scrapers.shakyo_scraper import extract_time_range
+from ..normalizers.schedule_parser import extract_time_range
 from .common import (
     NON_EVENT_TITLES,
     _build_related_links,
