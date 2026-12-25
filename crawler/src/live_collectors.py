@@ -274,12 +274,24 @@ def extract_instagram_urls_from_html(html_fragment: str) -> list[str]:
     return found
 
 
+# 前橋市社会福祉協議会『子育てサロン一覧表』掲載サロンの公式確認済み関連リンク
+# （サロン名正規化キー -> 関連URLタプル。今後アカウント・公式サイトが見つかり次第追記可能）
+SHAKYO_SALON_RELATED_LINKS: dict[str, tuple[str, ...]] = {
+    "下川淵地区子育てサロン": ("https://www.instagram.com/simokawafuchi_kosodatesalon/",),
+    "まちなか子育てサロン": ("https://www.instagram.com/omotyahakuroda/",),
+    "子育てサロン ゆるいく": ("https://www.facebook.com/yuruikugunma/",),
+    "サマンサ": ("https://www.npo-ccm.org/",),
+    "堀之下ベース": ("https://horinoshita.com/",),
+}
+
+
 def _build_related_links(
     primary_url: str,
     extracted_instagram_urls: Optional[list[str]] = None,
     facility: Optional[Facility] = None,
+    extra_related_urls: Optional[list[str]] = None,
 ) -> list[str]:
-    """HTML抽出の主催者Instagramリンク＋施設マスターの公式Instagramを統合して関連リンク一覧を返す"""
+    """HTML抽出の主催者Instagramリンク＋個別確認済み関連URL＋施設マスターの公式Instagramを統合して返す"""
     links: list[str] = []
     seen_lower: set[str] = {primary_url.lower()} if primary_url else set()
 
@@ -289,7 +301,18 @@ def _build_related_links(
             seen_lower.add(norm.lower())
             links.append(norm)
 
-    if not links and facility and facility.instagram_username:
+    for u in extra_related_urls or []:
+        cleaned = (u or "").strip()
+        if not cleaned.startswith(("http://", "https://")):
+            continue
+        if "instagram.com" in cleaned.lower():
+            cleaned = _normalize_instagram_url(cleaned) or ""
+        if cleaned and cleaned.lower() not in seen_lower:
+            seen_lower.add(cleaned.lower())
+            links.append(cleaned)
+
+    has_instagram = any("instagram.com" in u.lower() for u in links)
+    if not has_instagram and facility and facility.instagram_username:
         fac_url = _normalize_instagram_url(f"https://www.instagram.com/{facility.instagram_username}/")
         if fac_url and fac_url.lower() not in seen_lower:
             seen_lower.add(fac_url.lower())
@@ -2237,7 +2260,7 @@ def collect_shakyo_kosodate_salon_pdf(
         if row.organizer:
             summary_lines.append(f"主体: {_scrub_pii(row.organizer)}")
         summary_lines.append(
-            "※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。お出かけ前に前橋市社会福祉協議会ページをご確認ください。"
+            "※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。"
         )
         description = "\n".join(summary_lines)
 
@@ -2245,9 +2268,11 @@ def collect_shakyo_kosodate_salon_pdf(
         if row.area:
             categories.append(f"{row.area}地区")
 
+        salon_extra_urls = list(SHAKYO_SALON_RELATED_LINKS.get(row.salon_name.strip(), ()))
         sub_links = _build_related_links(
             primary_url=SHAKYO_KOSODATE_SALON_PAGE_URL,
             facility=facility if not is_multi_venue else None,
+            extra_related_urls=salon_extra_urls,
         )
 
         for ev_date, st, et in expanded:

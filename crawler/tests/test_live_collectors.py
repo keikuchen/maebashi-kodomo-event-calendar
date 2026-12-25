@@ -936,9 +936,44 @@ class TestShakyoSalonPdfCollector(unittest.TestCase):
         self.assertIn(date(2026, 12, 22), yuruiku_dates)
         self.assertIn(date(2027, 1, 5), yuruiku_dates)
 
-        # K'BIXまえばし福祉会館が総合福祉会館の住所へ解決されること
+        # K'BIXまえばし福祉会館が総合福祉会館の住所へ解決され、サマンサの公式サイトURLが関連リンクへ付与されること
         samantha = [r for r in records if "サマンサ" in r.raw_title][0]
         self.assertEqual(samantha.address, "前橋市日吉町二丁目17番地10")
+        self.assertEqual(samantha.sub_source_urls, ["https://www.npo-ccm.org/"])
+
+        # ゆるいくの公式Facebookが関連リンクに付与され、注記が主催者SNS・公式サイト等案内になっていること
+        yuruiku_first = [r for r in records if r.raw_title == "子育てサロン ゆるいく"][0]
+        self.assertEqual(yuruiku_first.sub_source_urls, ["https://www.facebook.com/yuruikugunma/"])
+        self.assertIn("主催者のSNS・公式サイトや地域の公民館報等でご確認ください", yuruiku_first.raw_description)
+        self.assertNotIn("お出かけ前に前橋市社会福祉協議会ページをご確認ください", yuruiku_first.raw_description)
+
+        # 下川淵地区子育てサロンに公式Instagramが関連リンクとして付与されること
+        with patch("src.live_collectors._http_get_text", return_value=sample_html), \
+             patch("src.live_collectors._http_get_bytes", return_value=b"%PDF-mock"), \
+             patch(
+                 "src.live_collectors.parse_shakyo_salon_pdf_rows",
+                 return_value=[
+                     ShakyoSalonRow(
+                         no="7",
+                         area="下川淵",
+                         salon_name="下川淵地区子育てサロン",
+                         venue_name="下川淵公民館",
+                         schedule_rule="第2,4木曜日",
+                         time_text="10:00-11:30",
+                         target_age="未就学児および子育て中の親",
+                         organizer="下川淵地区民児協",
+                     )
+                 ],
+             ):
+            shimo_records = collect_shakyo_kosodate_salon_pdf(
+                window_start=date(2026, 12, 1),
+                window_end=date(2026, 12, 31),
+            )
+        self.assertTrue(shimo_records)
+        self.assertEqual(
+            shimo_records[0].sub_source_urls,
+            ["https://www.instagram.com/simokawafuchi_kosodatesalon/"],
+        )
 
         # 就園前が 0〜35ヶ月、また「主に0~3歳程度」「0~3歳の幼児とその保護者」が 0〜47ヶ月に正規化されること
         age_res = normalize_target_age("就園前の乳幼児と子育て中の親")

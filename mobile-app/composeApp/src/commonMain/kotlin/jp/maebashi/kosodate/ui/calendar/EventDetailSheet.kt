@@ -526,6 +526,7 @@ private fun detectSubSourceBaseLabel(url: String): String {
     return when {
         "instagram.com/p/" in lower || "instagram.com/reel/" in lower -> "Instagram 投稿ページ"
         "instagram.com" in lower -> "Instagram アカウント"
+        "facebook.com" in lower -> "Facebook ページ"
         "gunma-igoo" in lower || "igoo" in lower -> "igoo（イグー）イベントページ"
         "mae-shakyo" in lower || "maebashi-shakyo" in lower -> "前橋市社会福祉協議会ページ"
         "city.maebashi" in lower -> "前橋市公式ページ"
