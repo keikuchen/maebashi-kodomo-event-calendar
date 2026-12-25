@@ -142,7 +142,7 @@ sealed interface EventSyncState {
     data class Loaded(val generatedAt: String? = null) : EventSyncState
 
     /**
-     * ローカルキャッシュに表示対象期間（当月〜3ヶ月先）のイベントが1件以上ある状態で最新取得に失敗した場合（黄バナー）
+     * ローカルキャッシュに表示対象期間（当月〜2ヶ月先）のイベントが1件以上ある状態で最新取得に失敗した場合（黄バナー）
      * @param lastUpdatedDisplayText `yyyy/MM/dd HH:mm` 形式の最終更新日時（JST 24時間表記）
      */
     data class StaleCacheWarning(

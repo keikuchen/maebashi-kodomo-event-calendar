@@ -25,26 +25,26 @@ from src.facilities import resolve_facility
 
 
 class TestMonthWindowCalculation(unittest.TestCase):
-    def test_default_four_month_window_spans_first_to_last_day(self) -> None:
-        # 2026年12月21日基準 → 2026-12-01 〜 2027-03-31（年跨ぎ）
+    def test_default_three_month_window_spans_first_to_last_day(self) -> None:
+        # 2026年12月21日基準 → 2026-12-01 〜 2027-02-28（年跨ぎ・平年2月末）
         self.assertEqual(
             compute_month_window(date(2026, 12, 21)),
-            (date(2026, 12, 1), date(2027, 3, 31)),
-        )
-        # 平年の2月末（28日）
-        self.assertEqual(
-            compute_month_window(date(2026, 11, 30)),
-            (date(2026, 11, 1), date(2027, 2, 28)),
+            (date(2026, 12, 1), date(2027, 2, 28)),
         )
         # うるう年の2月末（29日）
         self.assertEqual(
-            compute_month_window(date(2027, 11, 15)),
-            (date(2027, 11, 1), date(2028, 2, 29)),
+            compute_month_window(date(2027, 12, 15)),
+            (date(2027, 12, 1), date(2028, 2, 29)),
         )
-        # 過去月指定も可能
+        # 31日がある月末
         self.assertEqual(
-            compute_month_window(date(2026, 1, 10), past_months=1, future_months=3),
-            (date(2025, 12, 1), date(2026, 4, 30)),
+            compute_month_window(date(2026, 11, 30)),
+            (date(2026, 11, 1), date(2027, 1, 31)),
+        )
+        # 過去月・任意未来月指定も可能
+        self.assertEqual(
+            compute_month_window(date(2026, 1, 10), past_months=1, future_months=2),
+            (date(2025, 12, 1), date(2026, 3, 31)),
         )
 
 

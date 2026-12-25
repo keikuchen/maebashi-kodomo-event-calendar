@@ -342,11 +342,11 @@ def _shift_year_month(year: int, month: int, delta_months: int) -> tuple[int, in
 def compute_month_window(
     reference_date: date,
     past_months: int = 0,
-    future_months: int = 3,
+    future_months: int = 2,
 ) -> tuple[date, date]:
     """
     基準日を含む「開始月の1日 〜 終了月の月末」の取得ウィンドウを返す。
-    既定（past_months=0, future_months=3）は「当月1日 〜 3ヶ月先の月末（計4ヶ月）」。
+    既定（past_months=0, future_months=2）は「当月1日 〜 2ヶ月先の月末（計3ヶ月）」。
     """
     start_year, start_month = _shift_year_month(reference_date.year, reference_date.month, -past_months)
     end_year, end_month = _shift_year_month(reference_date.year, reference_date.month, future_months)

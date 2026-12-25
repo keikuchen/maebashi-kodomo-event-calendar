@@ -48,7 +48,7 @@ from .shakyo_salon import (
 def collect_all_live_events(
     reference_date: Optional[date] = None,
     past_months: int = 0,
-    future_months: int = 3,
+    future_months: int = 2,
 ) -> LiveCollectionResult:
     """全ライブソースから実イベントを一括収集する（シードフォールバックなし）"""
     today = reference_date or date.today()

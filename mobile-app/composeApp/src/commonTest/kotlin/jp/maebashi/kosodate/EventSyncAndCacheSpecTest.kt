@@ -243,34 +243,34 @@ class EventSyncAndCacheSpecTest {
     }
 
     // =========================================================================
-    // 仕様⑧: カレンダー閲覧可能月範囲（当月1日〜3ヶ月先の計4ヶ月）の制限
+    // 仕様⑧: カレンダー閲覧可能月範囲（当月1日〜2ヶ月先の計3ヶ月）の制限
     // =========================================================================
 
     @Test
-    fun spec8_calendarDisplayWindowClampsToCurrentMonthThroughThreeMonthsAhead() {
+    fun spec8_calendarDisplayWindowClampsToCurrentMonthThroughTwoMonthsAhead() {
         val today = LocalDate(2026, 12, 21)
-        assertEquals(4, KosodateViewModel.TOTAL_DISPLAY_MONTHS)
+        assertEquals(3, KosodateViewModel.TOTAL_DISPLAY_MONTHS)
         assertEquals(LocalDate(2026, 12, 1), KosodateViewModel.minMonthStartFor(today))
-        assertEquals(LocalDate(2027, 3, 1), KosodateViewModel.maxMonthStartFor(today))
+        assertEquals(LocalDate(2027, 2, 1), KosodateViewModel.maxMonthStartFor(today))
 
         // 先月を指定 → 当月へクランプ
         assertEquals(
             LocalDate(2026, 12, 1),
             KosodateViewModel.clampMonthStart(LocalDate(2026, 11, 1), today),
         )
-        // 範囲内（翌月・3ヶ月先） → そのまま許可
+        // 範囲内（翌月・2ヶ月先） → そのまま許可
         assertEquals(
             LocalDate(2027, 1, 1),
             KosodateViewModel.clampMonthStart(LocalDate(2027, 1, 1), today),
         )
         assertEquals(
-            LocalDate(2027, 3, 1),
-            KosodateViewModel.clampMonthStart(LocalDate(2027, 3, 1), today),
+            LocalDate(2027, 2, 1),
+            KosodateViewModel.clampMonthStart(LocalDate(2027, 2, 1), today),
         )
-        // 4ヶ月先を指定 → 3ヶ月先へクランプ
+        // 3ヶ月先を指定 → 2ヶ月先へクランプ
         assertEquals(
-            LocalDate(2027, 3, 1),
-            KosodateViewModel.clampMonthStart(LocalDate(2027, 4, 1), today),
+            LocalDate(2027, 2, 1),
+            KosodateViewModel.clampMonthStart(LocalDate(2027, 3, 1), today),
         )
     }
 
