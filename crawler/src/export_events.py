@@ -3,6 +3,9 @@
 CMP ネイティブアプリがそのまま Ktor で読み込める JSON (`data/events.json`) として出力する CLI。
 
 ※本番データへ嘘の情報を混ぜないため、シード（ダミー）データは一切使用しない。
+※一部ソースのみが一時エラー（HTTP 403/503・タイムアウト等）で失敗した場合は、
+  `--previous-events` で渡された前回取得済み JSON から該当ソースの対象期間内イベントのみを保持し、
+  一時障害で既存イベントがカレンダーから消失しないようにする。
 """
 from __future__ import annotations
 
@@ -11,6 +14,7 @@ from datetime import date, datetime, timedelta, timezone
 import json
 from pathlib import Path
 import sys
+from typing import Optional
 import uuid
 
 from .live_collectors import collect_all_live_events, compute_month_window
@@ -51,11 +55,98 @@ def serialize_event_for_app(event: NormalizedEvent) -> dict:
     }
 
 
+def infer_collector_names_for_serialized_event(ev: dict) -> tuple[str, ...]:
+    """シリアライズ済みイベントの primarySourceUrl から元コレクター候補（優先順）を推定する"""
+    url = str(ev.get("primarySourceUrl") or "").lower()
+    if "mae-shakyo.or.jp" in url:
+        return ("shakyo_kosodate_salon_pdf",)
+    if "kosodate-hiroba.jp" in url:
+        return ("kosodate_hiroba",)
+    if "igoo.info" in url:
+        return ("igoo",)
+    if "city.maebashi.gunma.jp/kosodate_kyoiku/" in url:
+        # /kosodate_kyoiku/ 配下は市イベントカレンダー(maebashi_city_hp)と
+        # 子育て新着(maebashi_city_kosodate_updates)のどちらからも取得され得る
+        return ("maebashi_city_kosodate_updates", "maebashi_city_hp")
+    if "city.maebashi.gunma.jp" in url:
+        return ("maebashi_city_hp",)
+    return ()
+
+
+def _extract_failed_source_names(
+    errors: list[str],
+    source_counts: dict[str, int],
+) -> set[str]:
+    failed: set[str] = set()
+    for err in errors:
+        if ":" not in err:
+            continue
+        source_name = err.split(":", 1)[0].strip()
+        if source_name and source_counts.get(source_name, 0) == 0:
+            failed.add(source_name)
+    return failed
+
+
+def _preserve_failed_source_events(
+    fresh_serialized: list[dict],
+    failed_sources: set[str],
+    previous_events_path: Optional[Path],
+    window_start: date,
+    window_end: date,
+) -> tuple[list[dict], dict[str, int]]:
+    """
+    取得失敗したソースについて、前回公開済み JSON から対象期間 [window_start, window_end] 内の
+    イベントを抽出して保持する（取得成功したソースのデータは最新で洗い替える）。
+    """
+    if not failed_sources or previous_events_path is None or not previous_events_path.exists():
+        return [], {}
+
+    try:
+        prev_payload = json.loads(previous_events_path.read_text(encoding="utf-8"))
+        prev_events = prev_payload.get("events", [])
+        if not isinstance(prev_events, list):
+            return [], {}
+    except Exception:
+        return [], {}
+
+    start_iso = window_start.isoformat()
+    end_iso = window_end.isoformat()
+    fresh_ids = {str(e.get("id") or "") for e in fresh_serialized}
+    fresh_dedup_keys = {str(e.get("dedupKey") or "") for e in fresh_serialized}
+
+    preserved: list[dict] = []
+    preserved_counts: dict[str, int] = {}
+
+    for prev_ev in prev_events:
+        if not isinstance(prev_ev, dict):
+            continue
+        candidate_sources = infer_collector_names_for_serialized_event(prev_ev)
+        matched_source = next((s for s in candidate_sources if s in failed_sources), None)
+        if matched_source is None:
+            continue
+        ev_date_str = str(prev_ev.get("eventDate") or "")
+        if not (start_iso <= ev_date_str <= end_iso):
+            continue
+        ev_id = str(prev_ev.get("id") or "")
+        dedup_key = str(prev_ev.get("dedupKey") or "")
+        if (ev_id and ev_id in fresh_ids) or (dedup_key and dedup_key in fresh_dedup_keys):
+            continue
+        preserved.append(prev_ev)
+        preserved_counts[matched_source] = preserved_counts.get(matched_source, 0) + 1
+        if ev_id:
+            fresh_ids.add(ev_id)
+        if dedup_key:
+            fresh_dedup_keys.add(dedup_key)
+
+    return preserved, preserved_counts
+
+
 def export_live_events_json(
     output_path: Path,
     reference_date: date | None = None,
     past_months: int = 0,
     future_months: int = 3,
+    previous_events_path: Optional[Path] = None,
 ) -> dict:
     today = reference_date or datetime.now(JST).date()
     window_start, window_end = compute_month_window(
@@ -74,13 +165,24 @@ def export_live_events_json(
     for ev in normalized:
         ev.validate()
 
+    fresh_serialized = [serialize_event_for_app(ev) for ev in normalized]
+    failed_sources = _extract_failed_source_names(collection.errors, collection.source_counts)
+    preserved_events, preserved_counts = _preserve_failed_source_events(
+        fresh_serialized=fresh_serialized,
+        failed_sources=failed_sources,
+        previous_events_path=previous_events_path,
+        window_start=window_start,
+        window_end=window_end,
+    )
+
+    all_events = fresh_serialized + preserved_events
     # 開催日 → 開始時刻 → タイトル順で安定ソート（Git diff を最小化）
-    normalized.sort(
+    all_events.sort(
         key=lambda e: (
-            e.event_date.isoformat(),
-            e.start_time.strftime("%H:%M") if e.start_time else "99:99",
-            e.title,
-            e.dedup_key,
+            str(e.get("eventDate") or ""),
+            str(e.get("startTime") or "99:99"),
+            str(e.get("title") or ""),
+            str(e.get("dedupKey") or ""),
         )
     )
 
@@ -90,8 +192,9 @@ def export_live_events_json(
         "windowStart": window_start.isoformat(),
         "windowEnd": window_end.isoformat(),
         "sourceCounts": collection.source_counts,
+        "preservedCounts": preserved_counts,
         "errors": collection.errors,
-        "events": [serialize_event_for_app(ev) for ev in normalized],
+        "events": all_events,
     }
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -112,6 +215,12 @@ def main() -> int:
         default=Path(__file__).resolve().parents[2] / "data" / "events.json",
         help="出力先 JSON パス（デフォルト: <repo_root>/data/events.json）",
     )
+    parser.add_argument(
+        "--previous-events",
+        type=Path,
+        default=None,
+        help="前回公開済みの events.json パス（一部ソース失敗時に該当ソースの既存イベントを保持する）",
+    )
     parser.add_argument("--past-months", type=int, default=0)
     parser.add_argument("--future-months", type=int, default=3)
     args = parser.parse_args()
@@ -120,16 +229,21 @@ def main() -> int:
         output_path=args.output,
         past_months=args.past_months,
         future_months=args.future_months,
+        previous_events_path=args.previous_events,
     )
     print(
         f"Exported {len(payload['events'])} real events to {args.output} "
-        f"(sources={payload['sourceCounts']}, errors={len(payload['errors'])})"
+        f"(sources={payload['sourceCounts']}, preserved={payload['preservedCounts']}, errors={len(payload['errors'])})"
     )
     if payload["errors"]:
         for err in payload["errors"]:
             print(f"[WARN] {err}", file=sys.stderr)
-    # すべてのソースが全滅して0件になった場合は CI を失敗させ、古い正常データを上書きしない
-    if len(payload["events"]) == 0 and len(payload["errors"]) == len(payload["sourceCounts"]):
+    # すべてのソースが全滅した場合は CI を失敗させ、古い正常データを上書きしない
+    if (
+        len(payload["sourceCounts"]) > 0
+        and len(payload["errors"]) >= len(payload["sourceCounts"])
+        and sum(payload["sourceCounts"].values()) == 0
+    ):
         print("[ERROR] All live sources failed. Aborting.", file=sys.stderr)
         return 1
     return 0

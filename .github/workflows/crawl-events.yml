@@ -20,6 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TARGET_DATA_BRANCH: ${{ github.ref == 'refs/heads/main' && 'data' || 'data-dev' }}
+      DATA_DIR: /tmp/data-worktree
     steps:
       - name: Checkout code branch
         uses: actions/checkout@v7
@@ -32,17 +33,10 @@ jobs:
       - name: Run crawler unit tests
         run: python3 -m unittest discover -s crawler/tests -v
 
-      - name: Crawl live Maebashi event sources
-        env:
-          PYTHONPATH: crawler
-        run: python3 -m src.export_events --output /tmp/events.json
-
-      - name: Publish events.json to target data branch
+      - name: Prepare target data branch worktree
         run: |
           set -euo pipefail
-          DATA_DIR="/tmp/data-worktree"
           rm -rf "$DATA_DIR"
-
           if git ls-remote --exit-code --heads origin "$TARGET_DATA_BRANCH" >/dev/null 2>&1; then
             git fetch origin "$TARGET_DATA_BRANCH":"refs/remotes/origin/$TARGET_DATA_BRANCH" --depth=1
             git worktree add -B "$TARGET_DATA_BRANCH" "$DATA_DIR" "origin/$TARGET_DATA_BRANCH"
@@ -50,6 +44,22 @@ jobs:
             git worktree add --orphan -b "$TARGET_DATA_BRANCH" "$DATA_DIR"
           fi
 
+      - name: Crawl live Maebashi event sources
+        env:
+          PYTHONPATH: crawler
+        run: |
+          set -euo pipefail
+          if [ -f "$DATA_DIR/events.json" ]; then
+            python3 -m src.export_events \
+              --output /tmp/events.json \
+              --previous-events "$DATA_DIR/events.json"
+          else
+            python3 -m src.export_events --output /tmp/events.json
+          fi
+
+      - name: Publish events.json to target data branch
+        run: |
+          set -euo pipefail
           python3 - "$DATA_DIR/events.json" "/tmp/events.json" <<'EOF'
           import json, shutil, sys
           prev_path, next_path = sys.argv[1], sys.argv[2]
