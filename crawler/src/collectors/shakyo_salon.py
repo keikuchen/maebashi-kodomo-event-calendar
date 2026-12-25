@@ -14,7 +14,7 @@ import urllib.parse
 from ..facilities import resolve_facility
 from ..models import RawEventRecord, SourceType
 from ..pdf_text import extract_pdf_positioned_spans
-from ..scrapers.shakyo_scraper import expand_schedule_rule
+from ..normalizers.schedule_parser import expand_schedule_rule
 from .common import (
     _build_related_links,
     _http_get_bytes,

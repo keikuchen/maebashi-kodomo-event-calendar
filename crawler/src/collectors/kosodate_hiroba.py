@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 from ..facilities import resolve_facility
 from ..models import RawEventRecord, SourceType
 from ..pdf_text import extract_pdf_text
-from ..scrapers.shakyo_scraper import extract_time_range
+from ..normalizers.schedule_parser import extract_time_range
 from .common import (
     NON_EVENT_TITLES,
     _http_get_bytes,

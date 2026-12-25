@@ -16,8 +16,7 @@ import urllib.parse
 
 from ..facilities import resolve_facility
 from ..models import RawEventRecord, SourceType
-from ..scrapers.igoo_scraper import is_child_friendly_event
-from ..scrapers.shakyo_scraper import extract_time_range
+from ..normalizers.schedule_parser import extract_time_range
 from .common import (
     NON_EVENT_TITLES,
     _build_related_links,
@@ -33,6 +32,172 @@ from .common import (
 )
 
 IGOO_FULLCAL_BASE_URL = "https://www.igoo.info/wp/wp-admin/admin-ajax.php"
+
+# 大人向け・子育て不適合イベントの除外キーワード
+ADULT_EXCLUSION_KEYWORDS: tuple[str, ...] = (
+    # 飲酒・ナイトライフ関連
+    "飲み放題",
+    "日本酒",
+    "ワイン会",
+    "ワインパーティー",
+    "クラフトビール",
+    "ビアガーデン",
+    "ビール祭",
+    "居酒屋",
+    "スナック",
+    "ナイトクラブ",
+    "クラブイベント",
+    "角打ち",
+    "利き酒",
+    "酒蔵",
+    "泥酔",
+    "アルコール",
+    "barイベント",
+    "夜の街",
+    "はしご酒",
+    "飲み歩き",
+    "ちょい飲み",
+    "忘年会",
+    "大忘年会",
+    # 出会い・年齢制限関連
+    "婚活",
+    "街コン",
+    "合コン",
+    "相席",
+    "恋活",
+    "20歳以上",
+    "18歳以上",
+    "成人限定",
+    "大人限定",
+    "未成年不可",
+    "お子様連れ不可",
+    # ビジネス・投資・専門セミナー関連
+    "ビジネスセミナー",
+    "経営者セミナー",
+    "経営戦略",
+    "起業セミナー",
+    "創業塾",
+    "異業種交流会",
+    "名刺交換会",
+    "不動産投資",
+    "投資セミナー",
+    "資産運用セミナー",
+    "確定申告セミナー",
+    "法人向け",
+    "就活セミナー",
+    "採用説明会",
+    "btob",
+    # ギャンブル等
+    "麻雀大会",
+    "パチンコ",
+    "競輪予想",
+)
+
+# 明確に子ども・親子・子育て向けのキーワード
+CHILD_DIRECT_KEYWORDS: tuple[str, ...] = (
+    "子育て",
+    "親子",
+    "子ども",
+    "子供",
+    "こども",
+    "キッズ",
+    "ベビー",
+    "赤ちゃん",
+    "乳幼児",
+    "幼児",
+    "未就学",
+    "未就園",
+    "小学生",
+    "ファミリー",
+    "家族",
+    "ママ",
+    "パパ",
+    "妊婦",
+    "マタニティ",
+    "絵本",
+    "読み聞かせ",
+    "おはなし会",
+    "プラネタリウム",
+    "人形劇",
+    "パネルシアター",
+    "手形",
+    "足形",
+    "リトミック",
+    "ベビーマッサージ",
+    "児童館",
+    "児童文化センター",
+    "子育てひろば",
+    "るなぱあく",
+    "水遊び",
+    "縁日",
+)
+
+# 全年齢対象のマルシェ・地域文化・体験イベントキーワード
+ALL_AGES_CULTURAL_KEYWORDS: tuple[str, ...] = (
+    "マルシェ",
+    "マーケット",
+    "朝市",
+    "フリーマーケット",
+    "フェス",
+    "フェスティバル",
+    "まつり",
+    "祭り",
+    "花火",
+    "イルミネーション",
+    "ワークショップ",
+    "工作",
+    "ものづくり",
+    "クラフト",
+    "ハンドメイド",
+    "体験",
+    "コンサート",
+    "音楽会",
+    "吹奏楽",
+    "オーケストラ",
+    "キッチンカー",
+    "スタンプラリー",
+    "公園",
+    # ※「イベント広場」などの会場名だけでは内容不問で一般催事を通過させてしまうため許可ワードに含めない
+    "全年齢",
+    "どなたでも",
+    "入場無料",
+)
+
+
+def is_child_friendly_event(
+    title: str,
+    description: str,
+    categories: list[str],
+) -> bool:
+    """
+    igoo のイベント情報（タイトル・説明文・カテゴリ一覧）を検査し、
+    子育て世代・親子向けイベント（または全年齢対象のマルシェ・文化イベント等）であれば True、
+    大人向けの飲酒イベント・婚活・ビジネスセミナー等であれば False を返す。
+    """
+    combined_raw = " ".join([title or "", description or "", " ".join(categories or [])])
+    norm = unicodedata.normalize("NFKC", combined_raw).lower()
+
+    if not norm.strip():
+        return False
+
+    # 1. 大人向け除外キーワードが含まれている場合は即座に除外
+    for ng_word in ADULT_EXCLUSION_KEYWORDS:
+        if ng_word.lower() in norm:
+            return False
+
+    # 2. 子ども・親子・子育て直接キーワードが含まれていれば通過
+    for ok_word in CHILD_DIRECT_KEYWORDS:
+        if ok_word.lower() in norm:
+            return True
+
+    # 3. 全年齢対象のマルシェ・文化イベント・ワークショップ等が含まれていれば通過
+    for cultural_word in ALL_AGES_CULTURAL_KEYWORDS:
+        if cultural_word.lower() in norm:
+            return True
+
+    return False
+
+
 
 @dataclass
 class IgooEventDetail:

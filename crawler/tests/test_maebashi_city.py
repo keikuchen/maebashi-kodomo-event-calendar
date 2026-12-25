@@ -23,7 +23,6 @@ from src.collectors.maebashi_city import (
     parse_city_event_detail_html,
 )
 from src.normalizers.age_normalizer import normalize_target_age
-from src.scrapers.igoo_scraper import is_child_friendly_event
 
 
 SAMPLE_CITY_EVENT_TABLE_HTML = """
@@ -252,32 +251,6 @@ class TestMaebashiCityDetailAndFiltering(unittest.TestCase):
         danbe = by_title["前橋総合卸売市場「だんべえ市」"]
         self.assertEqual(danbe.raw_venue_name, "前橋総合卸売市場、前橋市東片貝町398番地")
         self.assertEqual(danbe.raw_start_time, "08:15")
-
-    def test_igoo_filter_requires_content_relevance_not_just_venue_name(self) -> None:
-        # 会場名（「前橋中央イベント広場」）だけでは子育て・文化系イベントとみなさないこと
-        self.assertFalse(
-            is_child_friendly_event(
-                title="出張カキ小屋 牡蠣奉行 炭火で食べる海鮮ＢＢＱ！ 前橋に参上！！",
-                description="会場: 前橋中央イベント広場北側 炭火焼きガキの販売 有料",
-                categories=["買う", "食べる"],
-            )
-        )
-        # 飲酒・忘年会系の大人向けイベントはマルシェ名を含んでいても除外すること
-        self.assertFalse(
-            is_child_friendly_event(
-                title="風街夕やけマルシェ・「忘年会」in 中央通り",
-                description="今年の締めくくりは商店街で乾杯！おいしい料理とお酒を囲む大忘年会",
-                categories=["食べる"],
-            )
-        )
-        # 同じ会場でも子ども・体験系の内容であれば正常に通過すること
-        self.assertTrue(
-            is_child_friendly_event(
-                title="まえばしこどもフェス2026",
-                description="会場: 前橋中央イベント広場 こども縁日やキッズワークショップが大集合！",
-                categories=["遊ぶ"],
-            )
-        )
 
     def test_age_normalizer_handles_birthdate_parentheses_and_elementary_grades(self) -> None:
         bp_age = normalize_target_age("2か月から5か月(令和8年8月6日～12月5日生まれ)の第一子と母親")

@@ -16,9 +16,10 @@ if CRAWLER_ROOT not in sys.path:
 
 from src.collectors.igoo import (
     _build_igoo_summary,
+    is_child_friendly_event,
     parse_igoo_event_detail_html,
 )
-from src.scrapers.shakyo_scraper import extract_time_range
+from src.normalizers.schedule_parser import extract_time_range
 
 
 SAMPLE_IGOO_DETAIL_HTML_STANDARD = """
@@ -123,6 +124,66 @@ class TestIgooDetailParser(unittest.TestCase):
         summary = _build_igoo_summary(None, ["遊ぶ", "食べる"], "前橋中央イベント広場")
         self.assertIn("カテゴリ: 遊ぶ・食べる", summary)
         self.assertIn("会場: 前橋中央イベント広場", summary)
+
+    def test_igoo_adult_event_exclusion_and_child_friendly_inclusion(self) -> None:
+        self.assertFalse(
+            is_child_friendly_event(
+                "前橋まちなか地酒とクラフトビール飲み放題ナイト",
+                "県内の酒蔵が集結する20歳以上限定のイベント",
+                ["グルメ", "お酒"],
+            )
+        )
+        self.assertFalse(
+            is_child_friendly_event(
+                "第15回 まえばし街コン＆恋活パーティー in 中央通り",
+                "素敵な出会いを応援する独身限定イベント",
+                ["街コン", "婚活"],
+            )
+        )
+        self.assertFalse(
+            is_child_friendly_event(
+                "経営者・個人事業主向け 異業種交流会＆経営戦略セミナー",
+                "法人向けの名刺交換会と不動産投資セミナーです",
+                ["ビジネスセミナー"],
+            )
+        )
+        self.assertTrue(
+            is_child_friendly_event(
+                "まえばし親子マルシェ＆キッズワークショップ",
+                "手形アートや木工工作など子どもと楽しめる体験ブースが多数出店",
+                ["マルシェ", "親子イベント"],
+            )
+        )
+        self.assertTrue(
+            is_child_friendly_event(
+                "前橋公園 青空おはなし会＆シャボン玉あそび",
+                "乳幼児から小学生まで家族で楽しめる絵本の読み聞かせ",
+                ["キッズ", "外遊び"],
+            )
+        )
+
+    def test_igoo_filter_requires_content_relevance_not_just_venue_name(self) -> None:
+        self.assertFalse(
+            is_child_friendly_event(
+                title="出張カキ小屋 牡蠣奉行 炭火で食べる海鮮ＢＢＱ！ 前橋に参上！！",
+                description="会場: 前橋中央イベント広場北側 炭火焼きガキの販売 有料",
+                categories=["買う", "食べる"],
+            )
+        )
+        self.assertFalse(
+            is_child_friendly_event(
+                title="風街夕やけマルシェ・「忘年会」in 中央通り",
+                description="今年の締めくくりは商店街で乾杯！おいしい料理とお酒を囲む大忘年会",
+                categories=["食べる"],
+            )
+        )
+        self.assertTrue(
+            is_child_friendly_event(
+                title="まえばしこどもフェス2026",
+                description="会場: 前橋中央イベント広場 こども縁日やキッズワークショップが大集合！",
+                categories=["遊ぶ"],
+            )
+        )
 
 
 
