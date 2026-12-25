@@ -1,19 +1,42 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T10:33:51+09:00",
+  "generatedAt": "2026-12-25T10:59:08+09:00",
   "windowStart": "2026-12-01",
   "windowEnd": "2027-03-31",
   "sourceCounts": {
     "maebashi_city_hp": 17,
     "maebashi_city_kosodate_updates": 3,
     "kosodate_hiroba": 13,
-    "shakyo_kosodate_salon_pdf": 0,
+    "shakyo_kosodate_salon_pdf": 125,
     "igoo": 8
   },
-  "errors": [
-    "shakyo_kosodate_salon_pdf: HTTPError: HTTP Error 403: Forbidden"
-  ],
+  "errors": [],
   "events": [
+    {
+      "id": "42529638-d3b2-5187-95bf-c5d0e1601a73",
+      "facilityId": "chuo_kominkan",
+      "dedupKey": "chuo_kominkan:2026-12-01:1000:子育てゆるいく",
+      "title": "子育てサロン ゆるいく",
+      "summary": "前橋市社会福祉協議会が案内する中部地区の子育てサロンです。\n\n開催目安: 火曜日 10:00-11:30\n実施場所: 楽歩道前橋公園・前橋市中央公民館\n主体: 子育てネットワークゆるいく\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-01",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市中央公民館",
+      "address": "前橋市本町二丁目12番1号",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て中の親と子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.facebook.com/yuruikugunma/"
+      ],
+      "isCancelled": false
+    },
     {
       "id": "e0dfe708-6726-5ca0-910f-4c166ebfc177",
       "facilityId": "chuo_dori_shotengai",
@@ -61,6 +84,196 @@
         "話す"
       ],
       "primarySourceUrl": "https://kosodate-hiroba.jp/news/18305/",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "3f212003-dc86-53a0-8343-a49ef159c7b6",
+      "facilityId": null,
+      "dedupKey": "前橋市ひろせ老人福祉センター:2026-12-08:1000:子育て広瀬どんぐりっ子",
+      "title": "【上川淵地区】子育てサロン「広瀬どんぐりっ子」",
+      "summary": "前橋市社会福祉協議会が案内する上川淵地区の子育てサロンです。\n\n開催目安: 第2火曜日 10:00-11:30\n主体: 子育てサロン 広瀬どんぐりっ子\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-08",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市ひろせ老人福祉センター",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "就園前の乳幼児と子育て中の親",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "b50a982f-261a-59d0-b818-66662000b3f5",
+      "facilityId": "kasukawa_jidoukan",
+      "dedupKey": "kasukawa_jidoukan:2026-12-08:1000:子育てきりんルーム",
+      "title": "子育てサロン きりんルーム",
+      "summary": "前橋市社会福祉協議会が案内する粕川地区の子育てサロンです。\n\n開催目安: 第2火曜日 10:00-12:00\n実施場所: 粕川児童館老人福祉センター、公民館他\n主体: 粕川地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-08",
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "venueName": "粕川児童館",
+      "address": "前橋市粕川町西田面204番地2",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "登園前の乳幼児と親",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "2c0e90cd-f037-530e-8366-95df530742d2",
+      "facilityId": "chuo_kominkan",
+      "dedupKey": "chuo_kominkan:2026-12-08:1000:子育てゆるいく",
+      "title": "子育てサロン ゆるいく",
+      "summary": "前橋市社会福祉協議会が案内する中部地区の子育てサロンです。\n\n開催目安: 火曜日 10:00-11:30\n実施場所: 楽歩道前橋公園・前橋市中央公民館\n主体: 子育てネットワークゆるいく\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-08",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市中央公民館",
+      "address": "前橋市本町二丁目12番1号",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て中の親と子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.facebook.com/yuruikugunma/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "3a92ca2d-84ec-53c8-b7c2-2b644085150e",
+      "facilityId": null,
+      "dedupKey": "黒田人形店2階:2026-12-08:1030:まちなか子育て",
+      "title": "まちなか子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する中部地区の子育てサロンです。\n\n開催目安: 第2火曜日 10:30-11:30\n主体: まちなか子育ての会\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-08",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "黒田人形店2階",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 23,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "おおよそ2歳未満の親子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.instagram.com/omotyahakuroda/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "179f0064-7c71-56bd-8540-a9cffeafceba",
+      "facilityId": "kiyosato_kominkan",
+      "dedupKey": "kiyosato_kominkan:2026-12-09:1000:清里地区子育て",
+      "title": "清里地区子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する清里地区の子育てサロンです。\n\n開催目安: 第2,4水曜日 10:00-11:30\n主体: 清里地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-09",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "清里公民館",
+      "address": "前橋市青梨子町339番地1",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "bc4f0bc6-ac43-5f5c-aabe-46a0c3bdbe7d",
+      "facilityId": "shimokawabuchi_kominkan",
+      "dedupKey": "shimokawabuchi_kominkan:2026-12-10:1000:下川淵地区子育て",
+      "title": "下川淵地区子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する下川淵地区の子育てサロンです。\n\n開催目安: 第2,4木曜日 10:00-11:30\n主体: 下川淵地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-10",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "下川淵公民館",
+      "address": "前橋市鶴光路町701番地",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "未就学児および子育て中の親",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.instagram.com/simokawafuchi_kosodatesalon/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "13f82849-24e8-5569-9adf-f1bd8d5cd853",
+      "facilityId": null,
+      "dedupKey": "市立図書館総社分館:2026-12-10:1030:そうじゃ子育て",
+      "title": "そうじゃ子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する総社地区の子育てサロンです。\n\n開催目安: 第2、4木曜日 10:30-11:30\n主体: 総社地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-10",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "市立図書館総社分館",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 47,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0~3歳の幼児とその保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "b680d83e-ee99-56df-bda9-328f17e12976",
+      "facilityId": null,
+      "dedupKey": "下阿内町公民館:2026-12-11:1530:下阿内町子育て支援の家",
+      "title": "下阿内町子育て支援の家",
+      "summary": "前橋市社会福祉協議会が案内する下川淵地区の子育てサロンです。\n\n開催目安: 第2、4金曜日 15:30-17:30\n主体: 下阿内町子育て支援の家\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-11",
+      "startTime": "15:30",
+      "endTime": "17:30",
+      "venueName": "下阿内町公民館",
+      "address": null,
+      "minAgeMonths": 72,
+      "maxAgeMonths": 143,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "小学生",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -143,6 +356,52 @@
       "isCancelled": false
     },
     {
+      "id": "2a4f3119-0584-5e54-8ea4-a9c5f12264e6",
+      "facilityId": "kaigaya_kominkan",
+      "dedupKey": "kaigaya_kominkan:2026-12-12:1300:子育て支援サークルにこにこ",
+      "title": "子育て支援サークル にこにこ",
+      "summary": "前橋市社会福祉協議会が案内する桂萱地区の子育てサロンです。\n\n開催目安: 第2、4土曜日 13:00-16:00\n主体: 子育て支援サークル にこにこ\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-12",
+      "startTime": "13:00",
+      "endTime": "16:00",
+      "venueName": "桂萱公民館",
+      "address": "前橋市上泉町141番地3",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て世代(親のみもしくは親子)",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "1e3a8978-34ad-5d8c-b6ef-be33a5760547",
+      "facilityId": "nankitsu_kominkan",
+      "dedupKey": "nankitsu_kominkan:2026-12-14:1000:子育て井戸端",
+      "title": "子育て井戸端サロン",
+      "summary": "前橋市社会福祉協議会が案内する南橘地区の子育てサロンです。\n\n開催目安: 第2,4月曜日 10:00-12:00\n実施場所: 南橘公民館、北消防署\n主体: 子育て井戸端サロン\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-14",
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "venueName": "南橘公民館",
+      "address": "前橋市日輪寺町158",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "23990cd5-4bb5-5deb-a809-34085cded599",
       "facilityId": "genki21_hiroba",
       "dedupKey": "genki21_hiroba:2026-12-14:1300:子育て相談",
@@ -162,6 +421,123 @@
         "話す"
       ],
       "primarySourceUrl": "https://kosodate-hiroba.jp/news/18305/",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "23f901fd-ab53-5d21-a85e-889eb4776e36",
+      "facilityId": null,
+      "dedupKey": "力丸町会議所:2026-12-14:1440:力丸町子育てサークル",
+      "title": "力丸町子育てサークル",
+      "summary": "前橋市社会福祉協議会が案内する下川淵地区の子育てサロンです。\n\n開催目安: 第2、3月曜日 14:40-17:00\n主体: 力丸町支えあいの会\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-14",
+      "startTime": "14:40",
+      "endTime": "17:00",
+      "venueName": "力丸町会議所",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "力丸町在住の方",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "fdf367fe-7a21-5340-bfdd-4431695a9d61",
+      "facilityId": "motosoja_service_center",
+      "dedupKey": "motosoja_service_center:2026-12-15:1000:子育てかえるっ子",
+      "title": "【元総社地区】子育てサロン「かえるっ子」",
+      "summary": "前橋市社会福祉協議会が案内する元総社地区の子育てサロンです。\n\n開催目安: 第3火曜日 10:00-11:30\n主体: 元総社地区ボランティア連絡会\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-15",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "元総社市民サービスセンター",
+      "address": "前橋市元総社町三丁目1番地1",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "未就園児",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "c6b41189-bee8-5e1e-92e0-a4f900c8159a",
+      "facilityId": "chuo_kominkan",
+      "dedupKey": "chuo_kominkan:2026-12-15:1000:子育てゆるいく",
+      "title": "子育てサロン ゆるいく",
+      "summary": "前橋市社会福祉協議会が案内する中部地区の子育てサロンです。\n\n開催目安: 火曜日 10:00-11:30\n実施場所: 楽歩道前橋公園・前橋市中央公民館\n主体: 子育てネットワークゆるいく\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-15",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市中央公民館",
+      "address": "前橋市本町二丁目12番1号",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て中の親と子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.facebook.com/yuruikugunma/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "b0402b28-32b7-5cd4-bd15-3ceb24816eba",
+      "facilityId": null,
+      "dedupKey": "荒砥保育所:2026-12-16:1000:子育てこじかクラブ",
+      "title": "【城南地区】子育てサロン「こじかクラブ」",
+      "summary": "前橋市社会福祉協議会が案内する城南地区の子育てサロンです。\n\n開催目安: 第3水曜日 10:00-11:30\n主体: こじかクラブ\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-16",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "荒砥保育所",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "未就園児および子育て中の保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "979a0938-6352-5c38-a834-af02320860ee",
+      "facilityId": "daisan_community",
+      "dedupKey": "daisan_community:2026-12-16:1000:子育てひまわり",
+      "title": "子育てサロンひまわり",
+      "summary": "前橋市社会福祉協議会が案内する岩神地区の子育てサロンです。\n\n開催目安: 第3水曜日 10:00-11:30\n主体: 北部地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-16",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "第三コミュニティセンター",
+      "address": "前橋市岩神町三丁目1番1号",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 47,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "主に0~3歳程度の親と子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -186,6 +562,31 @@
       ],
       "primarySourceUrl": "https://kosodate-hiroba.jp/news/18305/",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "1bd0a2bf-b5b0-501d-b5ed-e55894ad1cf1",
+      "facilityId": null,
+      "dedupKey": "堀之下町公民館:2026-12-17:1530:子育て堀之下ベース",
+      "title": "【桂萱地区】子育てサロン「堀之下ベース」",
+      "summary": "前橋市社会福祉協議会が案内する桂萱地区の子育てサロンです。\n\n開催目安: 第3木曜日 15:30-17:30\n主体: 堀之下町まちの応援隊\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-17",
+      "startTime": "15:30",
+      "endTime": "17:30",
+      "venueName": "堀之下町公民館",
+      "address": null,
+      "minAgeMonths": 72,
+      "maxAgeMonths": 143,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "どなたでも(小学生放課後居場所)",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://horinoshita.com/"
+      ],
       "isCancelled": false
     },
     {
@@ -312,6 +713,29 @@
       "isCancelled": false
     },
     {
+      "id": "16ead3f0-923d-5490-972a-d47dba50fe69",
+      "facilityId": "kamikawabuchi_kominkan",
+      "dedupKey": "kamikawabuchi_kominkan:2026-12-21:1000:かみかわ",
+      "title": "子育てひろば☆かみかわ",
+      "summary": "前橋市社会福祉協議会が案内する上川淵地区の子育てサロンです。\n\n開催目安: 第3月曜日 10:00-11:30\n主体: 上川淵地区地域づくり協議会\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-21",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "上川淵公民館",
+      "address": "前橋市後閑町35番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て世帯",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "7c635b50-4335-5fd2-bfe7-7497760a1820",
       "facilityId": "genki21_hiroba",
       "dedupKey": "genki21_hiroba:2026-12-21:1300:子育て相談",
@@ -335,6 +759,219 @@
       "isCancelled": false
     },
     {
+      "id": "565c7a89-64ad-5dae-bd77-84b9ab9b192e",
+      "facilityId": null,
+      "dedupKey": "力丸町会議所:2026-12-21:1440:力丸町子育てサークル",
+      "title": "力丸町子育てサークル",
+      "summary": "前橋市社会福祉協議会が案内する下川淵地区の子育てサロンです。\n\n開催目安: 第2、3月曜日 14:40-17:00\n主体: 力丸町支えあいの会\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-21",
+      "startTime": "14:40",
+      "endTime": "17:00",
+      "venueName": "力丸町会議所",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "力丸町在住の方",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "c44c56e1-e812-59b1-88d0-3cc9f0a03329",
+      "facilityId": "chuo_kominkan",
+      "dedupKey": "chuo_kominkan:2026-12-22:1000:子育てゆるいく",
+      "title": "子育てサロン ゆるいく",
+      "summary": "前橋市社会福祉協議会が案内する中部地区の子育てサロンです。\n\n開催目安: 火曜日 10:00-11:30\n実施場所: 楽歩道前橋公園・前橋市中央公民館\n主体: 子育てネットワークゆるいく\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-22",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市中央公民館",
+      "address": "前橋市本町二丁目12番1号",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て中の親と子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.facebook.com/yuruikugunma/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "32187221-2062-5cd7-8104-f339f0b1fa9c",
+      "facilityId": "kiyosato_kominkan",
+      "dedupKey": "kiyosato_kominkan:2026-12-23:1000:清里地区子育て",
+      "title": "清里地区子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する清里地区の子育てサロンです。\n\n開催目安: 第2,4水曜日 10:00-11:30\n主体: 清里地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-23",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "清里公民館",
+      "address": "前橋市青梨子町339番地1",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "1f350e4b-f4fc-54f6-a190-2e062efe5560",
+      "facilityId": "sogo_fukushi_kaikan",
+      "dedupKey": "sogo_fukushi_kaikan:2026-12-24:1000:子育てサマンサ",
+      "title": "【芳賀地区】子育てサロン「サマンサ」",
+      "summary": "前橋市社会福祉協議会が案内する芳賀地区の子育てサロンです。\n\n開催目安: 第4木曜日 10:00-11:30\n主体: NPO カウンセリング&コミュニケーション・μ\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-24",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市総合福祉会館",
+      "address": "前橋市日吉町二丁目17番地10",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子どもおよび保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.npo-ccm.org/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "a9fb72ef-2499-5d62-bf92-2111d381afd3",
+      "facilityId": "shimokawabuchi_kominkan",
+      "dedupKey": "shimokawabuchi_kominkan:2026-12-24:1000:下川淵地区子育て",
+      "title": "下川淵地区子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する下川淵地区の子育てサロンです。\n\n開催目安: 第2,4木曜日 10:00-11:30\n主体: 下川淵地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-24",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "下川淵公民館",
+      "address": "前橋市鶴光路町701番地",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "未就学児および子育て中の親",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.instagram.com/simokawafuchi_kosodatesalon/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "0451ae7c-7c1b-5e82-9bc0-2f1593823e15",
+      "facilityId": null,
+      "dedupKey": "市立図書館総社分館:2026-12-24:1030:そうじゃ子育て",
+      "title": "そうじゃ子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する総社地区の子育てサロンです。\n\n開催目安: 第2、4木曜日 10:30-11:30\n主体: 総社地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-24",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "市立図書館総社分館",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 47,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0~3歳の幼児とその保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "3f89bdac-de4f-5783-a27b-431871d191b1",
+      "facilityId": "kaigaya_kominkan",
+      "dedupKey": "kaigaya_kominkan:2026-12-25:1000:子育て萱の芽",
+      "title": "子育てサロン 萱の芽",
+      "summary": "前橋市社会福祉協議会が案内する桂萱地区の子育てサロンです。\n\n開催目安: 最終金曜日 10:00-11:30\n主体: 桂萱地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-25",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "桂萱公民館",
+      "address": "前橋市上泉町141番地3",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 47,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "子育て中の親子(0歳~3歳)",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "ea11fc74-3c3d-5856-97d8-d2b0eeb82aca",
+      "facilityId": null,
+      "dedupKey": "下阿内町公民館:2026-12-25:1530:下阿内町子育て支援の家",
+      "title": "下阿内町子育て支援の家",
+      "summary": "前橋市社会福祉協議会が案内する下川淵地区の子育てサロンです。\n\n開催目安: 第2、4金曜日 15:30-17:30\n主体: 下阿内町子育て支援の家\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-25",
+      "startTime": "15:30",
+      "endTime": "17:30",
+      "venueName": "下阿内町公民館",
+      "address": null,
+      "minAgeMonths": 72,
+      "maxAgeMonths": 143,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "小学生",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "85a3b510-bf90-5789-9a8f-95319353d3dd",
+      "facilityId": "kaigaya_kominkan",
+      "dedupKey": "kaigaya_kominkan:2026-12-26:1300:子育て支援サークルにこにこ",
+      "title": "子育て支援サークル にこにこ",
+      "summary": "前橋市社会福祉協議会が案内する桂萱地区の子育てサロンです。\n\n開催目安: 第2、4土曜日 13:00-16:00\n主体: 子育て支援サークル にこにこ\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-26",
+      "startTime": "13:00",
+      "endTime": "16:00",
+      "venueName": "桂萱公民館",
+      "address": "前橋市上泉町141番地3",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て世代(親のみもしくは親子)",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "a67f54a4-731d-5d8f-ad00-3750e9954cdf",
       "facilityId": "chuo_kominkan",
       "dedupKey": "chuo_kominkan:2026-12-28:1000:中公書初め塾27日から申込開始",
@@ -354,6 +991,98 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/chuokominkan/oshirase/38719.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "1e99cf61-efb6-59ac-8dad-5950bc1a3ce1",
+      "facilityId": null,
+      "dedupKey": "ふじみ老人福祉センター体操室:2026-12-28:1000:event",
+      "title": "【富士見地区】子育てひろば",
+      "summary": "前橋市社会福祉協議会が案内する富士見地区の子育てサロンです。\n\n開催目安: 第4月曜日 10:00-12:00\n主体: 富士見地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-28",
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "venueName": "ふじみ老人福祉センター体操室",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "市内未就学児とその保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "df9b8ecd-2c25-570f-a16d-bcb36bb44877",
+      "facilityId": "azuma_kominkan",
+      "dedupKey": "azuma_kominkan:2026-12-28:1000:あずま",
+      "title": "あずま子育てひろば",
+      "summary": "前橋市社会福祉協議会が案内する東地区の子育てサロンです。\n\n開催目安: 第4月曜日 10:00-11:00\n主体: 東地区地域づくり協議会\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-28",
+      "startTime": "10:00",
+      "endTime": "11:00",
+      "venueName": "東公民館",
+      "address": "前橋市箱田町543番地1",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 47,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "未就園児(0歳~3歳児)及びその保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "3c9fc24b-dcf9-5632-a337-c1608b03cab6",
+      "facilityId": null,
+      "dedupKey": "前橋市第五コミュニティセンター:2026-12-28:1000:天川地区ぽかぽか",
+      "title": "天川地区子育てひろば ぽかぽか",
+      "summary": "前橋市社会福祉協議会が案内する文京地区の子育てサロンです。\n\n開催目安: 第4月曜日 10:00-11:30\n主体: 文京地区保推\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-28",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市第五コミュニティセンター",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "地区内の親子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "9dea44ab-9741-5871-8602-5d69383b8180",
+      "facilityId": "nankitsu_kominkan",
+      "dedupKey": "nankitsu_kominkan:2026-12-28:1000:子育て井戸端",
+      "title": "子育て井戸端サロン",
+      "summary": "前橋市社会福祉協議会が案内する南橘地区の子育てサロンです。\n\n開催目安: 第2,4月曜日 10:00-12:00\n実施場所: 南橘公民館、北消防署\n主体: 子育て井戸端サロン\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2026-12-28",
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "venueName": "南橘公民館",
+      "address": "前橋市日輪寺町158",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -456,6 +1185,77 @@
       "isCancelled": false
     },
     {
+      "id": "b27680cb-73d3-5c5b-afe3-81bbec0eca48",
+      "facilityId": "chuo_kominkan",
+      "dedupKey": "chuo_kominkan:2027-01-05:1000:子育てゆるいく",
+      "title": "子育てサロン ゆるいく",
+      "summary": "前橋市社会福祉協議会が案内する中部地区の子育てサロンです。\n\n開催目安: 火曜日 10:00-11:30\n実施場所: 楽歩道前橋公園・前橋市中央公民館\n主体: 子育てネットワークゆるいく\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-05",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市中央公民館",
+      "address": "前橋市本町二丁目12番1号",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て中の親と子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.facebook.com/yuruikugunma/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "6bebac80-11c4-50bb-a398-128ac3237a55",
+      "facilityId": null,
+      "dedupKey": "下阿内町公民館:2027-01-08:1530:下阿内町子育て支援の家",
+      "title": "下阿内町子育て支援の家",
+      "summary": "前橋市社会福祉協議会が案内する下川淵地区の子育てサロンです。\n\n開催目安: 第2、4金曜日 15:30-17:30\n主体: 下阿内町子育て支援の家\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-08",
+      "startTime": "15:30",
+      "endTime": "17:30",
+      "venueName": "下阿内町公民館",
+      "address": null,
+      "minAgeMonths": 72,
+      "maxAgeMonths": 143,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "小学生",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "91d6a8f7-3d40-5025-aea8-13f74712b784",
+      "facilityId": "kaigaya_kominkan",
+      "dedupKey": "kaigaya_kominkan:2027-01-09:1300:子育て支援サークルにこにこ",
+      "title": "子育て支援サークル にこにこ",
+      "summary": "前橋市社会福祉協議会が案内する桂萱地区の子育てサロンです。\n\n開催目安: 第2、4土曜日 13:00-16:00\n主体: 子育て支援サークル にこにこ\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-09",
+      "startTime": "13:00",
+      "endTime": "16:00",
+      "venueName": "桂萱公民館",
+      "address": "前橋市上泉町141番地3",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て世代(親のみもしくは親子)",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "5b2c5558-fe33-5b04-b6a0-513085ae0fcf",
       "facilityId": null,
       "dedupKey": "太陽の鐘:2027-01-09:1600:初打ちをします9日",
@@ -475,6 +1275,219 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/sangyokeizai/kankoseisaku/gyomu/9/43105.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "4a5948e4-3301-51b4-8f20-4dc9b3d7360f",
+      "facilityId": "nankitsu_kominkan",
+      "dedupKey": "nankitsu_kominkan:2027-01-11:1000:子育て井戸端",
+      "title": "子育て井戸端サロン",
+      "summary": "前橋市社会福祉協議会が案内する南橘地区の子育てサロンです。\n\n開催目安: 第2,4月曜日 10:00-12:00\n実施場所: 南橘公民館、北消防署\n主体: 子育て井戸端サロン\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-11",
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "venueName": "南橘公民館",
+      "address": "前橋市日輪寺町158",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "35ec3995-e417-5a5b-80b2-9d60aa5c9763",
+      "facilityId": null,
+      "dedupKey": "力丸町会議所:2027-01-11:1440:力丸町子育てサークル",
+      "title": "力丸町子育てサークル",
+      "summary": "前橋市社会福祉協議会が案内する下川淵地区の子育てサロンです。\n\n開催目安: 第2、3月曜日 14:40-17:00\n主体: 力丸町支えあいの会\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-11",
+      "startTime": "14:40",
+      "endTime": "17:00",
+      "venueName": "力丸町会議所",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "力丸町在住の方",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "74b423da-5177-55d1-8368-150e0719850a",
+      "facilityId": null,
+      "dedupKey": "前橋市ひろせ老人福祉センター:2027-01-12:1000:子育て広瀬どんぐりっ子",
+      "title": "【上川淵地区】子育てサロン「広瀬どんぐりっ子」",
+      "summary": "前橋市社会福祉協議会が案内する上川淵地区の子育てサロンです。\n\n開催目安: 第2火曜日 10:00-11:30\n主体: 子育てサロン 広瀬どんぐりっ子\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-12",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市ひろせ老人福祉センター",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "就園前の乳幼児と子育て中の親",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "998cffc0-86ca-51f2-81da-bd4d3735b6f0",
+      "facilityId": "kasukawa_jidoukan",
+      "dedupKey": "kasukawa_jidoukan:2027-01-12:1000:子育てきりんルーム",
+      "title": "子育てサロン きりんルーム",
+      "summary": "前橋市社会福祉協議会が案内する粕川地区の子育てサロンです。\n\n開催目安: 第2火曜日 10:00-12:00\n実施場所: 粕川児童館老人福祉センター、公民館他\n主体: 粕川地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-12",
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "venueName": "粕川児童館",
+      "address": "前橋市粕川町西田面204番地2",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "登園前の乳幼児と親",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "6757b2b4-ffd8-5229-8529-6cdfe4a01dec",
+      "facilityId": "chuo_kominkan",
+      "dedupKey": "chuo_kominkan:2027-01-12:1000:子育てゆるいく",
+      "title": "子育てサロン ゆるいく",
+      "summary": "前橋市社会福祉協議会が案内する中部地区の子育てサロンです。\n\n開催目安: 火曜日 10:00-11:30\n実施場所: 楽歩道前橋公園・前橋市中央公民館\n主体: 子育てネットワークゆるいく\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-12",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市中央公民館",
+      "address": "前橋市本町二丁目12番1号",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て中の親と子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.facebook.com/yuruikugunma/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "22cea1ce-1c95-550d-818d-43cc5feaebfc",
+      "facilityId": null,
+      "dedupKey": "黒田人形店2階:2027-01-12:1030:まちなか子育て",
+      "title": "まちなか子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する中部地区の子育てサロンです。\n\n開催目安: 第2火曜日 10:30-11:30\n主体: まちなか子育ての会\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-12",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "黒田人形店2階",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 23,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "おおよそ2歳未満の親子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.instagram.com/omotyahakuroda/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "eab007aa-8a8f-54b4-b829-c18320db2a61",
+      "facilityId": "kiyosato_kominkan",
+      "dedupKey": "kiyosato_kominkan:2027-01-13:1000:清里地区子育て",
+      "title": "清里地区子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する清里地区の子育てサロンです。\n\n開催目安: 第2,4水曜日 10:00-11:30\n主体: 清里地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-13",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "清里公民館",
+      "address": "前橋市青梨子町339番地1",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "ae3faf1d-3f15-58f8-8dc4-a1accdea6687",
+      "facilityId": "shimokawabuchi_kominkan",
+      "dedupKey": "shimokawabuchi_kominkan:2027-01-14:1000:下川淵地区子育て",
+      "title": "下川淵地区子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する下川淵地区の子育てサロンです。\n\n開催目安: 第2,4木曜日 10:00-11:30\n主体: 下川淵地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-14",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "下川淵公民館",
+      "address": "前橋市鶴光路町701番地",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "未就学児および子育て中の親",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.instagram.com/simokawafuchi_kosodatesalon/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "ebfc80d2-40cd-5338-b3e6-424b3cbea49c",
+      "facilityId": null,
+      "dedupKey": "市立図書館総社分館:2027-01-14:1030:そうじゃ子育て",
+      "title": "そうじゃ子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する総社地区の子育てサロンです。\n\n開催目安: 第2、4木曜日 10:30-11:30\n主体: 総社地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-14",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "市立図書館総社分館",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 47,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0~3歳の幼児とその保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -571,6 +1584,29 @@
       "isCancelled": false
     },
     {
+      "id": "fc280f0f-3b30-5775-b243-f97f6025dbc1",
+      "facilityId": "kamikawabuchi_kominkan",
+      "dedupKey": "kamikawabuchi_kominkan:2027-01-18:1000:かみかわ",
+      "title": "子育てひろば☆かみかわ",
+      "summary": "前橋市社会福祉協議会が案内する上川淵地区の子育てサロンです。\n\n開催目安: 第3月曜日 10:00-11:30\n主体: 上川淵地区地域づくり協議会\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-18",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "上川淵公民館",
+      "address": "前橋市後閑町35番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て世帯",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "de7c0dd1-5cb8-5991-af74-ee31225fdb1d",
       "facilityId": "genki21_hiroba",
       "dedupKey": "genki21_hiroba:2027-01-18:1300:子育て相談",
@@ -594,6 +1630,123 @@
       "isCancelled": false
     },
     {
+      "id": "a9f618cb-11a0-500d-9cd9-0273879a8f97",
+      "facilityId": null,
+      "dedupKey": "力丸町会議所:2027-01-18:1440:力丸町子育てサークル",
+      "title": "力丸町子育てサークル",
+      "summary": "前橋市社会福祉協議会が案内する下川淵地区の子育てサロンです。\n\n開催目安: 第2、3月曜日 14:40-17:00\n主体: 力丸町支えあいの会\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-18",
+      "startTime": "14:40",
+      "endTime": "17:00",
+      "venueName": "力丸町会議所",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "力丸町在住の方",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "5c1e83b9-b232-549c-9e3c-a4eafdc93c39",
+      "facilityId": "motosoja_service_center",
+      "dedupKey": "motosoja_service_center:2027-01-19:1000:子育てかえるっ子",
+      "title": "【元総社地区】子育てサロン「かえるっ子」",
+      "summary": "前橋市社会福祉協議会が案内する元総社地区の子育てサロンです。\n\n開催目安: 第3火曜日 10:00-11:30\n主体: 元総社地区ボランティア連絡会\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-19",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "元総社市民サービスセンター",
+      "address": "前橋市元総社町三丁目1番地1",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "未就園児",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "ba600894-d5c4-5bb1-9fec-05085d45787a",
+      "facilityId": "chuo_kominkan",
+      "dedupKey": "chuo_kominkan:2027-01-19:1000:子育てゆるいく",
+      "title": "子育てサロン ゆるいく",
+      "summary": "前橋市社会福祉協議会が案内する中部地区の子育てサロンです。\n\n開催目安: 火曜日 10:00-11:30\n実施場所: 楽歩道前橋公園・前橋市中央公民館\n主体: 子育てネットワークゆるいく\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-19",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市中央公民館",
+      "address": "前橋市本町二丁目12番1号",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て中の親と子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.facebook.com/yuruikugunma/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "ffc0ac50-6d41-5f84-9298-bb296bf15b98",
+      "facilityId": null,
+      "dedupKey": "荒砥保育所:2027-01-20:1000:子育てこじかクラブ",
+      "title": "【城南地区】子育てサロン「こじかクラブ」",
+      "summary": "前橋市社会福祉協議会が案内する城南地区の子育てサロンです。\n\n開催目安: 第3水曜日 10:00-11:30\n主体: こじかクラブ\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-20",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "荒砥保育所",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "未就園児および子育て中の保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "2b9e19e5-a5b4-5095-bf97-22fb87a17748",
+      "facilityId": "daisan_community",
+      "dedupKey": "daisan_community:2027-01-20:1000:子育てひまわり",
+      "title": "子育てサロンひまわり",
+      "summary": "前橋市社会福祉協議会が案内する岩神地区の子育てサロンです。\n\n開催目安: 第3水曜日 10:00-11:30\n主体: 北部地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-20",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "第三コミュニティセンター",
+      "address": "前橋市岩神町三丁目1番1号",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 47,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "主に0~3歳程度の親と子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "ea6f65e3-bb66-5e07-8da4-bf87c1373230",
       "facilityId": "genki21_hiroba",
       "dedupKey": "genki21_hiroba:2027-01-21:1100:親子睡眠",
@@ -613,6 +1766,54 @@
         "話す"
       ],
       "primarySourceUrl": "https://kosodate-hiroba.jp/news/18338/",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "36957013-96f6-5091-8e72-efbcd7341050",
+      "facilityId": null,
+      "dedupKey": "堀之下町公民館:2027-01-21:1530:子育て堀之下ベース",
+      "title": "【桂萱地区】子育てサロン「堀之下ベース」",
+      "summary": "前橋市社会福祉協議会が案内する桂萱地区の子育てサロンです。\n\n開催目安: 第3木曜日 15:30-17:30\n主体: 堀之下町まちの応援隊\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-21",
+      "startTime": "15:30",
+      "endTime": "17:30",
+      "venueName": "堀之下町公民館",
+      "address": null,
+      "minAgeMonths": 72,
+      "maxAgeMonths": 143,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "どなたでも(小学生放課後居場所)",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://horinoshita.com/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "d3bc40cf-3ab7-5288-bf15-5c78746ddaa3",
+      "facilityId": null,
+      "dedupKey": "下阿内町公民館:2027-01-22:1530:下阿内町子育て支援の家",
+      "title": "下阿内町子育て支援の家",
+      "summary": "前橋市社会福祉協議会が案内する下川淵地区の子育てサロンです。\n\n開催目安: 第2、4金曜日 15:30-17:30\n主体: 下阿内町子育て支援の家\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-22",
+      "startTime": "15:30",
+      "endTime": "17:30",
+      "venueName": "下阿内町公民館",
+      "address": null,
+      "minAgeMonths": 72,
+      "maxAgeMonths": 143,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "小学生",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -663,6 +1864,121 @@
       "isCancelled": false
     },
     {
+      "id": "f48bb03e-4a1d-59d3-a0e1-5371bae08620",
+      "facilityId": "kaigaya_kominkan",
+      "dedupKey": "kaigaya_kominkan:2027-01-23:1300:子育て支援サークルにこにこ",
+      "title": "子育て支援サークル にこにこ",
+      "summary": "前橋市社会福祉協議会が案内する桂萱地区の子育てサロンです。\n\n開催目安: 第2、4土曜日 13:00-16:00\n主体: 子育て支援サークル にこにこ\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-23",
+      "startTime": "13:00",
+      "endTime": "16:00",
+      "venueName": "桂萱公民館",
+      "address": "前橋市上泉町141番地3",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て世代(親のみもしくは親子)",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "49cac317-e490-5740-bc14-efc222b11573",
+      "facilityId": null,
+      "dedupKey": "ふじみ老人福祉センター体操室:2027-01-25:1000:event",
+      "title": "【富士見地区】子育てひろば",
+      "summary": "前橋市社会福祉協議会が案内する富士見地区の子育てサロンです。\n\n開催目安: 第4月曜日 10:00-12:00\n主体: 富士見地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-25",
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "venueName": "ふじみ老人福祉センター体操室",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "市内未就学児とその保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "25372884-9cfc-5528-a009-643a4168a930",
+      "facilityId": "azuma_kominkan",
+      "dedupKey": "azuma_kominkan:2027-01-25:1000:あずま",
+      "title": "あずま子育てひろば",
+      "summary": "前橋市社会福祉協議会が案内する東地区の子育てサロンです。\n\n開催目安: 第4月曜日 10:00-11:00\n主体: 東地区地域づくり協議会\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-25",
+      "startTime": "10:00",
+      "endTime": "11:00",
+      "venueName": "東公民館",
+      "address": "前橋市箱田町543番地1",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 47,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "未就園児(0歳~3歳児)及びその保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "ab717d86-2284-5c2a-84da-1f43968c28b1",
+      "facilityId": null,
+      "dedupKey": "前橋市第五コミュニティセンター:2027-01-25:1000:天川地区ぽかぽか",
+      "title": "天川地区子育てひろば ぽかぽか",
+      "summary": "前橋市社会福祉協議会が案内する文京地区の子育てサロンです。\n\n開催目安: 第4月曜日 10:00-11:30\n主体: 文京地区保推\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-25",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市第五コミュニティセンター",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "地区内の親子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "aaa13c51-9420-5c27-bb2e-53efcf27e771",
+      "facilityId": "nankitsu_kominkan",
+      "dedupKey": "nankitsu_kominkan:2027-01-25:1000:子育て井戸端",
+      "title": "子育て井戸端サロン",
+      "summary": "前橋市社会福祉協議会が案内する南橘地区の子育てサロンです。\n\n開催目安: 第2,4月曜日 10:00-12:00\n実施場所: 南橘公民館、北消防署\n主体: 子育て井戸端サロン\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-25",
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "venueName": "南橘公民館",
+      "address": "前橋市日輪寺町158",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "9bcd8332-9347-594f-8709-fe09b8eda489",
       "facilityId": "genki21_hiroba",
       "dedupKey": "genki21_hiroba:2027-01-25:1300:子育て相談",
@@ -686,6 +2002,54 @@
       "isCancelled": false
     },
     {
+      "id": "76425bdf-ca90-5814-bab3-b8fd97af4a06",
+      "facilityId": "chuo_kominkan",
+      "dedupKey": "chuo_kominkan:2027-01-26:1000:子育てゆるいく",
+      "title": "子育てサロン ゆるいく",
+      "summary": "前橋市社会福祉協議会が案内する中部地区の子育てサロンです。\n\n開催目安: 火曜日 10:00-11:30\n実施場所: 楽歩道前橋公園・前橋市中央公民館\n主体: 子育てネットワークゆるいく\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-26",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市中央公民館",
+      "address": "前橋市本町二丁目12番1号",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て中の親と子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.facebook.com/yuruikugunma/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "69e49239-d4eb-5b40-913c-3d269bce092d",
+      "facilityId": "kiyosato_kominkan",
+      "dedupKey": "kiyosato_kominkan:2027-01-27:1000:清里地区子育て",
+      "title": "清里地区子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する清里地区の子育てサロンです。\n\n開催目安: 第2,4水曜日 10:00-11:30\n主体: 清里地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-27",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "清里公民館",
+      "address": "前橋市青梨子町339番地1",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "ab989352-90e8-5368-854c-f348a5e1a428",
       "facilityId": "kaigaya_kominkan",
       "dedupKey": "kaigaya_kominkan:2027-01-27:1330:学んで整う群馬の温泉と整うヨガ",
@@ -705,6 +2069,102 @@
         "動く"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/kosodate_kyoiku/5_1/2_1/4/51814.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "8c722815-655c-5edc-a979-f58fd2c3b1f5",
+      "facilityId": "sogo_fukushi_kaikan",
+      "dedupKey": "sogo_fukushi_kaikan:2027-01-28:1000:子育てサマンサ",
+      "title": "【芳賀地区】子育てサロン「サマンサ」",
+      "summary": "前橋市社会福祉協議会が案内する芳賀地区の子育てサロンです。\n\n開催目安: 第4木曜日 10:00-11:30\n主体: NPO カウンセリング&コミュニケーション・μ\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-28",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市総合福祉会館",
+      "address": "前橋市日吉町二丁目17番地10",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子どもおよび保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.npo-ccm.org/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "14c278d1-2231-5e85-a91d-78ef5aba1836",
+      "facilityId": "shimokawabuchi_kominkan",
+      "dedupKey": "shimokawabuchi_kominkan:2027-01-28:1000:下川淵地区子育て",
+      "title": "下川淵地区子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する下川淵地区の子育てサロンです。\n\n開催目安: 第2,4木曜日 10:00-11:30\n主体: 下川淵地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-28",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "下川淵公民館",
+      "address": "前橋市鶴光路町701番地",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "未就学児および子育て中の親",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.instagram.com/simokawafuchi_kosodatesalon/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "0cbba214-8e54-5bd6-87cc-00a02166554c",
+      "facilityId": null,
+      "dedupKey": "市立図書館総社分館:2027-01-28:1030:そうじゃ子育て",
+      "title": "そうじゃ子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する総社地区の子育てサロンです。\n\n開催目安: 第2、4木曜日 10:30-11:30\n主体: 総社地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-28",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "市立図書館総社分館",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 47,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0~3歳の幼児とその保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "55437469-075d-5fbc-9a5f-4689efecb031",
+      "facilityId": "kaigaya_kominkan",
+      "dedupKey": "kaigaya_kominkan:2027-01-29:1000:子育て萱の芽",
+      "title": "子育てサロン 萱の芽",
+      "summary": "前橋市社会福祉協議会が案内する桂萱地区の子育てサロンです。\n\n開催目安: 最終金曜日 10:00-11:30\n主体: 桂萱地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-01-29",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "桂萱公民館",
+      "address": "前橋市上泉町141番地3",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 47,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "子育て中の親子(0歳~3歳)",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -757,6 +2217,31 @@
       "subSourceUrls": [
         "https://www.instagram.com/akagi_white_week/",
         "https://www.instagram.com/maebashi_trip/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "3df438e6-21ae-54d0-bc6c-4665d6799f12",
+      "facilityId": "chuo_kominkan",
+      "dedupKey": "chuo_kominkan:2027-02-02:1000:子育てゆるいく",
+      "title": "子育てサロン ゆるいく",
+      "summary": "前橋市社会福祉協議会が案内する中部地区の子育てサロンです。\n\n開催目安: 火曜日 10:00-11:30\n実施場所: 楽歩道前橋公園・前橋市中央公民館\n主体: 子育てネットワークゆるいく\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-02",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市中央公民館",
+      "address": "前橋市本町二丁目12番1号",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て中の親と子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.facebook.com/yuruikugunma/"
       ],
       "isCancelled": false
     },
@@ -836,6 +2321,219 @@
       "isCancelled": false
     },
     {
+      "id": "31e45b18-a75e-5192-8cc8-4c0bfc962d52",
+      "facilityId": "nankitsu_kominkan",
+      "dedupKey": "nankitsu_kominkan:2027-02-08:1000:子育て井戸端",
+      "title": "子育て井戸端サロン",
+      "summary": "前橋市社会福祉協議会が案内する南橘地区の子育てサロンです。\n\n開催目安: 第2,4月曜日 10:00-12:00\n実施場所: 南橘公民館、北消防署\n主体: 子育て井戸端サロン\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-08",
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "venueName": "南橘公民館",
+      "address": "前橋市日輪寺町158",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "c0cc980b-dfec-5ed5-9462-5f6496ce0f06",
+      "facilityId": null,
+      "dedupKey": "力丸町会議所:2027-02-08:1440:力丸町子育てサークル",
+      "title": "力丸町子育てサークル",
+      "summary": "前橋市社会福祉協議会が案内する下川淵地区の子育てサロンです。\n\n開催目安: 第2、3月曜日 14:40-17:00\n主体: 力丸町支えあいの会\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-08",
+      "startTime": "14:40",
+      "endTime": "17:00",
+      "venueName": "力丸町会議所",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "力丸町在住の方",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "71eeb107-8fb7-50f1-8159-245cb59df390",
+      "facilityId": null,
+      "dedupKey": "前橋市ひろせ老人福祉センター:2027-02-09:1000:子育て広瀬どんぐりっ子",
+      "title": "【上川淵地区】子育てサロン「広瀬どんぐりっ子」",
+      "summary": "前橋市社会福祉協議会が案内する上川淵地区の子育てサロンです。\n\n開催目安: 第2火曜日 10:00-11:30\n主体: 子育てサロン 広瀬どんぐりっ子\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-09",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市ひろせ老人福祉センター",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "就園前の乳幼児と子育て中の親",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "af373b28-5dc3-5a8e-8a6d-ea52b36ed77e",
+      "facilityId": "kasukawa_jidoukan",
+      "dedupKey": "kasukawa_jidoukan:2027-02-09:1000:子育てきりんルーム",
+      "title": "子育てサロン きりんルーム",
+      "summary": "前橋市社会福祉協議会が案内する粕川地区の子育てサロンです。\n\n開催目安: 第2火曜日 10:00-12:00\n実施場所: 粕川児童館老人福祉センター、公民館他\n主体: 粕川地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-09",
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "venueName": "粕川児童館",
+      "address": "前橋市粕川町西田面204番地2",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "登園前の乳幼児と親",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "0a045c72-dc37-5840-a63f-0aa23989cbf8",
+      "facilityId": "chuo_kominkan",
+      "dedupKey": "chuo_kominkan:2027-02-09:1000:子育てゆるいく",
+      "title": "子育てサロン ゆるいく",
+      "summary": "前橋市社会福祉協議会が案内する中部地区の子育てサロンです。\n\n開催目安: 火曜日 10:00-11:30\n実施場所: 楽歩道前橋公園・前橋市中央公民館\n主体: 子育てネットワークゆるいく\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-09",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市中央公民館",
+      "address": "前橋市本町二丁目12番1号",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て中の親と子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.facebook.com/yuruikugunma/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "391b71dd-5e59-5c43-ba1f-6209c2258a2c",
+      "facilityId": null,
+      "dedupKey": "黒田人形店2階:2027-02-09:1030:まちなか子育て",
+      "title": "まちなか子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する中部地区の子育てサロンです。\n\n開催目安: 第2火曜日 10:30-11:30\n主体: まちなか子育ての会\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-09",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "黒田人形店2階",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 23,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "おおよそ2歳未満の親子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.instagram.com/omotyahakuroda/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "4d73e7b8-7ed1-5f05-9b0f-f7e6dc8b0746",
+      "facilityId": "kiyosato_kominkan",
+      "dedupKey": "kiyosato_kominkan:2027-02-10:1000:清里地区子育て",
+      "title": "清里地区子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する清里地区の子育てサロンです。\n\n開催目安: 第2,4水曜日 10:00-11:30\n主体: 清里地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-10",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "清里公民館",
+      "address": "前橋市青梨子町339番地1",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "974c3d5e-f0c0-52c1-8d5a-e357fa06ca33",
+      "facilityId": "shimokawabuchi_kominkan",
+      "dedupKey": "shimokawabuchi_kominkan:2027-02-11:1000:下川淵地区子育て",
+      "title": "下川淵地区子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する下川淵地区の子育てサロンです。\n\n開催目安: 第2,4木曜日 10:00-11:30\n主体: 下川淵地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-11",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "下川淵公民館",
+      "address": "前橋市鶴光路町701番地",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "未就学児および子育て中の親",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.instagram.com/simokawafuchi_kosodatesalon/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "cd7bfdcb-cf4f-5eb9-bf42-a9357768b0da",
+      "facilityId": null,
+      "dedupKey": "市立図書館総社分館:2027-02-11:1030:そうじゃ子育て",
+      "title": "そうじゃ子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する総社地区の子育てサロンです。\n\n開催目安: 第2、4木曜日 10:30-11:30\n主体: 総社地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-11",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "市立図書館総社分館",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 47,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0~3歳の幼児とその保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "9f8ca39a-78b9-57bb-9ceb-914de5321c3f",
       "facilityId": "daiyon_community",
       "dedupKey": "daiyon_community:2027-02-12:1000:ベビープログラムbpをします",
@@ -859,6 +2557,217 @@
       "isCancelled": false
     },
     {
+      "id": "03338b2c-8ba5-57b1-92a8-499d23e01127",
+      "facilityId": null,
+      "dedupKey": "下阿内町公民館:2027-02-12:1530:下阿内町子育て支援の家",
+      "title": "下阿内町子育て支援の家",
+      "summary": "前橋市社会福祉協議会が案内する下川淵地区の子育てサロンです。\n\n開催目安: 第2、4金曜日 15:30-17:30\n主体: 下阿内町子育て支援の家\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-12",
+      "startTime": "15:30",
+      "endTime": "17:30",
+      "venueName": "下阿内町公民館",
+      "address": null,
+      "minAgeMonths": 72,
+      "maxAgeMonths": 143,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "小学生",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "3ee4c897-5f83-5b44-ad23-6bbeba2b3e1f",
+      "facilityId": "kaigaya_kominkan",
+      "dedupKey": "kaigaya_kominkan:2027-02-13:1300:子育て支援サークルにこにこ",
+      "title": "子育て支援サークル にこにこ",
+      "summary": "前橋市社会福祉協議会が案内する桂萱地区の子育てサロンです。\n\n開催目安: 第2、4土曜日 13:00-16:00\n主体: 子育て支援サークル にこにこ\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-13",
+      "startTime": "13:00",
+      "endTime": "16:00",
+      "venueName": "桂萱公民館",
+      "address": "前橋市上泉町141番地3",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て世代(親のみもしくは親子)",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "21c12332-b9af-5456-acaf-7c9fff9525a1",
+      "facilityId": "kamikawabuchi_kominkan",
+      "dedupKey": "kamikawabuchi_kominkan:2027-02-15:1000:かみかわ",
+      "title": "子育てひろば☆かみかわ",
+      "summary": "前橋市社会福祉協議会が案内する上川淵地区の子育てサロンです。\n\n開催目安: 第3月曜日 10:00-11:30\n主体: 上川淵地区地域づくり協議会\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-15",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "上川淵公民館",
+      "address": "前橋市後閑町35番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て世帯",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "23f92b17-556d-5fbb-852c-da487b123a3b",
+      "facilityId": null,
+      "dedupKey": "力丸町会議所:2027-02-15:1440:力丸町子育てサークル",
+      "title": "力丸町子育てサークル",
+      "summary": "前橋市社会福祉協議会が案内する下川淵地区の子育てサロンです。\n\n開催目安: 第2、3月曜日 14:40-17:00\n主体: 力丸町支えあいの会\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-15",
+      "startTime": "14:40",
+      "endTime": "17:00",
+      "venueName": "力丸町会議所",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "力丸町在住の方",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "9a7e6cc8-57f8-53dc-8ced-33ec3aebff68",
+      "facilityId": "motosoja_service_center",
+      "dedupKey": "motosoja_service_center:2027-02-16:1000:子育てかえるっ子",
+      "title": "【元総社地区】子育てサロン「かえるっ子」",
+      "summary": "前橋市社会福祉協議会が案内する元総社地区の子育てサロンです。\n\n開催目安: 第3火曜日 10:00-11:30\n主体: 元総社地区ボランティア連絡会\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-16",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "元総社市民サービスセンター",
+      "address": "前橋市元総社町三丁目1番地1",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "未就園児",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "7b214af8-47bb-553a-a1d7-19a5b032fef8",
+      "facilityId": "chuo_kominkan",
+      "dedupKey": "chuo_kominkan:2027-02-16:1000:子育てゆるいく",
+      "title": "子育てサロン ゆるいく",
+      "summary": "前橋市社会福祉協議会が案内する中部地区の子育てサロンです。\n\n開催目安: 火曜日 10:00-11:30\n実施場所: 楽歩道前橋公園・前橋市中央公民館\n主体: 子育てネットワークゆるいく\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-16",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市中央公民館",
+      "address": "前橋市本町二丁目12番1号",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て中の親と子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.facebook.com/yuruikugunma/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "20caa1ba-5c6c-5886-9259-a48c909434b1",
+      "facilityId": null,
+      "dedupKey": "荒砥保育所:2027-02-17:1000:子育てこじかクラブ",
+      "title": "【城南地区】子育てサロン「こじかクラブ」",
+      "summary": "前橋市社会福祉協議会が案内する城南地区の子育てサロンです。\n\n開催目安: 第3水曜日 10:00-11:30\n主体: こじかクラブ\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-17",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "荒砥保育所",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "未就園児および子育て中の保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "0731f699-404a-571e-a9dc-07f01da33553",
+      "facilityId": "daisan_community",
+      "dedupKey": "daisan_community:2027-02-17:1000:子育てひまわり",
+      "title": "子育てサロンひまわり",
+      "summary": "前橋市社会福祉協議会が案内する岩神地区の子育てサロンです。\n\n開催目安: 第3水曜日 10:00-11:30\n主体: 北部地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-17",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "第三コミュニティセンター",
+      "address": "前橋市岩神町三丁目1番1号",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 47,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "主に0~3歳程度の親と子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "89feb516-a109-59b3-8190-b83f1c001f6f",
+      "facilityId": null,
+      "dedupKey": "堀之下町公民館:2027-02-18:1530:子育て堀之下ベース",
+      "title": "【桂萱地区】子育てサロン「堀之下ベース」",
+      "summary": "前橋市社会福祉協議会が案内する桂萱地区の子育てサロンです。\n\n開催目安: 第3木曜日 15:30-17:30\n主体: 堀之下町まちの応援隊\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-18",
+      "startTime": "15:30",
+      "endTime": "17:30",
+      "venueName": "堀之下町公民館",
+      "address": null,
+      "minAgeMonths": 72,
+      "maxAgeMonths": 143,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "どなたでも(小学生放課後居場所)",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://horinoshita.com/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "da3121d1-9f71-591c-bc54-9ef72ea93291",
       "facilityId": "daiyon_community",
       "dedupKey": "daiyon_community:2027-02-19:1000:ベビープログラムbpをします",
@@ -878,6 +2787,219 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/chuokominkan/gyomu/1/47270.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "4924c179-c4a3-5be3-b47a-9db05a4eb6b6",
+      "facilityId": null,
+      "dedupKey": "ふじみ老人福祉センター体操室:2027-02-22:1000:event",
+      "title": "【富士見地区】子育てひろば",
+      "summary": "前橋市社会福祉協議会が案内する富士見地区の子育てサロンです。\n\n開催目安: 第4月曜日 10:00-12:00\n主体: 富士見地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-22",
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "venueName": "ふじみ老人福祉センター体操室",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "市内未就学児とその保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "6a636e6b-7d70-5f97-847a-776c04bca45b",
+      "facilityId": "azuma_kominkan",
+      "dedupKey": "azuma_kominkan:2027-02-22:1000:あずま",
+      "title": "あずま子育てひろば",
+      "summary": "前橋市社会福祉協議会が案内する東地区の子育てサロンです。\n\n開催目安: 第4月曜日 10:00-11:00\n主体: 東地区地域づくり協議会\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-22",
+      "startTime": "10:00",
+      "endTime": "11:00",
+      "venueName": "東公民館",
+      "address": "前橋市箱田町543番地1",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 47,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "未就園児(0歳~3歳児)及びその保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "21177c8a-13d6-5380-85ec-44e0d4a2a895",
+      "facilityId": null,
+      "dedupKey": "前橋市第五コミュニティセンター:2027-02-22:1000:天川地区ぽかぽか",
+      "title": "天川地区子育てひろば ぽかぽか",
+      "summary": "前橋市社会福祉協議会が案内する文京地区の子育てサロンです。\n\n開催目安: 第4月曜日 10:00-11:30\n主体: 文京地区保推\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-22",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市第五コミュニティセンター",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "地区内の親子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "106c7119-3134-5bd8-96ab-1e11d4bd103b",
+      "facilityId": "nankitsu_kominkan",
+      "dedupKey": "nankitsu_kominkan:2027-02-22:1000:子育て井戸端",
+      "title": "子育て井戸端サロン",
+      "summary": "前橋市社会福祉協議会が案内する南橘地区の子育てサロンです。\n\n開催目安: 第2,4月曜日 10:00-12:00\n実施場所: 南橘公民館、北消防署\n主体: 子育て井戸端サロン\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-22",
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "venueName": "南橘公民館",
+      "address": "前橋市日輪寺町158",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "df92f8f3-5255-55fd-8e12-ea96a94413de",
+      "facilityId": "chuo_kominkan",
+      "dedupKey": "chuo_kominkan:2027-02-23:1000:子育てゆるいく",
+      "title": "子育てサロン ゆるいく",
+      "summary": "前橋市社会福祉協議会が案内する中部地区の子育てサロンです。\n\n開催目安: 火曜日 10:00-11:30\n実施場所: 楽歩道前橋公園・前橋市中央公民館\n主体: 子育てネットワークゆるいく\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-23",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市中央公民館",
+      "address": "前橋市本町二丁目12番1号",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て中の親と子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.facebook.com/yuruikugunma/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "521bcdba-6391-53ba-8abf-59fbd31350ef",
+      "facilityId": "kiyosato_kominkan",
+      "dedupKey": "kiyosato_kominkan:2027-02-24:1000:清里地区子育て",
+      "title": "清里地区子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する清里地区の子育てサロンです。\n\n開催目安: 第2,4水曜日 10:00-11:30\n主体: 清里地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-24",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "清里公民館",
+      "address": "前橋市青梨子町339番地1",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "d0d7aaf1-8572-50a1-825f-5921d91a53a7",
+      "facilityId": "sogo_fukushi_kaikan",
+      "dedupKey": "sogo_fukushi_kaikan:2027-02-25:1000:子育てサマンサ",
+      "title": "【芳賀地区】子育てサロン「サマンサ」",
+      "summary": "前橋市社会福祉協議会が案内する芳賀地区の子育てサロンです。\n\n開催目安: 第4木曜日 10:00-11:30\n主体: NPO カウンセリング&コミュニケーション・μ\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-25",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市総合福祉会館",
+      "address": "前橋市日吉町二丁目17番地10",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子どもおよび保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.npo-ccm.org/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "c243c9ae-de55-5892-be39-479ea17a46c7",
+      "facilityId": "shimokawabuchi_kominkan",
+      "dedupKey": "shimokawabuchi_kominkan:2027-02-25:1000:下川淵地区子育て",
+      "title": "下川淵地区子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する下川淵地区の子育てサロンです。\n\n開催目安: 第2,4木曜日 10:00-11:30\n主体: 下川淵地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-25",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "下川淵公民館",
+      "address": "前橋市鶴光路町701番地",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "未就学児および子育て中の親",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.instagram.com/simokawafuchi_kosodatesalon/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "9d75578d-332a-565d-8dc0-057ecd20107d",
+      "facilityId": null,
+      "dedupKey": "市立図書館総社分館:2027-02-25:1030:そうじゃ子育て",
+      "title": "そうじゃ子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する総社地区の子育てサロンです。\n\n開催目安: 第2、4木曜日 10:30-11:30\n主体: 総社地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-25",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "市立図書館総社分館",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 47,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0~3歳の幼児とその保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -905,6 +3027,52 @@
       "isCancelled": false
     },
     {
+      "id": "1f31c646-1583-5ffc-9b6a-3c498ad15112",
+      "facilityId": "kaigaya_kominkan",
+      "dedupKey": "kaigaya_kominkan:2027-02-26:1000:子育て萱の芽",
+      "title": "子育てサロン 萱の芽",
+      "summary": "前橋市社会福祉協議会が案内する桂萱地区の子育てサロンです。\n\n開催目安: 最終金曜日 10:00-11:30\n主体: 桂萱地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-26",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "桂萱公民館",
+      "address": "前橋市上泉町141番地3",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 47,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "子育て中の親子(0歳~3歳)",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "7b4180bd-dccc-50dc-8f89-95f0abdf845a",
+      "facilityId": null,
+      "dedupKey": "下阿内町公民館:2027-02-26:1530:下阿内町子育て支援の家",
+      "title": "下阿内町子育て支援の家",
+      "summary": "前橋市社会福祉協議会が案内する下川淵地区の子育てサロンです。\n\n開催目安: 第2、4金曜日 15:30-17:30\n主体: 下阿内町子育て支援の家\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-26",
+      "startTime": "15:30",
+      "endTime": "17:30",
+      "venueName": "下阿内町公民館",
+      "address": null,
+      "minAgeMonths": 72,
+      "maxAgeMonths": 143,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "小学生",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "247a177c-6530-5f55-a6d1-2b10128c81b9",
       "facilityId": null,
       "dedupKey": "前橋総合卸売市場前橋市東片貝町398番地:2027-02-27:0815:前橋総合卸売市場だんべえ市",
@@ -925,6 +3093,54 @@
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/noseibu/nosei/oshirase/23339.html",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "fb373cd3-77a0-5eda-aeff-7cfa8da939a3",
+      "facilityId": "kaigaya_kominkan",
+      "dedupKey": "kaigaya_kominkan:2027-02-27:1300:子育て支援サークルにこにこ",
+      "title": "子育て支援サークル にこにこ",
+      "summary": "前橋市社会福祉協議会が案内する桂萱地区の子育てサロンです。\n\n開催目安: 第2、4土曜日 13:00-16:00\n主体: 子育て支援サークル にこにこ\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-02-27",
+      "startTime": "13:00",
+      "endTime": "16:00",
+      "venueName": "桂萱公民館",
+      "address": "前橋市上泉町141番地3",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て世代(親のみもしくは親子)",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "8584037b-d518-5e10-aafc-689d604487ff",
+      "facilityId": "chuo_kominkan",
+      "dedupKey": "chuo_kominkan:2027-03-02:1000:子育てゆるいく",
+      "title": "子育てサロン ゆるいく",
+      "summary": "前橋市社会福祉協議会が案内する中部地区の子育てサロンです。\n\n開催目安: 火曜日 10:00-11:30\n実施場所: 楽歩道前橋公園・前橋市中央公民館\n主体: 子育てネットワークゆるいく\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-02",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市中央公民館",
+      "address": "前橋市本町二丁目12番1号",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て中の親と子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.facebook.com/yuruikugunma/"
+      ],
       "isCancelled": false
     },
     {
@@ -951,6 +3167,148 @@
       "isCancelled": false
     },
     {
+      "id": "d4d0032c-8300-5ea3-b72d-990646bebedc",
+      "facilityId": "nankitsu_kominkan",
+      "dedupKey": "nankitsu_kominkan:2027-03-08:1000:子育て井戸端",
+      "title": "子育て井戸端サロン",
+      "summary": "前橋市社会福祉協議会が案内する南橘地区の子育てサロンです。\n\n開催目安: 第2,4月曜日 10:00-12:00\n実施場所: 南橘公民館、北消防署\n主体: 子育て井戸端サロン\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-08",
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "venueName": "南橘公民館",
+      "address": "前橋市日輪寺町158",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "8b4bd09b-6f23-505c-9dcc-9af7dbcb8caf",
+      "facilityId": null,
+      "dedupKey": "力丸町会議所:2027-03-08:1440:力丸町子育てサークル",
+      "title": "力丸町子育てサークル",
+      "summary": "前橋市社会福祉協議会が案内する下川淵地区の子育てサロンです。\n\n開催目安: 第2、3月曜日 14:40-17:00\n主体: 力丸町支えあいの会\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-08",
+      "startTime": "14:40",
+      "endTime": "17:00",
+      "venueName": "力丸町会議所",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "力丸町在住の方",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "47760fa9-0234-588c-a043-dbfa9539280f",
+      "facilityId": null,
+      "dedupKey": "前橋市ひろせ老人福祉センター:2027-03-09:1000:子育て広瀬どんぐりっ子",
+      "title": "【上川淵地区】子育てサロン「広瀬どんぐりっ子」",
+      "summary": "前橋市社会福祉協議会が案内する上川淵地区の子育てサロンです。\n\n開催目安: 第2火曜日 10:00-11:30\n主体: 子育てサロン 広瀬どんぐりっ子\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-09",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市ひろせ老人福祉センター",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "就園前の乳幼児と子育て中の親",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "6737d8bd-abea-5143-ba8b-01bec9facca6",
+      "facilityId": "kasukawa_jidoukan",
+      "dedupKey": "kasukawa_jidoukan:2027-03-09:1000:子育てきりんルーム",
+      "title": "子育てサロン きりんルーム",
+      "summary": "前橋市社会福祉協議会が案内する粕川地区の子育てサロンです。\n\n開催目安: 第2火曜日 10:00-12:00\n実施場所: 粕川児童館老人福祉センター、公民館他\n主体: 粕川地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-09",
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "venueName": "粕川児童館",
+      "address": "前橋市粕川町西田面204番地2",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "登園前の乳幼児と親",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "d08bc85e-76f1-500e-b1ed-a6d3ead0e713",
+      "facilityId": "chuo_kominkan",
+      "dedupKey": "chuo_kominkan:2027-03-09:1000:子育てゆるいく",
+      "title": "子育てサロン ゆるいく",
+      "summary": "前橋市社会福祉協議会が案内する中部地区の子育てサロンです。\n\n開催目安: 火曜日 10:00-11:30\n実施場所: 楽歩道前橋公園・前橋市中央公民館\n主体: 子育てネットワークゆるいく\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-09",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市中央公民館",
+      "address": "前橋市本町二丁目12番1号",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て中の親と子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.facebook.com/yuruikugunma/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "fc99b531-b470-51ae-995d-9af40b0ae54c",
+      "facilityId": null,
+      "dedupKey": "黒田人形店2階:2027-03-09:1030:まちなか子育て",
+      "title": "まちなか子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する中部地区の子育てサロンです。\n\n開催目安: 第2火曜日 10:30-11:30\n主体: まちなか子育ての会\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-09",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "黒田人形店2階",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 23,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "おおよそ2歳未満の親子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.instagram.com/omotyahakuroda/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "fe91e0eb-0f4d-5dd8-bce3-4540322dc6e9",
       "facilityId": "chuo_kominkan",
       "dedupKey": "chuo_kominkan:2027-03-09:any:明治安田生命包括連携協定事業わた",
@@ -970,6 +3328,547 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/chuokominkan/oshirase/51826.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "9fbb31e4-321b-5aaf-a17f-9ea7155639ed",
+      "facilityId": "kiyosato_kominkan",
+      "dedupKey": "kiyosato_kominkan:2027-03-10:1000:清里地区子育て",
+      "title": "清里地区子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する清里地区の子育てサロンです。\n\n開催目安: 第2,4水曜日 10:00-11:30\n主体: 清里地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-10",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "清里公民館",
+      "address": "前橋市青梨子町339番地1",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "362c468c-a5b0-5279-a882-de93e306d7c2",
+      "facilityId": "shimokawabuchi_kominkan",
+      "dedupKey": "shimokawabuchi_kominkan:2027-03-11:1000:下川淵地区子育て",
+      "title": "下川淵地区子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する下川淵地区の子育てサロンです。\n\n開催目安: 第2,4木曜日 10:00-11:30\n主体: 下川淵地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-11",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "下川淵公民館",
+      "address": "前橋市鶴光路町701番地",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "未就学児および子育て中の親",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.instagram.com/simokawafuchi_kosodatesalon/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "260a3ecb-2d29-57e2-b324-61c8fb886915",
+      "facilityId": null,
+      "dedupKey": "市立図書館総社分館:2027-03-11:1030:そうじゃ子育て",
+      "title": "そうじゃ子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する総社地区の子育てサロンです。\n\n開催目安: 第2、4木曜日 10:30-11:30\n主体: 総社地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-11",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "市立図書館総社分館",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 47,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0~3歳の幼児とその保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "b57025e8-3979-59a2-93db-ed0ea8bb177a",
+      "facilityId": null,
+      "dedupKey": "下阿内町公民館:2027-03-12:1530:下阿内町子育て支援の家",
+      "title": "下阿内町子育て支援の家",
+      "summary": "前橋市社会福祉協議会が案内する下川淵地区の子育てサロンです。\n\n開催目安: 第2、4金曜日 15:30-17:30\n主体: 下阿内町子育て支援の家\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-12",
+      "startTime": "15:30",
+      "endTime": "17:30",
+      "venueName": "下阿内町公民館",
+      "address": null,
+      "minAgeMonths": 72,
+      "maxAgeMonths": 143,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "小学生",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "780b6b28-bdb1-5f96-affa-6ae0ae16e076",
+      "facilityId": "kaigaya_kominkan",
+      "dedupKey": "kaigaya_kominkan:2027-03-13:1300:子育て支援サークルにこにこ",
+      "title": "子育て支援サークル にこにこ",
+      "summary": "前橋市社会福祉協議会が案内する桂萱地区の子育てサロンです。\n\n開催目安: 第2、4土曜日 13:00-16:00\n主体: 子育て支援サークル にこにこ\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-13",
+      "startTime": "13:00",
+      "endTime": "16:00",
+      "venueName": "桂萱公民館",
+      "address": "前橋市上泉町141番地3",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て世代(親のみもしくは親子)",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "eb7b65a5-8dc6-5deb-a495-aed411764249",
+      "facilityId": "kamikawabuchi_kominkan",
+      "dedupKey": "kamikawabuchi_kominkan:2027-03-15:1000:かみかわ",
+      "title": "子育てひろば☆かみかわ",
+      "summary": "前橋市社会福祉協議会が案内する上川淵地区の子育てサロンです。\n\n開催目安: 第3月曜日 10:00-11:30\n主体: 上川淵地区地域づくり協議会\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-15",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "上川淵公民館",
+      "address": "前橋市後閑町35番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て世帯",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "35af406d-6e1a-5b35-9673-6371e9b11ac7",
+      "facilityId": null,
+      "dedupKey": "力丸町会議所:2027-03-15:1440:力丸町子育てサークル",
+      "title": "力丸町子育てサークル",
+      "summary": "前橋市社会福祉協議会が案内する下川淵地区の子育てサロンです。\n\n開催目安: 第2、3月曜日 14:40-17:00\n主体: 力丸町支えあいの会\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-15",
+      "startTime": "14:40",
+      "endTime": "17:00",
+      "venueName": "力丸町会議所",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "力丸町在住の方",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "ccc965da-a355-5e44-abcf-54e55476960e",
+      "facilityId": "motosoja_service_center",
+      "dedupKey": "motosoja_service_center:2027-03-16:1000:子育てかえるっ子",
+      "title": "【元総社地区】子育てサロン「かえるっ子」",
+      "summary": "前橋市社会福祉協議会が案内する元総社地区の子育てサロンです。\n\n開催目安: 第3火曜日 10:00-11:30\n主体: 元総社地区ボランティア連絡会\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-16",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "元総社市民サービスセンター",
+      "address": "前橋市元総社町三丁目1番地1",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "未就園児",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "0221d9f7-6cdd-58ed-a812-c9ffc195da77",
+      "facilityId": "chuo_kominkan",
+      "dedupKey": "chuo_kominkan:2027-03-16:1000:子育てゆるいく",
+      "title": "子育てサロン ゆるいく",
+      "summary": "前橋市社会福祉協議会が案内する中部地区の子育てサロンです。\n\n開催目安: 火曜日 10:00-11:30\n実施場所: 楽歩道前橋公園・前橋市中央公民館\n主体: 子育てネットワークゆるいく\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-16",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市中央公民館",
+      "address": "前橋市本町二丁目12番1号",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て中の親と子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.facebook.com/yuruikugunma/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "8b02d7f1-d80f-5149-af8e-d3d6cfb292ab",
+      "facilityId": null,
+      "dedupKey": "荒砥保育所:2027-03-17:1000:子育てこじかクラブ",
+      "title": "【城南地区】子育てサロン「こじかクラブ」",
+      "summary": "前橋市社会福祉協議会が案内する城南地区の子育てサロンです。\n\n開催目安: 第3水曜日 10:00-11:30\n主体: こじかクラブ\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-17",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "荒砥保育所",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "未就園児および子育て中の保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "f20ab6d2-467e-5754-932e-a72914ed3ac2",
+      "facilityId": "daisan_community",
+      "dedupKey": "daisan_community:2027-03-17:1000:子育てひまわり",
+      "title": "子育てサロンひまわり",
+      "summary": "前橋市社会福祉協議会が案内する岩神地区の子育てサロンです。\n\n開催目安: 第3水曜日 10:00-11:30\n主体: 北部地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-17",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "第三コミュニティセンター",
+      "address": "前橋市岩神町三丁目1番1号",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 47,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "主に0~3歳程度の親と子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "24c570a5-fc6d-5fba-b4b7-8aff91de3d2e",
+      "facilityId": null,
+      "dedupKey": "堀之下町公民館:2027-03-18:1530:子育て堀之下ベース",
+      "title": "【桂萱地区】子育てサロン「堀之下ベース」",
+      "summary": "前橋市社会福祉協議会が案内する桂萱地区の子育てサロンです。\n\n開催目安: 第3木曜日 15:30-17:30\n主体: 堀之下町まちの応援隊\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-18",
+      "startTime": "15:30",
+      "endTime": "17:30",
+      "venueName": "堀之下町公民館",
+      "address": null,
+      "minAgeMonths": 72,
+      "maxAgeMonths": 143,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "どなたでも(小学生放課後居場所)",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://horinoshita.com/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "9f4f459f-54a4-5a3b-88dc-b2e2745dc799",
+      "facilityId": null,
+      "dedupKey": "ふじみ老人福祉センター体操室:2027-03-22:1000:event",
+      "title": "【富士見地区】子育てひろば",
+      "summary": "前橋市社会福祉協議会が案内する富士見地区の子育てサロンです。\n\n開催目安: 第4月曜日 10:00-12:00\n主体: 富士見地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-22",
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "venueName": "ふじみ老人福祉センター体操室",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "市内未就学児とその保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "0bcba3fa-8624-5e86-92a4-968fd7b4e512",
+      "facilityId": "azuma_kominkan",
+      "dedupKey": "azuma_kominkan:2027-03-22:1000:あずま",
+      "title": "あずま子育てひろば",
+      "summary": "前橋市社会福祉協議会が案内する東地区の子育てサロンです。\n\n開催目安: 第4月曜日 10:00-11:00\n主体: 東地区地域づくり協議会\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-22",
+      "startTime": "10:00",
+      "endTime": "11:00",
+      "venueName": "東公民館",
+      "address": "前橋市箱田町543番地1",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 47,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "未就園児(0歳~3歳児)及びその保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "7da0e2bd-cab6-562b-85dc-28067405daaf",
+      "facilityId": null,
+      "dedupKey": "前橋市第五コミュニティセンター:2027-03-22:1000:天川地区ぽかぽか",
+      "title": "天川地区子育てひろば ぽかぽか",
+      "summary": "前橋市社会福祉協議会が案内する文京地区の子育てサロンです。\n\n開催目安: 第4月曜日 10:00-11:30\n主体: 文京地区保推\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-22",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市第五コミュニティセンター",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "地区内の親子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "5d342dbd-6e65-51ad-b550-ebd4f691c871",
+      "facilityId": "nankitsu_kominkan",
+      "dedupKey": "nankitsu_kominkan:2027-03-22:1000:子育て井戸端",
+      "title": "子育て井戸端サロン",
+      "summary": "前橋市社会福祉協議会が案内する南橘地区の子育てサロンです。\n\n開催目安: 第2,4月曜日 10:00-12:00\n実施場所: 南橘公民館、北消防署\n主体: 子育て井戸端サロン\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-22",
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "venueName": "南橘公民館",
+      "address": "前橋市日輪寺町158",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "c070559f-7172-503a-a841-96b1922fc2c7",
+      "facilityId": "chuo_kominkan",
+      "dedupKey": "chuo_kominkan:2027-03-23:1000:子育てゆるいく",
+      "title": "子育てサロン ゆるいく",
+      "summary": "前橋市社会福祉協議会が案内する中部地区の子育てサロンです。\n\n開催目安: 火曜日 10:00-11:30\n実施場所: 楽歩道前橋公園・前橋市中央公民館\n主体: 子育てネットワークゆるいく\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-23",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市中央公民館",
+      "address": "前橋市本町二丁目12番1号",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て中の親と子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.facebook.com/yuruikugunma/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "13adfab1-388b-54f9-bc97-3f59b229fcf0",
+      "facilityId": "kiyosato_kominkan",
+      "dedupKey": "kiyosato_kominkan:2027-03-24:1000:清里地区子育て",
+      "title": "清里地区子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する清里地区の子育てサロンです。\n\n開催目安: 第2,4水曜日 10:00-11:30\n主体: 清里地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-24",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "清里公民館",
+      "address": "前橋市青梨子町339番地1",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "e235b28d-5a0b-5378-897f-62b5a57c6358",
+      "facilityId": "sogo_fukushi_kaikan",
+      "dedupKey": "sogo_fukushi_kaikan:2027-03-25:1000:子育てサマンサ",
+      "title": "【芳賀地区】子育てサロン「サマンサ」",
+      "summary": "前橋市社会福祉協議会が案内する芳賀地区の子育てサロンです。\n\n開催目安: 第4木曜日 10:00-11:30\n主体: NPO カウンセリング&コミュニケーション・μ\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-25",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市総合福祉会館",
+      "address": "前橋市日吉町二丁目17番地10",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子どもおよび保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.npo-ccm.org/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "282f2066-36fa-5e0c-b294-b5f9a7dc0ff1",
+      "facilityId": "shimokawabuchi_kominkan",
+      "dedupKey": "shimokawabuchi_kominkan:2027-03-25:1000:下川淵地区子育て",
+      "title": "下川淵地区子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する下川淵地区の子育てサロンです。\n\n開催目安: 第2,4木曜日 10:00-11:30\n主体: 下川淵地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-25",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "下川淵公民館",
+      "address": "前橋市鶴光路町701番地",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "未就学児および子育て中の親",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.instagram.com/simokawafuchi_kosodatesalon/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "435238f1-d71d-5ff3-a119-483486f5440b",
+      "facilityId": null,
+      "dedupKey": "市立図書館総社分館:2027-03-25:1030:そうじゃ子育て",
+      "title": "そうじゃ子育てサロン",
+      "summary": "前橋市社会福祉協議会が案内する総社地区の子育てサロンです。\n\n開催目安: 第2、4木曜日 10:30-11:30\n主体: 総社地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-25",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "市立図書館総社分館",
+      "address": null,
+      "minAgeMonths": 0,
+      "maxAgeMonths": 47,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0~3歳の幼児とその保護者",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "7444ad3f-6336-5dd9-88cc-f2c1502d8d27",
+      "facilityId": "kaigaya_kominkan",
+      "dedupKey": "kaigaya_kominkan:2027-03-26:1000:子育て萱の芽",
+      "title": "子育てサロン 萱の芽",
+      "summary": "前橋市社会福祉協議会が案内する桂萱地区の子育てサロンです。\n\n開催目安: 最終金曜日 10:00-11:30\n主体: 桂萱地区民児協\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-26",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "桂萱公民館",
+      "address": "前橋市上泉町141番地3",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 47,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "子育て中の親子(0歳~3歳)",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "b9b01ec3-c743-5961-bb20-6a0fdf84deb9",
+      "facilityId": null,
+      "dedupKey": "下阿内町公民館:2027-03-26:1530:下阿内町子育て支援の家",
+      "title": "下阿内町子育て支援の家",
+      "summary": "前橋市社会福祉協議会が案内する下川淵地区の子育てサロンです。\n\n開催目安: 第2、4金曜日 15:30-17:30\n主体: 下阿内町子育て支援の家\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-26",
+      "startTime": "15:30",
+      "endTime": "17:30",
+      "venueName": "下阿内町公民館",
+      "address": null,
+      "minAgeMonths": 72,
+      "maxAgeMonths": 143,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "小学生",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -994,6 +3893,54 @@
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/noseibu/nosei/oshirase/23339.html",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "1fbfdcef-e42f-550d-a212-57815c184a1e",
+      "facilityId": "kaigaya_kominkan",
+      "dedupKey": "kaigaya_kominkan:2027-03-27:1300:子育て支援サークルにこにこ",
+      "title": "子育て支援サークル にこにこ",
+      "summary": "前橋市社会福祉協議会が案内する桂萱地区の子育てサロンです。\n\n開催目安: 第2、4土曜日 13:00-16:00\n主体: 子育て支援サークル にこにこ\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-27",
+      "startTime": "13:00",
+      "endTime": "16:00",
+      "venueName": "桂萱公民館",
+      "address": "前橋市上泉町141番地3",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て世代(親のみもしくは親子)",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "2eb45eca-c730-5e37-bea9-bfa2e1081efa",
+      "facilityId": "chuo_kominkan",
+      "dedupKey": "chuo_kominkan:2027-03-30:1000:子育てゆるいく",
+      "title": "子育てサロン ゆるいく",
+      "summary": "前橋市社会福祉協議会が案内する中部地区の子育てサロンです。\n\n開催目安: 火曜日 10:00-11:30\n実施場所: 楽歩道前橋公園・前橋市中央公民館\n主体: 子育てネットワークゆるいく\n※定期開催予定のため、祝日・年末年始・天候等により変更または休止となる場合があります。最新の開催状況は主催者のSNS・公式サイトや地域の公民館報等でご確認ください。",
+      "eventDate": "2027-03-30",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "venueName": "前橋市中央公民館",
+      "address": "前橋市本町二丁目12番1号",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "子育て中の親と子",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [
+        "https://www.facebook.com/yuruikugunma/"
+      ],
       "isCancelled": false
     }
   ]
