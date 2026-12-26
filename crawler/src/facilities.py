@@ -150,6 +150,13 @@ MAEBASHI_FACILITIES: tuple[Facility, ...] = (
         address="前橋市千代田町二丁目",
     ),
     Facility(
+        id="konyacho_hiroba",
+        official_name="紺屋町広場（馬場川通り）",
+        aliases=("馬場川通り 紺屋町広場", "紺屋町広場", "馬場川通り"),
+        area="千代田町",
+        address="前橋市千代田町四丁目1-2",
+    ),
+    Facility(
         id="maebashi_cinema_house",
         official_name="前橋シネマハウス",
         aliases=("シネマハウス", "アーツ前橋 3階"),
