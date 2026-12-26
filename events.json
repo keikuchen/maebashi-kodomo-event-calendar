@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T15:19:51+09:00",
+  "generatedAt": "2026-12-26T19:58:29+09:00",
   "windowStart": "2026-12-01",
   "windowEnd": "2027-02-28",
   "sourceCounts": {
@@ -9,7 +9,7 @@
     "kosodate_hiroba": 13,
     "maebashi_jidokan_pdf": 126,
     "shakyo_kosodate_salon_pdf": 93,
-    "igoo": 8
+    "igoo": 22
   },
   "preservedCounts": {},
   "errors": [],
@@ -663,6 +663,32 @@
       "isCancelled": false
     },
     {
+      "id": "949e7ca1-fb7e-542d-bebe-9dc2b73608bd",
+      "facilityId": null,
+      "dedupKey": "前橋市芸術文化れんが蔵:2026-12-10:1000:onthetablegrocer",
+      "title": "on the table”Grocery Vol.6′′",
+      "summary": "クラフト・フード・ワークショップ\n1日だけの小さなクリスマスマーケット\n平日開催なのでお一人様でものんびりご来場頂けます\n\n料金: 入場料無料 ワークショップは有料\n申込・受付: ワークショップの申し込みは 各出店者様へご確認ください",
+      "eventDate": "2026-12-10",
+      "startTime": "10:00",
+      "endTime": "15:00",
+      "venueName": "前橋市芸術文化れんが蔵",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.igoo.info/events/event/7852/",
+      "subSourceUrls": [
+        "https://www.instagram.com/o_on.the.table/",
+        "https://www.igoo.info/events/event/7814/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "bc4f0bc6-ac43-5f5c-aabe-46a0c3bdbe7d",
       "facilityId": "shimokawabuchi_kominkan",
       "dedupKey": "shimokawabuchi_kominkan:2026-12-10:1000:下川淵地区子育て",
@@ -956,6 +982,82 @@
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/kasukawajidoukan812.pdf",
       "subSourceUrls": [
         "https://www.instagram.com/maebashi_kodomo_kosodate/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "b19f3ebe-53f0-5d37-93d0-b85390277812",
+      "facilityId": "chuo_event_hiroba",
+      "dedupKey": "chuo_event_hiroba:2026-12-13:0900:前橋中央通り商店街いちにちワーゲ",
+      "title": "前橋中央通り商店街 いちにちワーゲン博物館",
+      "summary": "前橋中央通り商店街 いちにちワーゲン博物館\n前橋にかわいいワーゲンが大集合!!\n2009年から恒例となっている\n「いちにちワーゲン博物館」\n前橋中央通り商店街に各地からワーゲンが集まります。\n今回はどんなワーゲンが集まるでしょうか。\n懐かしい昔のワーゲンの姿をお楽しみください。\n※詳細はチラシをご覧下さい。\n\n時間: 9:00-14:00 / ※詳細はチラシをご覧ください\n料金: どなたでも無料でご覧いただけます。\n申込・受付: 当日観覧",
+      "eventDate": "2026-12-13",
+      "startTime": "09:00",
+      "endTime": "14:00",
+      "venueName": "前橋中央イベント広場",
+      "address": "前橋市千代田町二丁目8番21号",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "見る",
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.igoo.info/events/event/7797/",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "ef0925d3-95d8-5a84-bc6b-52b9c03dd220",
+      "facilityId": "haga_kominkan",
+      "dedupKey": "haga_kominkan:2026-12-13:1030:芳賀ビブリオバトル",
+      "title": "第9回芳賀ビブリオバトル",
+      "summary": "【芳賀ビブリオバトル開催のお知らせ】\n12月13日(日)に芳賀公民館において、第9回「芳賀ビブリオバトル」を開催します。\nビブリオバトルは、知的書評合戦と呼ばれるコミュニケーション遊びです。\nバトラーが紹介する本のジャンルは問いません。マンガや絵本でも大丈夫です!\n観戦者はチャンプ本を決める投票に参加していただきます。\nどなたでも参加できますので、「本」好きなみなさん、お気軽にご連絡ください。\nあなたの知らない素敵な「本」との出会いがあるかもしれませんよ...\n◎バトラー(発表者)で参加していただいた方にはささやかなプレゼントを用意しています。\n\n料金: 無料\n申込・受付: 芳賀公民館へ または メール で",
+      "eventDate": "2026-12-13",
+      "startTime": "10:30",
+      "endTime": null,
+      "venueName": "芳賀公民館",
+      "address": "前橋市鳥取町817番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "聴く",
+        "動く",
+        "見る"
+      ],
+      "primarySourceUrl": "https://www.igoo.info/events/event/7666/",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "12c4d8db-54b4-537f-9478-8f0a262c5ec5",
+      "facilityId": "chuo_kominkan",
+      "dedupKey": "chuo_kominkan:2026-12-13:1300:国際交流クリスマスを楽しもう",
+      "title": "国際交流イベント クリスマスを楽しもう",
+      "summary": "クリスマスをテーマに多文化理解を推進します\n1ステージ\n・ゴスペルライブ(GoluOlu)\n2各種体験ブース\n・外国人(国際交流員、ALT)と交流しながら北米のクリスマスを学ぼう\n・プラ板キーホルダー、缶バッジ作り\n・国際理解のためのカードゲーム\n・フィリピンのクリスマス飾り「パロル」を作ろう\n・前橋市の姉妹・友好都市のクリスマス\n・世界のクリスマス広場~木製クリスマスオーナメント作り、外国のクリスマス雑貨展示、外国のボードゲーム遊び\n・バルーンアートでらくがき雪だるま\n・オーストラリアの夏のクリスマス\n3 スタンプラリー抽選会\n\n料金: 入場料無料 ※一部材料費を頂戴するワークショップがあります\n申込・受付: 申込不要 ※小学生以下は保護者同伴でお願いします",
+      "eventDate": "2026-12-13",
+      "startTime": "13:00",
+      "endTime": "16:00",
+      "venueName": "前橋市中央公民館",
+      "address": "前橋市本町二丁目12番1号",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 143,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "小学生以下は保護者同伴でお願いします",
+      "requiresReservation": false,
+      "tags": [
+        "話す",
+        "作る",
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.igoo.info/events/event/7855/",
+      "subSourceUrls": [
+        "https://www.instagram.com/mia2265516/"
       ],
       "isCancelled": false
     },
@@ -1544,6 +1646,33 @@
       "isCancelled": false
     },
     {
+      "id": "9fa9d875-18c0-5d9e-a58d-92e7c70bff07",
+      "facilityId": null,
+      "dedupKey": "前橋市広瀬川河畔緑地広瀬川河畔広場:2026-12-19:1000:森の雑貨屋さんchristmas",
+      "title": "森の雑貨屋さんChristmas",
+      "summary": "一年の終わりに、きらめく「Gold」をテーマにした特別なクリスマス。\n冬の澄んだ空気とゴールドの光に包まれて、雑貨やクラフト、おいしいものが広瀬川に集まります。\n大切な人と、心ほどける冬のひとときを。\n※詳しくはチラシをご覧ください\n\n料金: 入場料無料 (雨天決行、荒天中止)\n申込・受付: 当日参加",
+      "eventDate": "2026-12-19",
+      "startTime": "10:00",
+      "endTime": "15:30",
+      "venueName": "前橋市広瀬川河畔緑地 広瀬川河畔広場",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "動く",
+        "見る",
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.igoo.info/events/event/7801/",
+      "subSourceUrls": [
+        "https://www.instagram.com/mori.no.zakkayasan/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "6487cdbe-092b-5097-bc93-2b8715c19a52",
       "facilityId": "ootomo_jidoukan",
       "dedupKey": "ootomo_jidoukan:2026-12-19:1030:クリスマス工作",
@@ -1617,6 +1746,33 @@
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/kasukawajidoukan812.pdf",
       "subSourceUrls": [
         "https://www.instagram.com/maebashi_kodomo_kosodate/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "cd2379bb-0efe-5cab-98db-9412c7f53d68",
+      "facilityId": null,
+      "dedupKey": "前橋市広瀬川河畔緑地広瀬川河畔広場:2026-12-20:1000:森の雑貨屋さんchristmas",
+      "title": "森の雑貨屋さんChristmas",
+      "summary": "一年の終わりに、きらめく「Gold」をテーマにした特別なクリスマス。\n冬の澄んだ空気とゴールドの光に包まれて、雑貨やクラフト、おいしいものが広瀬川に集まります。\n大切な人と、心ほどける冬のひとときを。\n※詳しくはチラシをご覧ください\n\n料金: 入場料無料 (雨天決行、荒天中止)\n申込・受付: 当日参加",
+      "eventDate": "2026-12-20",
+      "startTime": "10:00",
+      "endTime": "15:30",
+      "venueName": "前橋市広瀬川河畔緑地 広瀬川河畔広場",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "動く",
+        "見る",
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.igoo.info/events/event/7801/",
+      "subSourceUrls": [
+        "https://www.instagram.com/mori.no.zakkayasan/"
       ],
       "isCancelled": false
     },
@@ -1980,6 +2136,29 @@
       "isCancelled": false
     },
     {
+      "id": "f4591323-c158-5921-b530-a6cd114db8bc",
+      "facilityId": null,
+      "dedupKey": "昌賢学園まえばしホール前橋市民文化会館大ホール:2026-12-25:1830:チャイコフスキーバレエ劇場くるみ",
+      "title": "チャイコフスキー・バレエ劇場「くるみ割り人形」",
+      "summary": "「くるみ割り人形」は毎年クリスマス・シーズンに世界中で上演され、小さなお子様からご家族そろってお楽しみいただける人気作品です。\n\n時間: 開演 18:30(開場18:00)\n料金: 全席指定 S席11,000円 A席8,000円 B席6,000円 【一般販売】 6/3(水)~ 窓口 : 9:00~ web:10:00~ 【先行販売】 web販売のみ 5/20(水)12:00~6/1(月)15:00まで\n申込・受付: ・昌賢学園まえばしホール(前橋市民文化会館) (9時~17時、火曜日休み) 会館ホームページからもご購入可能です。 ・光藍社チケットセンター(12時~15時、土日祝休み) ・チケットぴあ/セブンチケット/ローチケ/e+(イープラス)",
+      "eventDate": "2026-12-25",
+      "startTime": "18:30",
+      "endTime": null,
+      "venueName": "昌賢学園まえばしホール(前橋市民文化会館)大ホール",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "見る"
+      ],
+      "primarySourceUrl": "https://www.igoo.info/events/event/6903/",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "85a3b510-bf90-5789-9a8f-95319353d3dd",
       "facilityId": "kaigaya_kominkan",
       "dedupKey": "kaigaya_kominkan:2026-12-26:1300:子育て支援サークルにこにこ",
@@ -2000,6 +2179,33 @@
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "f2d5edc1-37ad-5935-bbaa-c0939fcbe8c8",
+      "facilityId": "konyacho_hiroba",
+      "dedupKey": "konyacho_hiroba:2026-12-27:1300:馬場川で音楽をしてみようの会vo",
+      "title": "馬場川で音楽をしてみようの会 vol.19",
+      "summary": "楽器初心者も、経験者も。\nみんなでゆるゆる音楽をやってみよう♪\n申し込み不要、道具不要、スキル不要!\nこどもでも楽しめるシンプルな打楽器から、民俗楽器やへんてこおもしろ楽器まで👀\nいろいろな楽器を鳴らして遊ぼう🥁\n集まったみんなでちょっとしたセッションもできるかも...?\n馬場川で「ゆるく つながる。」\n—\n🏇馬場川で音楽をしてみようの会 概要🏇\n・日時\n2026/12/27(日)13:00-16:00頃\n※途中参加、途中退出自由\n・場所\n群馬県前橋市 馬場川通り|紺屋町広場\n(群馬県前橋市千代田町4-1-2)\n・持ち物:マイ楽器(あれば)\n・申込:不要\n◎お子さまと参加大歓迎!\n◎にぎやかし・みまもりスタッフとしての参加も大歓迎!\n・雨天時:中止\n🏇馬場川で音楽をしてみようの会は毎月第4日曜日開催🏇\n今回ご予定が合わない方も、次回以降にぜひご参加ください🚶\n\n料金: 無料\n申込・受付: 不要",
+      "eventDate": "2026-12-27",
+      "startTime": "13:00",
+      "endTime": "16:00",
+      "venueName": "紺屋町広場（馬場川通り）",
+      "address": "前橋市千代田町四丁目1-2",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "聴く",
+        "動く",
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.igoo.info/events/event/7937/",
+      "subSourceUrls": [
+        "https://www.instagram.com/keitamlin/"
+      ],
       "isCancelled": false
     },
     {
@@ -2137,6 +2343,29 @@
         "話す"
       ],
       "primarySourceUrl": "https://kosodate-hiroba.jp/news/18305/",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "4c707fdd-ae13-5cf1-abf1-1c2331ac3ffc",
+      "facilityId": "konyacho_hiroba",
+      "dedupKey": "konyacho_hiroba:2026-12-29:1500:馬場川通りもちつき大会",
+      "title": "馬場川通り もちつき大会",
+      "summary": "公共空間である馬場川通りを民間で運営する団体「馬場川通りをよくする会」が、来年の開運の願いを込めて、「もちつき大会」を開催します。\n昨年は、餅つき機でしたが。\n今年は、杵と臼でを使ってみんなでついた「つきたてのお餅」を体験いただけます。\n\n時間: 15:00〜17:00 / ※定員になり次第、受付終了 / (昨年は15時台に受付が終了しています。お早めにお越しください)\n料金: 参加費:500円 ※5歳以下無料\n申込・受付: 申込不要、当日ご来場ください。(先着順・定員40名) ※昨年、大好評だったため定員増やしております",
+      "eventDate": "2026-12-29",
+      "startTime": "15:00",
+      "endTime": "17:00",
+      "venueName": "紺屋町広場（馬場川通り）",
+      "address": "前橋市千代田町四丁目1-2",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "5歳以下無料",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.igoo.info/events/event/7906/",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -2641,7 +2870,7 @@
       "facilityId": null,
       "dedupKey": "太陽の鐘:2027-01-09:1600:初打ちをします9日",
       "title": "太陽の鐘初打ちを開催します(令和9年1月9日)",
-      "summary": "岡本太郎作品・太陽の鐘で新年最初の鐘つき「太陽の鐘初打ち」を開催します。\n芽吹きのシンボル「太陽の鐘」をついて、新年を感じてみませんか。\n前橋初市まつりと同日開催でどなたでもご参加いただけます。\nご参加の方には太陽の鐘オリジナルステッカーをお渡しいたします。(先着順)\nまた、当日はライトアップも実施し、普段とは違った雰囲気をお楽しみいただけます。\nぜひお越しください。",
+      "summary": "岡本太郎作品・太陽の鐘で新年最初の鐘つき「太陽の鐘初打ち」を開催します。\n芽吹きのシンボル「太陽の鐘」をついて、新年を感じてみませんか。\n前橋初市まつりと同日開催でどなたでもご参加いただけます。\nご参加の方には太陽の鐘オリジナルステッカーをお渡しいたします。(先着300名)\nまた、当日はライトアップも実施し、普段とは違った雰囲気をお楽しみいただけます。\nぜひお越しください。\n\n料金: 無料\n申込・受付: 事前申し込みは不要ですので、現地の職員にお声がけください。 お越しいただいた順番で鐘をついていただきます。",
       "eventDate": "2027-01-09",
       "startTime": "16:00",
       "endTime": "19:00",
@@ -2653,10 +2882,15 @@
       "targetAgeRawText": "対象年齢表記なし",
       "requiresReservation": false,
       "tags": [
-        "話す"
+        "話す",
+        "動く",
+        "聴く"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/sangyokeizai/kankoseisaku/gyomu/9/43105.html",
-      "subSourceUrls": [],
+      "subSourceUrls": [
+        "https://www.igoo.info/events/event/7942/",
+        "https://www.instagram.com/maebashi_trip/"
+      ],
       "isCancelled": false
     },
     {
@@ -3920,6 +4154,30 @@
       "isCancelled": false
     },
     {
+      "id": "55e21487-3c76-5fd6-8e8d-b99390b8a3f2",
+      "facilityId": "genki21",
+      "dedupKey": "genki21:2027-01-23:1400:koheiサンドアートライブ",
+      "title": "Kohei サンドアートライブ",
+      "summary": "前橋税務署では「ご自宅からマイナンバーカードでスマホ申告」を推進するため、「税の砂物語」の作者であるサンドアーティストKohei氏をお迎えし、確定申告スペシャルバージョンのサンドアートライブを開催します。\nライブ終了後には、サンドアート体験も予定しております。\nみなさんお誘い合わせの上、ぜひご来場ください。\n\n料金: 無料\n申込・受付: 直接会場へお越しください。",
+      "eventDate": "2027-01-23",
+      "startTime": "14:00",
+      "endTime": "14:00",
+      "venueName": "前橋プラザ元気21（ミヤケン元気21）",
+      "address": "前橋市本町二丁目12番1号",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "聴く",
+        "見る"
+      ],
+      "primarySourceUrl": "https://www.igoo.info/events/event/7913/",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "9674b528-8888-599b-8851-b6e3e59e76de",
       "facilityId": "chuo_kominkan",
       "dedupKey": "chuo_kominkan:2027-01-24:1000:共愛学園前橋国際大学短期大学部中",
@@ -4629,6 +4887,29 @@
       "isCancelled": false
     },
     {
+      "id": "930dcae4-7ed6-5b66-9687-2f0189e3a37e",
+      "facilityId": null,
+      "dedupKey": "昌賢学園まえばしホール前橋市民文化会館大ホール:2027-02-03:1630:災害復興支援陸上自衛隊第12音楽",
+      "title": "~災害復興支援~陸上自衛隊第12音楽隊 チャリティ演奏会",
+      "summary": "前橋中央ライオンズクラブ60周年記念事業として「We Serve(われわれは奉仕する)」というモットーに沿い、地域・社会貢献を実現する為、陸上自衛隊第12音楽隊様のご協力の下、チャリティ演奏会を開催いたします。\n全席指定・入場料無料です。\n熊本地震や千葉豪雨災害の被災地復興支援及び地域の青少年育成の支援金として寄付事業を行います。募金活動にご協力をお願いいたします。\n\n時間: 開 場 16:30 / 贈呈式 17:15 / 開 演 17:30 / 終 演 19:30\n料金: 全席指定/入場無料\n申込・受付: 下記のリンクよりお申し込みください https://forms.gle/g3f3NoWkvHDY7ZpH9",
+      "eventDate": "2027-02-03",
+      "startTime": "16:30",
+      "endTime": null,
+      "venueName": "昌賢学園まえばしホール(前橋市民文化会館)・大ホール",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "聴く"
+      ],
+      "primarySourceUrl": "https://www.igoo.info/events/event/7932/",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "faaeb774-d198-5ccd-996b-b728fecb5037",
       "facilityId": "shimokoide_jidoukan",
       "dedupKey": "shimokoide_jidoukan:2027-02-03:any:赤ちゃんと一緒にママビクス",
@@ -5210,6 +5491,30 @@
       "subSourceUrls": [
         "https://www.instagram.com/maebashi_kodomo_kosodate/"
       ],
+      "isCancelled": false
+    },
+    {
+      "id": "2a035721-10fe-5798-8159-635e21577f2c",
+      "facilityId": null,
+      "dedupKey": "前橋市芸術文化れんが蔵:2027-02-13:1200:朗読劇サンゴしょうのひみつ",
+      "title": "朗読劇「サンゴしょうのひみつ」",
+      "summary": "言葉を持たない少年と、美しい白いウミガメの、切なくも美しい友情の物語。\n今は絶版となったニュージーランド児童文学の名作「サンゴしょうのひみつ」(作 ジョイ・カウリー、訳 百々夕利子、出版 冨山房)を「創造表現グループcre∞(クリエイト)」がミュージカル風の朗読劇にしてお届けします。\n\n時間: 112:00開場 12:30開演 / 216:00開場 16:30開演 / (上演時間は1時間半程の予定です。)\n料金: 前売・当日 1000円 (小学生 500円)\n申込・受付: 下記のメールフォームより、 ・お名前 ・公演時間(12いずれか) ・チケット枚数 をご記載の上、連絡お願いいたします。 メンバーからの直接購入可能です。 メンバーのSNSからも承ります。創造表現グループcre∞、朗読劇「サンゴしょうのひみつ」、#cre8をご検索いただき、DMよりご連絡ください。",
+      "eventDate": "2027-02-13",
+      "startTime": "12:00",
+      "endTime": null,
+      "venueName": "前橋市芸術文化れんが蔵",
+      "address": null,
+      "minAgeMonths": 72,
+      "maxAgeMonths": 143,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "小学生 500円)",
+      "requiresReservation": null,
+      "tags": [
+        "見る",
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.igoo.info/events/event/7923/",
+      "subSourceUrls": [],
       "isCancelled": false
     },
     {
