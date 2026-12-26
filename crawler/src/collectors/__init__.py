@@ -20,6 +20,16 @@ from .igoo import (
     collect_igoo_fullcal_json,
     parse_igoo_event_detail_html,
 )
+from .jidokan import (
+    JIDOKAN_FACILITY_SPECS,
+    JIDOKAN_LIST_PAGE_URL,
+    JidokanFacilitySpec,
+    JidokanNewsletterLink,
+    JidokanParsedEvent,
+    collect_jidokan_pdfs,
+    find_jidokan_newsletter_pdfs,
+    parse_jidokan_pdf_events,
+)
 from .kosodate_hiroba import (
     KOSODATE_HIROBA_FEED_URL,
     KOSODATE_HIROBA_NEWS_FEED_URL,
@@ -84,6 +94,7 @@ def collect_all_live_events(
 
     other_collectors = (
         ("kosodate_hiroba", collect_kosodate_hiroba_rss),
+        ("maebashi_jidokan_pdf", collect_jidokan_pdfs),
         ("shakyo_kosodate_salon_pdf", collect_shakyo_kosodate_salon_pdf),
         ("igoo", collect_igoo_fullcal_json),
     )

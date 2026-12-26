@@ -24,6 +24,9 @@ class AgeRangeResult:
 _MILESTONE_MONTHS: tuple[tuple[str, int], ...] = (
     ("首すわり", 4),
     ("首がすわ", 4),
+    ("首が据わ", 4),
+    ("首のすわ", 4),
+    ("首の座", 4),
     ("首据わり", 4),
     ("寝返り", 5),
     ("ねがえり", 5),
@@ -38,12 +41,14 @@ _MILESTONE_MONTHS: tuple[tuple[str, int], ...] = (
     ("つかまり立ち", 10),
     ("つたい歩き", 10),
     ("伝い歩き", 10),
+    ("歩行前", 11),
     ("よちよち歩き", 12),
     ("よちよち", 12),
     ("あんよ", 12),
     ("ひとり歩き", 12),
     ("一人歩き", 12),
     ("歩き始め", 12),
+    ("歩ける", 12),
 )
 
 _AMBIGUOUS_KEYWORDS: tuple[str, ...] = (
@@ -85,9 +90,15 @@ def _parse_bound_token(token: str, is_upper: bool) -> Optional[int]:
         return None
 
     # 1. マイルストーン表記
-    for kw, months in _MILESTONE_MONTHS:
-        if kw in t:
-            return months
+    # ただし上限解析(is_upper=True)で「首が据わった0歳」のように明示年齢が併記されている場合は年齢側を優先する
+    has_explicit_age = bool(re.search(r"\d+\s*(?:歳|才|ヶ月|か月|カ月|箇月|月齢)", t))
+    if not (is_upper and has_explicit_age):
+        for kw, months in _MILESTONE_MONTHS:
+            if kw in t:
+                # 単独の「歩ける子」は下限(12ヶ月〜)であり、12ヶ月ちょうどに限定しない
+                if is_upper and kw == "歩ける" and not any(k in t for k in ("まで", "未満", "前")):
+                    return None
+                return months
 
     # 2. 学年・区分表記
     if "未就学" in t or "就学前" in t or "入学前" in t:
@@ -107,8 +118,8 @@ def _parse_bound_token(token: str, is_upper: bool) -> Optional[int]:
     # 「小中学生」表記（小学1年=6歳=72ヶ月 〜 中学3年=14歳11ヶ月=179ヶ月）
     if "小中学生" in t or "小・中学生" in t:
         return 179 if is_upper else 72
-    # 「小学校3年生」「小学1年」などの学年表記（1年生=6歳=72〜83ヶ月 〜 6年生=11歳=132〜143ヶ月）
-    m_elem = re.search(r"小学(?:校)?\s*([1-6])\s*年生?", t)
+    # 「小学校3年生」「小学1年」「市内在学1年生」などの学年表記（1年生=6歳=72〜83ヶ月 〜 6年生=11歳=132〜143ヶ月）
+    m_elem = re.search(r"(?:小学(?:校)?|市内在学)\s*([1-6])\s*年生?", t)
     if m_elem:
         grade = int(m_elem.group(1))
         return (grade + 6) * 12 - 1 if is_upper else (grade + 5) * 12
@@ -195,7 +206,7 @@ def normalize_target_age(
     # 明確な具体的な数値・区分表記がなく、曖昧キーワードのみで構成される場合は即座に ambiguous とする
     has_specific_age_indicator = bool(
         re.search(
-            r"\d+\s*(?:歳|才|ヶ月|か月|カ月|箇月|月齢)|小学(?:校)?\s*[1-6]\s*年生?|中学(?:校)?\s*[1-3]\s*年生?|小・?中学生|未就学|就学前|入学前|未就園|入園前|就園前|登園前|乳幼児|乳児|赤ちゃん|ベビー|年少|年中|年長|幼児|小学生|中学生|学童|妊婦|マタニティ|プレママ",
+            r"\d+\s*(?:歳|才|ヶ月|か月|カ月|箇月|月齢)|(?:小学(?:校)?|市内在学)\s*[1-6]\s*年生?|中学(?:校)?\s*[1-3]\s*年生?|小・?中学生|未就学|就学前|入学前|未就園|入園前|就園前|登園前|乳幼児|乳児|赤ちゃん|ベビー|年少|年中|年長|幼児|小学生|中学生|学童|妊婦|マタニティ|プレママ",
             norm,
         )
         or any(kw in norm for kw, _ in _MILESTONE_MONTHS)
@@ -239,8 +250,8 @@ def normalize_target_age(
         parsed_maxs: list[int] = []
         has_open_upper = False
         for left_raw, right_raw in range_pairs:
-            # 「小学校3年生〜6年生」「中学1年生〜3年生」のように右側の学校種が省略されている場合の補完
-            if re.search(r"小学(?:校)?\s*[1-6]\s*年生?", left_raw) and re.match(r"^[1-6]\s*年生?", right_raw):
+            # 「小学校3年生〜6年生」「市内在学1年生〜4年生」「中学1年生〜3年生」のように右側の学校種が省略されている場合の補完
+            if re.search(r"(?:小学(?:校)?|市内在学)\s*[1-6]\s*年生?", left_raw) and re.match(r"^[1-6]\s*年生?", right_raw):
                 right_raw = "小学" + right_raw
             elif re.search(r"中学(?:校)?\s*[1-3]\s*年生?", left_raw) and re.match(r"^[1-3]\s*年生?", right_raw):
                 right_raw = "中学" + right_raw

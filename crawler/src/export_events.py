@@ -64,6 +64,10 @@ def infer_collector_names_for_serialized_event(ev: dict) -> tuple[str, ...]:
         return ("kosodate_hiroba",)
     if "igoo.info" in url:
         return ("igoo",)
+    if "city.maebashi.gunma.jp/material/files/" in url and url.endswith(".pdf"):
+        return ("maebashi_jidokan_pdf",)
+    if "city.maebashi.gunma.jp/soshiki/kodomomiraibu/kodomoshisetsu/gyomu/3/2/3803.html" in url:
+        return ("maebashi_jidokan_pdf",)
     if "city.maebashi.gunma.jp/kosodate_kyoiku/" in url:
         # /kosodate_kyoiku/ 配下は市イベントカレンダー(maebashi_city_hp)と
         # 子育て新着(maebashi_city_kosodate_updates)のどちらからも取得され得る
