@@ -145,7 +145,7 @@ def export_live_events_json(
     output_path: Path,
     reference_date: date | None = None,
     past_months: int = 0,
-    future_months: int = 3,
+    future_months: int = 2,
     previous_events_path: Optional[Path] = None,
 ) -> dict:
     today = reference_date or datetime.now(JST).date()
@@ -222,7 +222,7 @@ def main() -> int:
         help="前回公開済みの events.json パス（一部ソース失敗時に該当ソースの既存イベントを保持する）",
     )
     parser.add_argument("--past-months", type=int, default=0)
-    parser.add_argument("--future-months", type=int, default=3)
+    parser.add_argument("--future-months", type=int, default=2)
     args = parser.parse_args()
 
     payload = export_live_events_json(

@@ -87,13 +87,13 @@ data class KosodateUiState(
         get() = KosodateViewModel.minMonthStartFor(today)
 
     /**
-     * カレンダー閲覧可能範囲の終了月（3ヶ月先の1日）
+     * カレンダー閲覧可能範囲の終了月（2ヶ月先の1日）
      */
     val maxMonthStart: LocalDate
         get() = KosodateViewModel.maxMonthStartFor(today)
 
     /**
-     * カレンダーでスワイプ可能な総月数（当月〜3ヶ月先の計4ヶ月）
+     * カレンダーでスワイプ可能な総月数（当月〜2ヶ月先の計3ヶ月）
      */
     val totalDisplayMonths: Int
         get() = KosodateViewModel.TOTAL_DISPLAY_MONTHS
@@ -284,7 +284,7 @@ class KosodateViewModel(
     }
 
     /**
-     * 指定した年月へ移動する（当月〜3ヶ月先の取得対象範囲内へクランプ）
+     * 指定した年月へ移動する（当月〜2ヶ月先の取得対象範囲内へクランプ）
      */
     fun selectMonth(year: Int, month: Int) {
         controlState.update { current ->
@@ -333,7 +333,7 @@ class KosodateViewModel(
     }
 
     /**
-     * 次月へ移動する（3ヶ月先より後には移動しない）
+     * 次月へ移動する（2ヶ月先より後には移動しない）
      */
     fun nextMonth() {
         controlState.update { current ->
@@ -546,10 +546,10 @@ class KosodateViewModel(
         /** 取得・表示対象の過去月数（0 = 当月1日から） */
         const val CALENDAR_PAST_MONTHS: Int = 0
 
-        /** 取得・表示対象の未来月数（3 = 3ヶ月先の月末まで） */
-        const val CALENDAR_FUTURE_MONTHS: Int = 3
+        /** 取得・表示対象の未来月数（2 = 2ヶ月先の月末まで） */
+        const val CALENDAR_FUTURE_MONTHS: Int = 2
 
-        /** カレンダーで閲覧可能な総月数（当月〜3ヶ月先の計4ヶ月） */
+        /** カレンダーで閲覧可能な総月数（当月〜2ヶ月先の計3ヶ月） */
         const val TOTAL_DISPLAY_MONTHS: Int = CALENDAR_PAST_MONTHS + CALENDAR_FUTURE_MONTHS + 1
 
         fun minMonthStartFor(today: LocalDate): LocalDate =

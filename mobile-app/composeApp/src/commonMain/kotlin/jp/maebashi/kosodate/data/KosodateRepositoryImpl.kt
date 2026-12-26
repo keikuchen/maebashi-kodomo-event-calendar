@@ -223,7 +223,7 @@ class KosodateRepositoryImpl(
                     // 【重要】
                     // - 取得失敗時にシードデータへフォールバックしない（嘘の情報を表示しないため）
                     // - ローカルキャッシュは上書きせず、既存イベントを画面に残したまま状態バナーを切り替える
-                    //   - 表示対象期間（当月〜3ヶ月先）にイベントが1件以上ある → 黄バナー（更新日時つき）
+                    //   - 表示対象期間（当月〜2ヶ月先）にイベントが1件以上ある → 黄バナー（更新日時つき）
                     //   - 表示対象期間のイベントが0件 → 赤バナー
                     // - lastSuccessFetchAt を更新しないため、次回のフォアグラウンド復帰時に自動で再試行される
                     if (_dataSourceModeFlow.value == expectedMode) {
@@ -497,7 +497,7 @@ class KosodateRepositoryImpl(
         }
 
         /**
-         * 現在のカレンダー表示対象期間（当月1日〜3ヶ月先の月末）内に有効なイベントが1件以上存在するかを判定する
+         * 現在のカレンダー表示対象期間（当月1日〜2ヶ月先の月末）内に有効なイベントが1件以上存在するかを判定する
          */
         internal fun hasEventsInDisplayWindow(
             events: List<ChildEvent>,
@@ -505,7 +505,7 @@ class KosodateRepositoryImpl(
         ): Boolean {
             if (events.isEmpty()) return false
             val windowStart = LocalDate(today.year, today.monthNumber, 1)
-            val afterEndMonthStart = windowStart.plus(DatePeriod(months = 4))
+            val afterEndMonthStart = windowStart.plus(DatePeriod(months = 3))
             return events.any { event ->
                 !event.isCancelled &&
                     event.eventDate >= windowStart &&
