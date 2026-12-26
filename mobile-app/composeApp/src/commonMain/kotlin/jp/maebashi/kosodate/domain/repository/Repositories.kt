@@ -86,8 +86,15 @@ interface LocalNotificationScheduler {
 }
 
 /**
- * イベント詳細から主催者ページ（前橋市HP、社協、igoo、Instagram等）をOSブラウザで開くインターフェース
+ * イベント詳細から主催者ページ（前橋市HP、社協、igoo、Instagram等）や地図アプリを開くインターフェース
  */
 interface ExternalUrlLauncher {
     fun openUrl(url: String)
+
+    /**
+     * 会場名・住所クエリで端末のデフォルト地図アプリを開く。
+     * Android は `geo:` Intent（未対応時は Google Maps Web へフォールバック）、
+     * iOS は `geo-navigation://`（デフォルトナビゲーションアプリ設定を尊重、非対応時は Apple マップへフォールバック）。
+     */
+    fun openMap(query: String) {}
 }

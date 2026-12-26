@@ -1,6 +1,7 @@
 package jp.maebashi.kosodate.ui.calendar
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -18,6 +20,8 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
@@ -41,9 +45,14 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.dp
@@ -70,6 +79,7 @@ fun EventDetailSheet(
     onDismiss: () -> Unit,
     onToggleStatus: (String, ParticipationStatus) -> Unit,
     onOpenUrl: (String) -> Unit,
+    onOpenMap: (String) -> Unit = {},
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val addToCalendar = rememberAddToCalendarAction()
@@ -186,6 +196,7 @@ fun EventDetailSheet(
                         label = "日時",
                         value = "${event.eventDate.year}年${event.eventDate.monthNumber}月${event.eventDate.dayOfMonth}日($dayOfWeekLabel)  ${formatTimeRange(event.startTime, event.endTime)}",
                     )
+                    val venueMapQuery = buildVenueMapQuery(event)
                     DetailRow(
                         icon = Icons.Outlined.LocationOn,
                         label = "会場",
@@ -195,6 +206,8 @@ fun EventDetailSheet(
                                 append("（${event.address}）")
                             }
                         },
+                        onClick = venueMapQuery?.let { query -> { onOpenMap(query) } },
+                        onClickLabel = if (venueMapQuery != null) "地図アプリで開く" else null,
                     )
                     DetailRow(
                         icon = Icons.Outlined.ChildCare,
@@ -469,6 +482,8 @@ private fun DetailRow(
     icon: ImageVector,
     label: String,
     value: String,
+    onClick: (() -> Unit)? = null,
+    onClickLabel: String? = null,
 ) {
     // 1行目の lineHeight (18.sp) を Trim.None + Alignment.Center で固定し、
     // アイコンも同じ高さの Box 内で中央揃えにすることで、Android / iOS 問わず1行目テキストと縦位置を一致させる
@@ -482,6 +497,7 @@ private fun DetailRow(
             trim = LineHeightStyle.Trim.None,
         ),
     )
+    val isClickable = onClick != null
 
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -505,13 +521,57 @@ private fun DetailRow(
             fontWeight = FontWeight.SemiBold,
             color = KosodateColors.TextSecondary,
         )
-        Text(
-            text = value,
-            style = rowTextStyle,
-            color = KosodateColors.TextPrimary,
-            fontWeight = FontWeight.Medium,
-            modifier = Modifier.weight(1f),
-        )
+        if (isClickable) {
+            // iOS では全角・半角混在時に TextDecoration.Underline の高さがずれるため下線は使わず、
+            // テーマカラーとテキスト末尾のインライン外部リンクアイコンでタップ可能を表現する。
+            // また Box(weight(1f)) 内の Text のみを clickable にし、会場名＋アイコン部分だけを押下領域にする。
+            val inlineIconId = "detail_row_open_icon"
+            val annotatedValue = buildAnnotatedString {
+                append(value)
+                append(" ")
+                appendInlineContent(id = inlineIconId, alternateText = "[地図]")
+            }
+            val inlineContent = mapOf(
+                inlineIconId to InlineTextContent(
+                    placeholder = Placeholder(
+                        width = 14.sp,
+                        height = 14.sp,
+                        placeholderVerticalAlign = PlaceholderVerticalAlign.TextCenter,
+                    ),
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                        contentDescription = null,
+                        tint = KosodateColors.Primary.copy(alpha = 0.85f),
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                },
+            )
+            Box(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = annotatedValue,
+                    inlineContent = inlineContent,
+                    style = rowTextStyle,
+                    color = KosodateColors.Primary,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(4.dp))
+                        .clickable(
+                            role = Role.Button,
+                            onClickLabel = onClickLabel,
+                            onClick = onClick!!,
+                        ),
+                )
+            }
+        } else {
+            Text(
+                text = value,
+                style = rowTextStyle,
+                color = KosodateColors.TextPrimary,
+                fontWeight = FontWeight.Medium,
+                modifier = Modifier.weight(1f),
+            )
+        }
     }
 }
 
@@ -567,6 +627,54 @@ internal fun detectLinkBaseLabel(url: String): String {
         "mae-shakyo" in lower || "maebashi-shakyo" in lower -> "前橋市社会福祉協議会ページ"
         "city.maebashi" in lower -> "前橋市公式ページ"
         else -> "関連情報ページ"
+    }
+}
+
+/**
+ * 会場・住所から地図アプリ検索用クエリを組み立てる。
+ * 「オンライン」「未定」「前橋市内」など地図で場所を特定できない抽象会場の場合は null を返す。
+ */
+internal fun buildVenueMapQuery(event: ChildEvent): String? {
+    val cleanVenue = event.venueName.trim()
+    val cleanAddress = event.address?.trim().orEmpty()
+    val nonMappableVenues = setOf("オンライン", "未定", "前橋市内", "市内各所", "各家庭", "自宅")
+
+    if (cleanAddress.isBlank()) {
+        if (cleanVenue.isBlank()) return null
+        val lowerVenue = cleanVenue.lowercase()
+        if (cleanVenue in nonMappableVenues ||
+            "オンライン" in cleanVenue ||
+            "zoom" in lowerVenue ||
+            "youtube" in lowerVenue
+        ) {
+            return null
+        }
+        return if ("前橋" in cleanVenue || "まえばし" in cleanVenue || "群馬" in cleanVenue) {
+            cleanVenue
+        } else {
+            "群馬県前橋市 $cleanVenue"
+        }
+    }
+
+    // 住所末尾の括弧補足（「（総合福祉会館内）」等）を除いた番地部分と会場名を組み合わせて検索精度を高める
+    val baseAddress = cleanAddress
+        .replace(Regex("（[^）]*）"), "")
+        .replace(Regex("\\([^)]*\\)"), "")
+        .trim()
+        .ifBlank { cleanAddress }
+    val qualifiedAddress = if ("前橋" in baseAddress || "群馬" in baseAddress) {
+        baseAddress
+    } else {
+        "群馬県前橋市 $baseAddress"
+    }
+
+    return if (cleanVenue.isNotBlank() &&
+        cleanVenue !in nonMappableVenues &&
+        cleanVenue !in qualifiedAddress
+    ) {
+        "$qualifiedAddress $cleanVenue"
+    } else {
+        qualifiedAddress
     }
 }
 

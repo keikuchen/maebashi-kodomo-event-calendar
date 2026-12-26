@@ -23,6 +23,7 @@ import jp.maebashi.kosodate.platform.buildCalendarExportPayload
 import jp.maebashi.kosodate.ui.calendar.buildEventExternalLinks
 import jp.maebashi.kosodate.ui.calendar.buildEventWebSearchQuery
 import jp.maebashi.kosodate.ui.calendar.buildEventWebSearchUrl
+import jp.maebashi.kosodate.ui.calendar.buildVenueMapQuery
 import jp.maebashi.kosodate.ui.viewmodel.KosodateViewModel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -34,6 +35,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 
@@ -164,5 +166,43 @@ class EventActionsSpecTest {
             venueName = "前橋中央イベント広場",
         )
         assertEquals("まえばしこどもフェス2026 前橋中央イベント広場", buildEventWebSearchQuery(maebashiEvent))
+    }
+
+    @Test
+    fun eventDetailSheet_venueMapQueryResolutionAndAbstractExclusion() {
+        // 1. 住所＋会場名あり（住所の括弧補足は除いて検索精度を高める）
+        val hiyoshiEvent = ChildEvent(
+            id = "evt_hiyoshi",
+            dedupKey = "k:hiyoshi",
+            title = "親子体操教室",
+            eventDate = testToday,
+            venueName = "日吉児童館",
+            address = "前橋市日吉町二丁目17-10（総合福祉会館内）",
+            tags = listOf(EventTag.MOVE),
+            primarySourceUrl = "https://www.city.maebashi.gunma.jp/material/files/group/187/hiyoshi91.pdf",
+        )
+        assertEquals("前橋市日吉町二丁目17-10 日吉児童館", buildVenueMapQuery(hiyoshiEvent))
+
+        // 2. 住所なし・市名なし会場 → 「群馬県前橋市 」を補完
+        val noAddressEvent = hiyoshiEvent.copy(
+            venueName = "下川淵公民館",
+            address = null,
+        )
+        assertEquals("群馬県前橋市 下川淵公民館", buildVenueMapQuery(noAddressEvent))
+
+        // 3. 住所なし・会場名に「前橋」を含む → 重複補完しない
+        val maebashiNamedEvent = hiyoshiEvent.copy(
+            venueName = "前橋市児童文化センター",
+            address = null,
+        )
+        assertEquals("前橋市児童文化センター", buildVenueMapQuery(maebashiNamedEvent))
+
+        // 4. オンライン・未定・前橋市内などの抽象会場は null（タップ不可）
+        listOf("オンライン", "Zoom開催", "未定", "前橋市内", "市内各所", "").forEach { abstractVenue ->
+            assertNull(
+                buildVenueMapQuery(hiyoshiEvent.copy(venueName = abstractVenue, address = null)),
+                "Expected null map query for venue='$abstractVenue'",
+            )
+        }
     }
 }

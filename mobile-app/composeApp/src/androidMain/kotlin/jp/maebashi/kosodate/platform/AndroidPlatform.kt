@@ -53,6 +53,24 @@ class AndroidExternalUrlLauncher(
             context.startActivity(intent)
         }
     }
+
+    override fun openMap(query: String) {
+        val trimmed = query.trim()
+        if (trimmed.isEmpty()) return
+
+        val encoded = Uri.encode(trimmed)
+        val launched = runCatching {
+            val geoUri = Uri.parse("geo:0,0?q=$encoded")
+            val intent = Intent(Intent.ACTION_VIEW, geoUri).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            context.startActivity(intent)
+        }.isSuccess
+
+        if (!launched) {
+            openUrl("https://www.google.com/maps/search/?api=1&query=$encoded")
+        }
+    }
 }
 
 /**

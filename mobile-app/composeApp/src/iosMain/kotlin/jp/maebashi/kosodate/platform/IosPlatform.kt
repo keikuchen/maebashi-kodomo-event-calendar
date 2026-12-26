@@ -110,6 +110,56 @@ class IosExternalUrlLauncher : ExternalUrlLauncher {
             completionHandler = null,
         )
     }
+
+    override fun openMap(query: String) {
+        val trimmed = query.trim()
+        if (trimmed.isEmpty()) return
+        val encoded = encodePercentUriComponent(trimmed)
+        // iOS 26.2+（日本）/ 18.4+（EU）の「デフォルトのナビゲーションアプリ」設定（Google マップ等）を尊重する公式スキーム
+        val defaultNavUrl = NSURL.URLWithString("geo-navigation:///place?address=$encoded")
+        // 非対応 OS バージョン・地域では OS 標準の Apple マップへ自動フォールバック
+        val appleMapsUrl = NSURL.URLWithString("https://maps.apple.com/?q=$encoded")
+
+        if (defaultNavUrl != null) {
+            UIApplication.sharedApplication.openURL(
+                url = defaultNavUrl,
+                options = emptyMap<Any?, Any>(),
+                completionHandler = { success ->
+                    if (!success && appleMapsUrl != null) {
+                        UIApplication.sharedApplication.openURL(
+                            url = appleMapsUrl,
+                            options = emptyMap<Any?, Any>(),
+                            completionHandler = null,
+                        )
+                    }
+                },
+            )
+        } else if (appleMapsUrl != null) {
+            UIApplication.sharedApplication.openURL(
+                url = appleMapsUrl,
+                options = emptyMap<Any?, Any>(),
+                completionHandler = null,
+            )
+        }
+    }
+}
+
+private fun encodePercentUriComponent(value: String): String {
+    val hex = "0123456789ABCDEF"
+    val bytes = value.encodeToByteArray()
+    val sb = StringBuilder(bytes.size * 2)
+    for (b in bytes) {
+        val code = b.toInt() and 0xFF
+        val ch = code.toChar()
+        if ((ch in 'A'..'Z') || (ch in 'a'..'z') || (ch in '0'..'9') || ch == '-' || ch == '_' || ch == '.' || ch == '~') {
+            sb.append(ch)
+        } else {
+            sb.append('%')
+            sb.append(hex[(code ushr 4) and 0x0F])
+            sb.append(hex[code and 0x0F])
+        }
+    }
+    return sb.toString()
 }
 
 /**
