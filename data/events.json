@@ -1,63 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T01:19:39+09:00",
-  "windowStart": "2026-12-12",
-  "windowEnd": "2027-03-26",
+  "generatedAt": "2026-12-27T00:34:42+09:00",
+  "windowStart": "2026-12-13",
+  "windowEnd": "2027-03-27",
   "sourceCounts": {
-    "maebashi_city_hp": 37,
+    "maebashi_city_hp": 38,
     "kosodate_hiroba": 6,
-    "igoo": 9
+    "igoo": 7
   },
   "errors": [],
   "events": [
-    {
-      "id": "7d867b4e-5ae7-5a9b-8d6b-960595f1313a",
-      "facilityId": "chuo_event_hiroba",
-      "dedupKey": "chuo_event_hiroba:2026-12-12:any:まえばしこどもフェス2026",
-      "title": "まえばしこどもフェス2026",
-      "summary": "カテゴリ: 遊ぶ・食べる・まちなか / 会場: 前橋中央イベント広場 / 詳細はまえばし igoo のイベントページをご確認ください。",
-      "eventDate": "2026-12-12",
-      "startTime": null,
-      "endTime": null,
-      "venueName": "前橋中央イベント広場",
-      "address": "前橋市千代田町二丁目8番21号",
-      "minAgeMonths": null,
-      "maxAgeMonths": null,
-      "isAgeAmbiguous": true,
-      "targetAgeRawText": "対象年齢表記なし",
-      "requiresReservation": null,
-      "tags": [
-        "話す",
-        "動く"
-      ],
-      "primarySourceUrl": "https://www.igoo.info/events/event/7770/",
-      "subSourceUrls": [],
-      "isCancelled": false
-    },
-    {
-      "id": "1bd340ef-a0c0-56ef-ac71-959e6da632ff",
-      "facilityId": null,
-      "dedupKey": "ミヤケン元気21:2026-12-12:any:みんなのフェスタ",
-      "title": "第15回みんなのフェスタ",
-      "summary": "カテゴリ: 観る・遊ぶ・感じる / 会場: ミヤケン元気21 / 詳細はまえばし igoo のイベントページをご確認ください。",
-      "eventDate": "2026-12-12",
-      "startTime": null,
-      "endTime": null,
-      "venueName": "ミヤケン元気21",
-      "address": null,
-      "minAgeMonths": null,
-      "maxAgeMonths": null,
-      "isAgeAmbiguous": true,
-      "targetAgeRawText": "対象年齢表記なし",
-      "requiresReservation": null,
-      "tags": [
-        "動く",
-        "見る"
-      ],
-      "primarySourceUrl": "https://www.igoo.info/events/event/7869/",
-      "subSourceUrls": [],
-      "isCancelled": false
-    },
     {
       "id": "e719c3e2-df50-5aa3-9b6a-7e95d4da7dc0",
       "facilityId": "chuo_event_hiroba",
@@ -1213,6 +1165,29 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/zaimu/shiminzei/gyomu/3/1/4702.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "d9ccb5bc-c736-59a3-8dd0-d245bc1e7665",
+      "facilityId": null,
+      "dedupKey": "前橋市内:2027-03-27:any:前橋総合卸売市場だんべえ市",
+      "title": "前橋総合卸売市場「だんべえ市」",
+      "summary": "会場: 前橋市内",
+      "eventDate": "2027-03-27",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋市内",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/noseibu/nosei/oshirase/23339.html",
       "subSourceUrls": [],
       "isCancelled": false
     }
