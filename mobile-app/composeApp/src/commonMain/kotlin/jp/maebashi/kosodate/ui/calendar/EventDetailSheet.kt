@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -19,6 +20,8 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
@@ -47,9 +50,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import jp.maebashi.kosodate.domain.model.CalendarEventItem
@@ -530,27 +535,47 @@ private fun DetailRow(
             fontWeight = FontWeight.SemiBold,
             color = KosodateColors.TextSecondary,
         )
-        Text(
-            text = value,
-            style = rowTextStyle,
-            color = if (isClickable) KosodateColors.Primary else KosodateColors.TextPrimary,
-            fontWeight = FontWeight.Medium,
-            textDecoration = if (isClickable) TextDecoration.Underline else TextDecoration.None,
-            modifier = Modifier.weight(1f),
-        )
         if (isClickable) {
-            Spacer(modifier = Modifier.width(4.dp))
-            Box(
-                modifier = Modifier.height(firstLineHeightDp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
-                    contentDescription = null,
-                    tint = KosodateColors.Primary.copy(alpha = 0.85f),
-                    modifier = Modifier.size(14.dp),
-                )
+            // iOS では全角・半角混在時に TextDecoration.Underline の高さがずれるため下線は使わず、
+            // テーマカラーとテキスト末尾のインライン外部リンクアイコンでタップ可能を表現する
+            val inlineIconId = "detail_row_open_icon"
+            val annotatedValue = buildAnnotatedString {
+                append(value)
+                append(" ")
+                appendInlineContent(id = inlineIconId, alternateText = "[地図]")
             }
+            val inlineContent = mapOf(
+                inlineIconId to InlineTextContent(
+                    placeholder = Placeholder(
+                        width = 14.sp,
+                        height = 14.sp,
+                        placeholderVerticalAlign = PlaceholderVerticalAlign.TextCenter,
+                    ),
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                        contentDescription = null,
+                        tint = KosodateColors.Primary.copy(alpha = 0.85f),
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                },
+            )
+            Text(
+                text = annotatedValue,
+                inlineContent = inlineContent,
+                style = rowTextStyle,
+                color = KosodateColors.Primary,
+                fontWeight = FontWeight.Medium,
+                modifier = Modifier.weight(1f),
+            )
+        } else {
+            Text(
+                text = value,
+                style = rowTextStyle,
+                color = KosodateColors.TextPrimary,
+                fontWeight = FontWeight.Medium,
+                modifier = Modifier.weight(1f),
+            )
         }
     }
 }
