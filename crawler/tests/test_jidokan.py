@@ -238,6 +238,11 @@ class TestJidokanCollector(unittest.TestCase):
         # 1月13日は1月号の詳細（時刻あり）が優先され、12月号の1月予定と重複しないこと
         self.assertEqual(by_date[date(2027, 1, 13)].start_time.strftime("%H:%M"), "10:30")
         self.assertTrue(by_date[date(2027, 1, 13)].primary_source_url.endswith("hiyoshi91.pdf"))
+        # 市営児童館には前橋市こども子育て公式Instagramが関連リンクとして付与されること
+        self.assertIn(
+            "https://www.instagram.com/maebashi_kodomo_kosodate/",
+            by_date[date(2027, 1, 13)].sub_source_urls,
+        )
         # 2月9日は2月号が未公開なので1月号の2月予定プレビューが採用されること
         self.assertIsNone(by_date[date(2027, 2, 9)].start_time)
 

@@ -52,6 +52,7 @@ MAEBASHI_FACILITIES: tuple[Facility, ...] = (
         aliases=("前橋市日吉児童館", "日吉児童館（総合福祉会館内）", "日吉児童館（総合福祉館内）"),
         area="日吉町",
         address="前橋市日吉町二丁目17-10（総合福祉会館内）",
+        instagram_username="maebashi_kodomo_kosodate",
     ),
     Facility(
         id="asakura_jidoukan",
@@ -59,6 +60,7 @@ MAEBASHI_FACILITIES: tuple[Facility, ...] = (
         aliases=("朝倉児童館", "前橋市朝倉児童館", "児童館あさくら", "あさくら児童館"),
         area="朝倉町",
         address="前橋市朝倉町170-3",
+        instagram_username="maebashi_kodomo_kosodate",
     ),
     Facility(
         id="ootomo_jidoukan",
@@ -66,6 +68,7 @@ MAEBASHI_FACILITIES: tuple[Facility, ...] = (
         aliases=("大友児童館", "前橋市大友児童館", "児童館おおども", "おおども児童館"),
         area="大友町",
         address="前橋市大友町一丁目8番地",
+        instagram_username="maebashi_kodomo_kosodate",
     ),
     Facility(
         id="shimokoide_jidoukan",
@@ -73,6 +76,7 @@ MAEBASHI_FACILITIES: tuple[Facility, ...] = (
         aliases=("下小出児童館", "前橋市下小出児童館", "児童館しもこいで", "しもこいで児童館"),
         area="下小出町",
         address="前橋市下小出町二丁目15",
+        instagram_username="maebashi_kodomo_kosodate",
     ),
     Facility(
         id="kasukawa_jidoukan",
@@ -85,6 +89,7 @@ MAEBASHI_FACILITIES: tuple[Facility, ...] = (
         ),
         area="粕川町",
         address="前橋市粕川町込皆戸526",
+        instagram_username="maebashi_kodomo_kosodate",
     ),
     Facility(
         id="fujimi_jidoukan",

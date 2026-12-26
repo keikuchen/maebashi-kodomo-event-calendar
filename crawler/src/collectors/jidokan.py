@@ -1195,7 +1195,12 @@ def _to_raw_event_record(
         address = (facility.address if facility and facility.address else spec.default_address) or None
         facility_hint_id = spec.facility_id
 
-    extra_urls = [spec.website_url] if spec.website_url else []
+    extra_urls: list[str] = []
+    if spec.website_url:
+        extra_urls.append(spec.website_url)
+    # 公民館等の館外合同行事でも主催児童館の公式 Instagram を引き継ぐ
+    if ev.venue_override and facility and facility.instagram_username:
+        extra_urls.append(f"https://www.instagram.com/{facility.instagram_username}/")
     sub_links = _build_related_links(
         primary_url=pdf_url,
         facility=facility if not ev.venue_override else None,
