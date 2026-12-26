@@ -16,6 +16,7 @@ if CRAWLER_ROOT not in sys.path:
 
 from src.collectors.igoo import (
     _build_igoo_summary,
+    collect_igoo_fullcal_json,
     is_child_friendly_event,
     parse_igoo_event_detail_html,
 )
@@ -184,6 +185,88 @@ class TestIgooDetailParser(unittest.TestCase):
                 categories=["遊ぶ"],
             )
         )
+
+    def test_two_stage_igoo_collection_uses_detail_content_and_excludes_adult_free_events(self) -> None:
+        cal_items = [
+            {
+                "title": "馬場川で音楽をしてみようの会 vol.19",
+                "url": "https://www.igoo.info/events/event/7937/",
+                "start": "2026-12-27T00:00:00",
+                "end": "2026-12-28T00:00:00",
+                "allDay": True,
+                "description": '<div class="cat-text"><p>聴く</p><p>遊ぶ</p></div><div class="venue-text">馬場川通り 紺屋町広場</div>',
+            },
+            {
+                "title": "馬場川通り もちつき大会",
+                "url": "https://www.igoo.info/events/event/7906/",
+                "start": "2026-12-29T00:00:00",
+                "end": "2026-12-30T00:00:00",
+                "allDay": True,
+                "description": '<div class="cat-text"><p>食べる</p></div><div class="venue-text">紺屋町広場（馬場川通り）</div>',
+            },
+            {
+                "title": "2027年の経済・市場見通し＆NISA・iDeCo活用法",
+                "url": "https://www.igoo.info/events/event/7894/",
+                "start": "2027-01-17T00:00:00",
+                "end": "2027-01-18T00:00:00",
+                "allDay": True,
+                "description": '<div class="cat-text"><p>聴く</p></div><div class="venue-text">前橋市中央公民館</div>',
+            },
+            {
+                "title": "つづる、つなぐ。冬POPUP",
+                "url": "https://www.igoo.info/events/event/7816/",
+                "start": "2026-12-19T00:00:00",
+                "end": "2026-12-20T00:00:00",
+                "allDay": True,
+                "description": '<div class="cat-text"><p>買う</p></div><div class="venue-text">前橋市芸術文化れんが蔵</div>',
+            },
+        ]
+        detail_pages = {
+            "https://www.igoo.info/events/event/7937/": """
+            <table class="evst">
+              <tr><th>時 間</th><td>13:00-16:00</td></tr>
+              <tr><th>料 金</th><td>無料</td></tr>
+              <tr><th>申込・受付方法</th><td>不要</td></tr>
+              <tr><th>内 容</th><td><p>こどもでも楽しめるシンプルな打楽器で遊ぼう！</p></td></tr>
+            </table>
+            """,
+            "https://www.igoo.info/events/event/7906/": """
+            <table class="evst">
+              <tr><th>時 間</th><td>11:00〜14:00</td></tr>
+              <tr><th>料 金</th><td>参加費：500円 ※5歳以下無料</td></tr>
+              <tr><th>内 容</th><td><p>杵と臼でついたお餅を体験いただけます。</p></td></tr>
+            </table>
+            """,
+            "https://www.igoo.info/events/event/7816/": """
+            <table class="evst">
+              <tr><th>料 金</th><td>入場無料</td></tr>
+              <tr><th>内 容</th><td><p>大人の女性のための衣服を展示・販売いたします。</p></td></tr>
+            </table>
+            """,
+        }
+        fetched_urls: list[str] = []
+
+        def fake_get(url: str) -> str:
+            fetched_urls.append(url)
+            if "admin-ajax.php" in url:
+                return json.dumps(cal_items, ensure_ascii=False)
+            return detail_pages[url]
+
+        with patch("src.collectors.igoo._http_get_text", side_effect=fake_get):
+            records = collect_igoo_fullcal_json(
+                window_start=date(2026, 12, 1),
+                window_end=date(2027, 2, 28),
+                fetch_details=True,
+                detail_delay_seconds=0.0,
+            )
+
+        titles = [r.raw_title for r in records]
+        self.assertEqual(titles, ["馬場川で音楽をしてみようの会 vol.19", "馬場川通り もちつき大会"])
+        # NISA・iDeCo は第1段階（詳細取得前）で弾かれるため詳細ページを無駄に取得しないこと
+        self.assertNotIn("https://www.igoo.info/events/event/7894/", fetched_urls)
+        # 紺屋町広場の住所が施設マスターから補完されること
+        self.assertEqual(records[0].address, "前橋市千代田町四丁目1-2")
+        self.assertEqual(records[1].address, "前橋市千代田町四丁目1-2")
 
 
 
