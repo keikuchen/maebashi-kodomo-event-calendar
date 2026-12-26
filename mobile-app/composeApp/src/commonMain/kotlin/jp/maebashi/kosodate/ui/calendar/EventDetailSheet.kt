@@ -500,21 +500,7 @@ private fun DetailRow(
     val isClickable = onClick != null
 
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .then(
-                if (isClickable) {
-                    Modifier
-                        .clip(RoundedCornerShape(6.dp))
-                        .clickable(
-                            role = Role.Button,
-                            onClickLabel = onClickLabel,
-                            onClick = onClick!!,
-                        )
-                } else {
-                    Modifier
-                },
-            ),
+        modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.Top,
     ) {
         Box(
@@ -524,7 +510,7 @@ private fun DetailRow(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = if (isClickable) KosodateColors.Primary else KosodateColors.TextSecondary,
+                tint = KosodateColors.TextSecondary,
                 modifier = Modifier.size(16.dp),
             )
         }
@@ -537,7 +523,8 @@ private fun DetailRow(
         )
         if (isClickable) {
             // iOS では全角・半角混在時に TextDecoration.Underline の高さがずれるため下線は使わず、
-            // テーマカラーとテキスト末尾のインライン外部リンクアイコンでタップ可能を表現する
+            // テーマカラーとテキスト末尾のインライン外部リンクアイコンでタップ可能を表現する。
+            // また Box(weight(1f)) 内の Text のみを clickable にし、会場名＋アイコン部分だけを押下領域にする。
             val inlineIconId = "detail_row_open_icon"
             val annotatedValue = buildAnnotatedString {
                 append(value)
@@ -560,14 +547,22 @@ private fun DetailRow(
                     )
                 },
             )
-            Text(
-                text = annotatedValue,
-                inlineContent = inlineContent,
-                style = rowTextStyle,
-                color = KosodateColors.Primary,
-                fontWeight = FontWeight.Medium,
-                modifier = Modifier.weight(1f),
-            )
+            Box(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = annotatedValue,
+                    inlineContent = inlineContent,
+                    style = rowTextStyle,
+                    color = KosodateColors.Primary,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(4.dp))
+                        .clickable(
+                            role = Role.Button,
+                            onClickLabel = onClickLabel,
+                            onClick = onClick!!,
+                        ),
+                )
+            }
         } else {
             Text(
                 text = value,
