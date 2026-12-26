@@ -1,6 +1,7 @@
 package jp.maebashi.kosodate.ui.calendar
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,11 +42,14 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import jp.maebashi.kosodate.domain.model.CalendarEventItem
@@ -70,6 +74,7 @@ fun EventDetailSheet(
     onDismiss: () -> Unit,
     onToggleStatus: (String, ParticipationStatus) -> Unit,
     onOpenUrl: (String) -> Unit,
+    onOpenMap: (String) -> Unit = {},
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val addToCalendar = rememberAddToCalendarAction()
@@ -186,6 +191,7 @@ fun EventDetailSheet(
                         label = "日時",
                         value = "${event.eventDate.year}年${event.eventDate.monthNumber}月${event.eventDate.dayOfMonth}日($dayOfWeekLabel)  ${formatTimeRange(event.startTime, event.endTime)}",
                     )
+                    val venueMapQuery = buildVenueMapQuery(event)
                     DetailRow(
                         icon = Icons.Outlined.LocationOn,
                         label = "会場",
@@ -195,6 +201,8 @@ fun EventDetailSheet(
                                 append("（${event.address}）")
                             }
                         },
+                        onClick = venueMapQuery?.let { query -> { onOpenMap(query) } },
+                        onClickLabel = if (venueMapQuery != null) "地図アプリで開く" else null,
                     )
                     DetailRow(
                         icon = Icons.Outlined.ChildCare,
@@ -469,6 +477,8 @@ private fun DetailRow(
     icon: ImageVector,
     label: String,
     value: String,
+    onClick: (() -> Unit)? = null,
+    onClickLabel: String? = null,
 ) {
     // 1行目の lineHeight (18.sp) を Trim.None + Alignment.Center で固定し、
     // アイコンも同じ高さの Box 内で中央揃えにすることで、Android / iOS 問わず1行目テキストと縦位置を一致させる
@@ -482,9 +492,24 @@ private fun DetailRow(
             trim = LineHeightStyle.Trim.None,
         ),
     )
+    val isClickable = onClick != null
 
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(
+                if (isClickable) {
+                    Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .clickable(
+                            role = Role.Button,
+                            onClickLabel = onClickLabel,
+                            onClick = onClick!!,
+                        )
+                } else {
+                    Modifier
+                },
+            ),
         verticalAlignment = Alignment.Top,
     ) {
         Box(
@@ -494,7 +519,7 @@ private fun DetailRow(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = KosodateColors.TextSecondary,
+                tint = if (isClickable) KosodateColors.Primary else KosodateColors.TextSecondary,
                 modifier = Modifier.size(16.dp),
             )
         }
@@ -508,10 +533,25 @@ private fun DetailRow(
         Text(
             text = value,
             style = rowTextStyle,
-            color = KosodateColors.TextPrimary,
+            color = if (isClickable) KosodateColors.Primary else KosodateColors.TextPrimary,
             fontWeight = FontWeight.Medium,
+            textDecoration = if (isClickable) TextDecoration.Underline else TextDecoration.None,
             modifier = Modifier.weight(1f),
         )
+        if (isClickable) {
+            Spacer(modifier = Modifier.width(4.dp))
+            Box(
+                modifier = Modifier.height(firstLineHeightDp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                    contentDescription = null,
+                    tint = KosodateColors.Primary.copy(alpha = 0.85f),
+                    modifier = Modifier.size(14.dp),
+                )
+            }
+        }
     }
 }
 
@@ -567,6 +607,54 @@ internal fun detectLinkBaseLabel(url: String): String {
         "mae-shakyo" in lower || "maebashi-shakyo" in lower -> "前橋市社会福祉協議会ページ"
         "city.maebashi" in lower -> "前橋市公式ページ"
         else -> "関連情報ページ"
+    }
+}
+
+/**
+ * 会場・住所から地図アプリ検索用クエリを組み立てる。
+ * 「オンライン」「未定」「前橋市内」など地図で場所を特定できない抽象会場の場合は null を返す。
+ */
+internal fun buildVenueMapQuery(event: ChildEvent): String? {
+    val cleanVenue = event.venueName.trim()
+    val cleanAddress = event.address?.trim().orEmpty()
+    val nonMappableVenues = setOf("オンライン", "未定", "前橋市内", "市内各所", "各家庭", "自宅")
+
+    if (cleanAddress.isBlank()) {
+        if (cleanVenue.isBlank()) return null
+        val lowerVenue = cleanVenue.lowercase()
+        if (cleanVenue in nonMappableVenues ||
+            "オンライン" in cleanVenue ||
+            "zoom" in lowerVenue ||
+            "youtube" in lowerVenue
+        ) {
+            return null
+        }
+        return if ("前橋" in cleanVenue || "まえばし" in cleanVenue || "群馬" in cleanVenue) {
+            cleanVenue
+        } else {
+            "群馬県前橋市 $cleanVenue"
+        }
+    }
+
+    // 住所末尾の括弧補足（「（総合福祉会館内）」等）を除いた番地部分と会場名を組み合わせて検索精度を高める
+    val baseAddress = cleanAddress
+        .replace(Regex("（[^）]*）"), "")
+        .replace(Regex("\\([^)]*\\)"), "")
+        .trim()
+        .ifBlank { cleanAddress }
+    val qualifiedAddress = if ("前橋" in baseAddress || "群馬" in baseAddress) {
+        baseAddress
+    } else {
+        "群馬県前橋市 $baseAddress"
+    }
+
+    return if (cleanVenue.isNotBlank() &&
+        cleanVenue !in nonMappableVenues &&
+        cleanVenue !in qualifiedAddress
+    ) {
+        "$qualifiedAddress $cleanVenue"
+    } else {
+        qualifiedAddress
     }
 }
 

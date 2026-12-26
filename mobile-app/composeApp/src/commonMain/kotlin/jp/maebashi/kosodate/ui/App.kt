@@ -76,6 +76,7 @@ fun MaebashiKosodateApp(
                             onDismiss = viewModel::closeEventDetail,
                             onToggleStatus = viewModel::toggleEventStatus,
                             onOpenUrl = viewModel::openEventUrl,
+                            onOpenMap = viewModel::openEventMap,
                         )
                     }
                 }

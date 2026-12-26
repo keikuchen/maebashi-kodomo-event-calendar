@@ -382,6 +382,47 @@ class KosodateUiScreenshotTest {
     }
 
     @Test
+    fun eventDetailSheet_onlineVenueNonMappable() {
+        val onlineItem = CalendarEventItem(
+            event = ChildEvent(
+                id = "evt_online_1",
+                dedupKey = "k:online:1",
+                title = "オンライン離乳食相談会",
+                summary = "ご自宅から参加できる離乳食の相談会です。",
+                eventDate = LocalDate(2026, 12, 18),
+                startTime = LocalTime(10, 0),
+                endTime = LocalTime(11, 0),
+                venueName = "オンライン",
+                address = null,
+                minAgeMonths = 5,
+                maxAgeMonths = 15,
+                isAgeAmbiguous = false,
+                targetAgeRawText = "5か月〜1歳3か月",
+                requiresReservation = true,
+                tags = listOf(EventTag.TALK),
+                primarySourceUrl = "https://www.city.maebashi.gunma.jp/kosodate_kyoiku/example.html",
+            ),
+            status = ParticipationStatus.UNSET,
+            matchedChildLabels = listOf("第二子"),
+        )
+        composeTestRule.setContent {
+            KosodateTheme {
+                EventDetailSheet(
+                    item = onlineItem,
+                    onDismiss = {},
+                    onToggleStatus = { _, _ -> },
+                    onOpenUrl = {},
+                )
+            }
+        }
+        composeTestRule.waitForIdle()
+        composeTestRule.onNode(isDialog()).captureRoboImage(
+            filePath = "build/outputs/roborazzi/event_detail_sheet_online_venue.png",
+            roborazziOptions = screenshotOptions,
+        )
+    }
+
+    @Test
     fun settingsScreen_overview() {
         val state = baseUiState()
         composeTestRule.setContent {

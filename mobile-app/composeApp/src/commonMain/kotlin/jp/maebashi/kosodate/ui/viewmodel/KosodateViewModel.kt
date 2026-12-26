@@ -542,6 +542,15 @@ class KosodateViewModel(
         }
     }
 
+    /**
+     * 会場名・住所クエリで端末のデフォルト地図アプリを開く
+     */
+    fun openEventMap(query: String) {
+        if (query.isNotBlank()) {
+            urlLauncher.openMap(query)
+        }
+    }
+
     companion object {
         /** 取得・表示対象の過去月数（0 = 当月1日から） */
         const val CALENDAR_PAST_MONTHS: Int = 0
