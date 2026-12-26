@@ -1,12 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T08:06:55+09:00",
+  "generatedAt": "2026-12-26T14:21:35+09:00",
   "windowStart": "2026-12-01",
   "windowEnd": "2027-02-28",
   "sourceCounts": {
     "maebashi_city_hp": 14,
     "maebashi_city_kosodate_updates": 4,
     "kosodate_hiroba": 13,
+    "maebashi_jidokan_pdf": 126,
     "shakyo_kosodate_salon_pdf": 93,
     "igoo": 8
   },
@@ -39,6 +40,219 @@
       "isCancelled": false
     },
     {
+      "id": "3c81f96d-1ed1-5488-8204-7e2cafde7d2c",
+      "facilityId": "fujimi_jidoukan",
+      "dedupKey": "fujimi_jidoukan:2026-12-01:1030:ベビーママヨガ",
+      "title": "ベビー&ママヨガ教室",
+      "summary": "定員: 8組(16人)\n参加費: 無料\n申込・受付: 11月26日まで",
+      "eventDate": "2026-12-01",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "ふじみじどうかん",
+      "address": "前橋市富士見町小暮814",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 11,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "乳児",
+      "requiresReservation": true,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/hujimijidoukan812.pdf",
+      "subSourceUrls": [
+        "https://gfjidoukan.jimdofree.com/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "325b9350-b12a-54e4-915f-8229c46c2fbd",
+      "facilityId": "asakura_jidoukan",
+      "dedupKey": "asakura_jidoukan:2026-12-01:1030:親子リトミックa",
+      "title": "親子リトミックA",
+      "summary": "定員: 10組\n申込・受付: 11月17日(火)~",
+      "eventDate": "2026-12-01",
+      "startTime": "10:30",
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館あさくら",
+      "address": "前橋市朝倉町170-3",
+      "minAgeMonths": 4,
+      "maxAgeMonths": 11,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "首がすわった子~歩行前",
+      "requiresReservation": true,
+      "tags": [
+        "聴く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/asakura812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "522f9b84-49a0-547d-8a11-b83e0546bb8a",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2026-12-01:1030:足形deアート",
+      "title": "足形DEアート",
+      "summary": "定員: 各日10組\n申込・受付: 11月17日(火)~(電話可)",
+      "eventDate": "2026-12-01",
+      "startTime": "10:30",
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "どなたでも",
+      "requiresReservation": true,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/odomo812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "3709a31f-df0a-5aa0-92f9-0e2aa6be201e",
+      "facilityId": "fujimi_alice_jidoukan",
+      "dedupKey": "fujimi_alice_jidoukan:2026-12-01:1600:プチ習い事ことばあそび",
+      "title": "プチ習い事(ことばあそび)",
+      "summary": "☆ひらがな☆\n\n定員: 5名\n参加費: 無料",
+      "eventDate": "2026-12-01",
+      "startTime": "16:00",
+      "endTime": "16:40",
+      "venueName": "ふじみじどうかんアリス（分館）",
+      "address": "前橋市富士見町原之郷1758",
+      "minAgeMonths": 36,
+      "maxAgeMonths": 95,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "3歳~7歳",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/alice812.pdf",
+      "subSourceUrls": [
+        "https://gfjidoukan.jimdofree.com/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "bbe23449-61fc-5cb6-8616-2c46eede4def",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2026-12-02:1030:足形deアート",
+      "title": "足形DEアート",
+      "summary": "定員: 各日10組\n申込・受付: 11月17日(火)~(電話可)",
+      "eventDate": "2026-12-02",
+      "startTime": "10:30",
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "どなたでも",
+      "requiresReservation": true,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/odomo812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "44507378-e537-5087-9f8a-fad4baba6f7f",
+      "facilityId": "hiyoshi_jidoukan",
+      "dedupKey": "hiyoshi_jidoukan:2026-12-03:1030:クリスマスグッズ作り",
+      "title": "クリスマスグッズ作り",
+      "summary": "自由参加 ※準備数がなくなり次第終了 オリジナルのリースを作って 楽しみましょう!",
+      "eventDate": "2026-12-03",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "日吉児童館",
+      "address": "前橋市日吉町二丁目17-10（総合福祉会館内）",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/hiyoshi812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "46e71546-372b-5597-ac77-f7d7d07acc43",
+      "facilityId": "shimokoide_jidoukan",
+      "dedupKey": "shimokoide_jidoukan:2026-12-03:1030:ベビーヨガ",
+      "title": "ベビーヨガ",
+      "summary": "申込・受付: 11月19日(木)~電話可",
+      "eventDate": "2026-12-03",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "グローバルキッズパーク児童館しもこいで",
+      "address": "前橋市下小出町二丁目15",
+      "minAgeMonths": 3,
+      "maxAgeMonths": 10,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "3か月~10か月",
+      "requiresReservation": true,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/shimokoide812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "0ce27a6c-631b-5a4c-84b7-9dd120d52357",
+      "facilityId": "kasukawa_jidoukan",
+      "dedupKey": "kasukawa_jidoukan:2026-12-03:any:おおきくなれ",
+      "title": "おおきくな~れ!",
+      "summary": "身体測定と手形・足形をとります\n\n時間目安: 午前中",
+      "eventDate": "2026-12-03",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "かすかわ児童館（げんき館）",
+      "address": "前橋市粕川町込皆戸526",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "どなたでも",
+      "requiresReservation": null,
+      "tags": [
+        "作る",
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/kasukawajidoukan812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "f3b93988-a2aa-5b73-82a0-36c682f6ba91",
+      "facilityId": "shimokoide_jidoukan",
+      "dedupKey": "shimokoide_jidoukan:2026-12-04:1030:あつまれ",
+      "title": "あつまれ~",
+      "summary": "当日受付先着15組 手遊び・パネルシアター・季節の制作など",
+      "eventDate": "2026-12-04",
+      "startTime": "10:30",
+      "endTime": "11:00",
+      "venueName": "グローバルキッズパーク児童館しもこいで",
+      "address": "前橋市下小出町二丁目15",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0~3歳の未就園児親子",
+      "requiresReservation": false,
+      "tags": [
+        "作る",
+        "見る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/shimokoide812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "e0dfe708-6726-5ca0-910f-4c166ebfc177",
       "facilityId": "chuo_dori_shotengai",
       "dedupKey": "chuo_dori_shotengai:2026-12-04:1600:風街夕やけマルシェ",
@@ -66,6 +280,100 @@
       "isCancelled": false
     },
     {
+      "id": "5dbdb659-17f4-53de-bfb4-972074db873a",
+      "facilityId": "fujimi_alice_jidoukan",
+      "dedupKey": "fujimi_alice_jidoukan:2026-12-05:1000:お餅つきを体験しよう",
+      "title": "お餅つきを体験しよう",
+      "summary": "・エプロン・三角きん・マスクを持 参してください。*のり・きなこ\n\n定員: 15名\n参加費: 200円\n申込・受付: 11/21(土)~11/28(土)",
+      "eventDate": "2026-12-05",
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "venueName": "ふじみじどうかんアリス（分館）",
+      "address": "前橋市富士見町原之郷1758",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "18才まで",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/alice812.pdf",
+      "subSourceUrls": [
+        "https://gfjidoukan.jimdofree.com/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "57eca54e-e6c0-5d07-9eb7-b0731aab2941",
+      "facilityId": "asakura_jidoukan",
+      "dedupKey": "asakura_jidoukan:2026-12-05:1015:クリスマス制作",
+      "title": "クリスマス制作",
+      "summary": "※クルクルツリーが回るよ!\n\n定員: 10人\n申込・受付: 11月20日(金)~",
+      "eventDate": "2026-12-05",
+      "startTime": "10:15",
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館あさくら",
+      "address": "前橋市朝倉町170-3",
+      "minAgeMonths": 36,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "3歳~",
+      "requiresReservation": true,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/asakura812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "240d16d8-df2b-5b33-96b2-e5803a448c25",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2026-12-05:1030:バランスボール小学生",
+      "title": "バランスボール(小学生)",
+      "summary": "定員: 15名\n申込・受付: 11月21日(土)~(電話可)",
+      "eventDate": "2026-12-05",
+      "startTime": "10:30",
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": 72,
+      "maxAgeMonths": 119,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "小学1年生~4年生",
+      "requiresReservation": true,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/odomo812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "9ef59f7a-3399-56f2-b64e-618790df4eaa",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2026-12-07:1030:ベビーヨガ",
+      "title": "ベビーヨガ",
+      "summary": "定員: 12組\n申込・受付: 11月24日(火)~(電話可)",
+      "eventDate": "2026-12-07",
+      "startTime": "10:30",
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": 4,
+      "maxAgeMonths": 8,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "首が据わった子~ はいはい(妊婦不可)",
+      "requiresReservation": true,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/odomo812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "a7aad7ce-94ce-5aa4-8f0a-2cd9148adfcc",
       "facilityId": "genki21_hiroba",
       "dedupKey": "genki21_hiroba:2026-12-07:1300:子育て相談",
@@ -85,6 +393,31 @@
         "話す"
       ],
       "primarySourceUrl": "https://kosodate-hiroba.jp/news/18305/",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "02c2ab86-dc2a-54fd-90fc-07ad2fac390d",
+      "facilityId": "shimokoide_jidoukan",
+      "dedupKey": "shimokoide_jidoukan:2026-12-07:1600:バランスボール",
+      "title": "バランスボール",
+      "summary": "おはなしひろば\n\n申込・受付: 11月24日(火)~電話可",
+      "eventDate": "2026-12-07",
+      "startTime": "16:00",
+      "endTime": "16:45",
+      "venueName": "グローバルキッズパーク児童館しもこいで",
+      "address": "前橋市下小出町二丁目15",
+      "minAgeMonths": 72,
+      "maxAgeMonths": 119,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "市内在学1年生~4年生",
+      "requiresReservation": true,
+      "tags": [
+        "動く",
+        "聴く",
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/shimokoide812.pdf",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -112,6 +445,29 @@
       "isCancelled": false
     },
     {
+      "id": "fddf5379-e9c1-5f12-a8a3-7a1256017c76",
+      "facilityId": "kasukawa_kominkan",
+      "dedupKey": "kasukawa_kominkan:2026-12-08:1000:クリスマス会",
+      "title": "クリスマス会",
+      "summary": "『バルーンであそんじゃおう!』\n\n定員: 10組\n申込・受付: 11月24日(火)~ ※電話受付可",
+      "eventDate": "2026-12-08",
+      "startTime": "10:00",
+      "endTime": null,
+      "venueName": "粕川公民館",
+      "address": "前橋市粕川町西田面194番地4",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0歳~未就園児親子",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/kasukawajidoukan812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "b50a982f-261a-59d0-b818-66662000b3f5",
       "facilityId": "kasukawa_jidoukan",
       "dedupKey": "kasukawa_jidoukan:2026-12-08:1000:子育てきりんルーム",
@@ -120,8 +476,8 @@
       "eventDate": "2026-12-08",
       "startTime": "10:00",
       "endTime": "12:00",
-      "venueName": "粕川児童館",
-      "address": "前橋市粕川町西田面204番地2",
+      "venueName": "かすかわ児童館（げんき館）",
+      "address": "前橋市粕川町込皆戸526",
       "minAgeMonths": 0,
       "maxAgeMonths": 35,
       "isAgeAmbiguous": false,
@@ -185,6 +541,52 @@
       "isCancelled": false
     },
     {
+      "id": "c0cc8af4-f0ff-5ab6-8b95-cf82fabbf039",
+      "facilityId": "hiyoshi_jidoukan",
+      "dedupKey": "hiyoshi_jidoukan:2026-12-08:1030:バランスボール",
+      "title": "バランスボール",
+      "summary": "定員: 先着12組\n持ち物: タオル・飲み物\n申込・受付: 11月24日(火)~",
+      "eventDate": "2026-12-08",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "日吉児童館",
+      "address": "前橋市日吉町二丁目17-10（総合福祉会館内）",
+      "minAgeMonths": 2,
+      "maxAgeMonths": 11,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "2か月~1歳未満",
+      "requiresReservation": true,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/hiyoshi812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "441ce304-0d8c-5284-adab-20864985ec5a",
+      "facilityId": "asakura_jidoukan",
+      "dedupKey": "asakura_jidoukan:2026-12-08:1030:親子リトミックb",
+      "title": "親子リトミックB",
+      "summary": "定員: 10組\n申込・受付: 11月24日(火)~",
+      "eventDate": "2026-12-08",
+      "startTime": "10:30",
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館あさくら",
+      "address": "前橋市朝倉町170-3",
+      "minAgeMonths": 12,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "歩ける子",
+      "requiresReservation": true,
+      "tags": [
+        "聴く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/asakura812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "179f0064-7c71-56bd-8540-a9cffeafceba",
       "facilityId": "kiyosato_kominkan",
       "dedupKey": "kiyosato_kominkan:2026-12-09:1000:清里地区子育て",
@@ -204,6 +606,29 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "f1278292-11b1-5a86-a107-95eea4f03e93",
+      "facilityId": "shimokoide_jidoukan",
+      "dedupKey": "shimokoide_jidoukan:2026-12-09:1100:世界の音ももかわ",
+      "title": "世界の音(ももかわ)",
+      "summary": "*当日自由参加です",
+      "eventDate": "2026-12-09",
+      "startTime": "11:00",
+      "endTime": "11:30",
+      "venueName": "グローバルキッズパーク児童館しもこいで",
+      "address": "前橋市下小出町二丁目15",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/shimokoide812.pdf",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -233,6 +658,29 @@
       "isCancelled": false
     },
     {
+      "id": "ce27cd1a-f7c5-599b-84ca-5871a16618cd",
+      "facilityId": "hiyoshi_jidoukan",
+      "dedupKey": "hiyoshi_jidoukan:2026-12-10:1030:お楽しみ会",
+      "title": "お楽しみ会",
+      "summary": "みんなで楽しく遊びましょう!\n\n定員: 18組\n申込・受付: 11月26日(木)~",
+      "eventDate": "2026-12-10",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "日吉児童館",
+      "address": "前橋市日吉町二丁目17-10（総合福祉会館内）",
+      "minAgeMonths": 18,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "1歳6か月~未就園児",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/hiyoshi812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "13f82849-24e8-5569-9adf-f1bd8d5cd853",
       "facilityId": null,
       "dedupKey": "市立図書館総社分館:2026-12-10:1030:そうじゃ子育て",
@@ -252,6 +700,52 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "620f7316-f5b9-5370-92e8-ce624af80865",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2026-12-10:1030:母親クラブミニ門松作り",
+      "title": "母親クラブミニ門松作り",
+      "summary": "(1人2つまで)\n\n参加費: 1つ3 00円\n申込・受付: 11月14日(土)~(電話可)",
+      "eventDate": "2026-12-10",
+      "startTime": "10:30",
+      "endTime": "12:00",
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": 36,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "大人(幼児同伴OK)",
+      "requiresReservation": true,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/odomo812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "cbc24e0f-1940-5e92-94e2-4cd47838c5cd",
+      "facilityId": "asakura_jidoukan",
+      "dedupKey": "asakura_jidoukan:2026-12-11:1030:あそぼお楽しみコンサート",
+      "title": "あそぼ~(お楽しみコンサート)",
+      "summary": "定員: 14組\n申込・受付: 11月25日(水)~",
+      "eventDate": "2026-12-11",
+      "startTime": "10:30",
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館あさくら",
+      "address": "前橋市朝倉町170-3",
+      "minAgeMonths": 12,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "1歳~3歳未満",
+      "requiresReservation": true,
+      "tags": [
+        "聴く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/asakura812.pdf",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -331,6 +825,29 @@
       "isCancelled": false
     },
     {
+      "id": "ad2f5329-f8fd-5c00-8840-8fefb5006b36",
+      "facilityId": "kasukawa_kominkan",
+      "dedupKey": "kasukawa_kominkan:2026-12-12:1030:親子アイシングクッキー",
+      "title": "親子アイシングクッキー",
+      "summary": "定員: 10組\n参加費: ¥500\n申込・受付: 11月25日(水)~ ※電話受付可",
+      "eventDate": "2026-12-12",
+      "startTime": "10:30",
+      "endTime": null,
+      "venueName": "粕川公民館",
+      "address": "前橋市粕川町西田面194番地4",
+      "minAgeMonths": 36,
+      "maxAgeMonths": 143,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "年少~小学生",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/kasukawajidoukan812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "61426840-8acd-5a0b-ab3b-ac486426bdaa",
       "facilityId": "chuo_event_hiroba",
       "dedupKey": "chuo_event_hiroba:2026-12-12:1200:まえばしこどもフェス2026",
@@ -380,6 +897,29 @@
       "isCancelled": false
     },
     {
+      "id": "75efb026-0e56-5861-b7b3-7dfa4d006d53",
+      "facilityId": "kasukawa_jidoukan",
+      "dedupKey": "kasukawa_jidoukan:2026-12-12:1530:不思議なクリスマスボトル作り",
+      "title": "不思議なクリスマスボトル作り",
+      "summary": "定員: 10名\n申込・受付: 11月25日(水)~ ※電話受付可",
+      "eventDate": "2026-12-12",
+      "startTime": "15:30",
+      "endTime": null,
+      "venueName": "かすかわ児童館（げんき館）",
+      "address": "前橋市粕川町込皆戸526",
+      "minAgeMonths": 36,
+      "maxAgeMonths": 143,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "年少~小学生",
+      "requiresReservation": true,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/kasukawajidoukan812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "1e3a8978-34ad-5d8c-b6ef-be33a5760547",
       "facilityId": "nankitsu_kominkan",
       "dedupKey": "nankitsu_kominkan:2026-12-14:1000:子育て井戸端",
@@ -400,6 +940,31 @@
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "e975651a-8a74-5c75-aaa0-f8c797b4c747",
+      "facilityId": "fujimi_jidoukan",
+      "dedupKey": "fujimi_jidoukan:2026-12-14:1030:リトミック",
+      "title": "リトミック教室",
+      "summary": "定員: 8組(16人)\n参加費: 無料\n申込・受付: 12月10日まで",
+      "eventDate": "2026-12-14",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "ふじみじどうかん",
+      "address": "前橋市富士見町小暮814",
+      "minAgeMonths": 36,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "幼児",
+      "requiresReservation": true,
+      "tags": [
+        "聴く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/hujimijidoukan812.pdf",
+      "subSourceUrls": [
+        "https://gfjidoukan.jimdofree.com/"
+      ],
       "isCancelled": false
     },
     {
@@ -497,6 +1062,100 @@
       "isCancelled": false
     },
     {
+      "id": "4192b5b5-d01a-5266-b0d3-52d75f924ea2",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2026-12-15:1030:クリスマス会",
+      "title": "クリスマス会",
+      "summary": "定員: 20組\n申込・受付: 12月3日(木)~(電話可)",
+      "eventDate": "2026-12-15",
+      "startTime": "10:30",
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": 12,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "1歳~",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/odomo812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "5e92fba9-bf3f-53cb-96eb-3a4c397bab71",
+      "facilityId": "shimokoide_jidoukan",
+      "dedupKey": "shimokoide_jidoukan:2026-12-15:1030:世界の音楽遊びa",
+      "title": "世界の音楽遊びA",
+      "summary": "申込・受付: 12月1日(火)~電話可",
+      "eventDate": "2026-12-15",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "グローバルキッズパーク児童館しもこいで",
+      "address": "前橋市下小出町二丁目15",
+      "minAgeMonths": 4,
+      "maxAgeMonths": 23,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "首の座った0~1歳児",
+      "requiresReservation": true,
+      "tags": [
+        "聴く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/shimokoide812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "5bb7cdc7-2c02-5daf-a1f7-5acadc7fd099",
+      "facilityId": "hiyoshi_jidoukan",
+      "dedupKey": "hiyoshi_jidoukan:2026-12-15:1030:大きくなったね写真",
+      "title": "大きくなったね(写真)",
+      "summary": "思い出のアルバムを 楽しみながら 作りましょう!\n\n定員: 先着12組\n持ち物: 写真又はメッセージカード\n申込・受付: 12月1日(火)~",
+      "eventDate": "2026-12-15",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "日吉児童館",
+      "address": "前橋市日吉町二丁目17-10（総合福祉会館内）",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "未就園児親子",
+      "requiresReservation": true,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/hiyoshi812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "0f37b75e-ff30-5c22-8cb2-809046ae4873",
+      "facilityId": "fujimi_alice_jidoukan",
+      "dedupKey": "fujimi_alice_jidoukan:2026-12-15:1600:プチ習い事ことばあそび",
+      "title": "プチ習い事(ことばあそび)",
+      "summary": "☆ひらがな☆\n\n定員: 5名\n参加費: 無料",
+      "eventDate": "2026-12-15",
+      "startTime": "16:00",
+      "endTime": "16:40",
+      "venueName": "ふじみじどうかんアリス（分館）",
+      "address": "前橋市富士見町原之郷1758",
+      "minAgeMonths": 36,
+      "maxAgeMonths": 95,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "3歳~7歳",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/alice812.pdf",
+      "subSourceUrls": [
+        "https://gfjidoukan.jimdofree.com/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "b0402b28-32b7-5cd4-bd15-3ceb24816eba",
       "facilityId": null,
       "dedupKey": "荒砥保育所:2026-12-16:1000:子育てこじかクラブ",
@@ -540,6 +1199,123 @@
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "000b3e3f-c4ad-54ed-a33c-19c7912feaba",
+      "facilityId": "hiyoshi_jidoukan",
+      "dedupKey": "hiyoshi_jidoukan:2026-12-16:1030:ベビーリトミック",
+      "title": "ベビーリトミック",
+      "summary": "定員: 先着12組\n持ち物: 飲み物\n申込・受付: 12月2日(水)~",
+      "eventDate": "2026-12-16",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "日吉児童館",
+      "address": "前橋市日吉町二丁目17-10（総合福祉会館内）",
+      "minAgeMonths": 4,
+      "maxAgeMonths": 18,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "首のすわった子~1歳6か月まで",
+      "requiresReservation": true,
+      "tags": [
+        "聴く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/hiyoshi812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "1a673f11-231f-52d7-acf4-8756f8fe0194",
+      "facilityId": "asakura_jidoukan",
+      "dedupKey": "asakura_jidoukan:2026-12-16:1030:抱っこでエクササイズ",
+      "title": "抱っこでエクササイズ",
+      "summary": "定員: 10組※抱っこ紐を持参してください\n申込・受付: 12月2日(水)~",
+      "eventDate": "2026-12-16",
+      "startTime": "10:30",
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館あさくら",
+      "address": "前橋市朝倉町170-3",
+      "minAgeMonths": 4,
+      "maxAgeMonths": 11,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "首がすわった子~1歳未満",
+      "requiresReservation": true,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/asakura812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "bfb98716-1b60-5eda-b065-d133fe110a7d",
+      "facilityId": "shimokoide_jidoukan",
+      "dedupKey": "shimokoide_jidoukan:2026-12-17:1030:おたのしみ会",
+      "title": "おたのしみ会",
+      "summary": "申込・受付: 12月3日(木)~電話可",
+      "eventDate": "2026-12-17",
+      "startTime": "10:30",
+      "endTime": "11:15",
+      "venueName": "グローバルキッズパーク児童館しもこいで",
+      "address": "前橋市下小出町二丁目15",
+      "minAgeMonths": 18,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "1歳半~3歳の未就園の親子",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/shimokoide812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "93c17773-f00e-52bd-9212-250e8e6339c2",
+      "facilityId": "hiyoshi_jidoukan",
+      "dedupKey": "hiyoshi_jidoukan:2026-12-17:1030:お正月飾り作り",
+      "title": "お正月飾り作り",
+      "summary": "自由参加 ※準備数がなくなり次第終了 おしゃれな飾りを作って 素敵なお正月を迎えましょう!",
+      "eventDate": "2026-12-17",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "日吉児童館",
+      "address": "前橋市日吉町二丁目17-10（総合福祉会館内）",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/hiyoshi812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "efd3c305-362a-5bfd-8cbc-64d3c2022871",
+      "facilityId": "fujimi_alice_jidoukan",
+      "dedupKey": "fujimi_alice_jidoukan:2026-12-17:1100:絵本おはなしの日",
+      "title": "絵本・おはなしの日",
+      "summary": "リクエストに応じて、絵本や紙芝居を読みます。",
+      "eventDate": "2026-12-17",
+      "startTime": "11:00",
+      "endTime": "11:30",
+      "venueName": "ふじみじどうかんアリス（分館）",
+      "address": "前橋市富士見町原之郷1758",
+      "minAgeMonths": 36,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "幼児",
+      "requiresReservation": false,
+      "tags": [
+        "聴く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/alice812.pdf",
+      "subSourceUrls": [
+        "https://gfjidoukan.jimdofree.com/"
+      ],
       "isCancelled": false
     },
     {
@@ -614,6 +1390,31 @@
       "isCancelled": false
     },
     {
+      "id": "a8778f98-9fb9-56ed-b7fc-4825e02bc374",
+      "facilityId": "fujimi_jidoukan",
+      "dedupKey": "fujimi_jidoukan:2026-12-18:1030:絵本おはなしの日富士見おはなしの",
+      "title": "絵本・おはなしの日 富士見おはなしの会",
+      "summary": "※予約不要・ご自由にお越しください。\n\n参加費: 無料",
+      "eventDate": "2026-12-18",
+      "startTime": "10:30",
+      "endTime": "11:00",
+      "venueName": "ふじみじどうかん",
+      "address": "前橋市富士見町小暮814",
+      "minAgeMonths": 36,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "幼児",
+      "requiresReservation": false,
+      "tags": [
+        "聴く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/hujimijidoukan812.pdf",
+      "subSourceUrls": [
+        "https://gfjidoukan.jimdofree.com/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "6222b8c2-e11c-5882-9eab-a4401f056be7",
       "facilityId": "chuo_dori_shotengai",
       "dedupKey": "chuo_dori_shotengai:2026-12-18:1600:風街夕やけマルシェクリスマスマー",
@@ -641,6 +1442,29 @@
       "isCancelled": false
     },
     {
+      "id": "961427a9-20da-5a87-bb48-433f91410e8f",
+      "facilityId": "kasukawa_jidoukan",
+      "dedupKey": "kasukawa_jidoukan:2026-12-18:any:クリスマス制作",
+      "title": "クリスマス制作",
+      "summary": "※材料が無くなり次第終了\n\n時間目安: 終日",
+      "eventDate": "2026-12-18",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "かすかわ児童館（げんき館）",
+      "address": "前橋市粕川町込皆戸526",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "どなたでも",
+      "requiresReservation": null,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/kasukawajidoukan812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "1fb36a24-d15a-507f-84e9-bcc4de2949c0",
       "facilityId": null,
       "dedupKey": "前橋総合卸売市場前橋市東片貝町398番地:2026-12-19:0815:前橋総合卸売市場だんべえ市",
@@ -660,6 +1484,29 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/noseibu/nosei/oshirase/23339.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "6487cdbe-092b-5097-bc93-2b8715c19a52",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2026-12-19:1030:クリスマス工作",
+      "title": "クリスマス工作",
+      "summary": "☆トナカイのミニポシェットを作ります!\n\n定員: 10組\n申込・受付: 12月5日(土)~(電話可)",
+      "eventDate": "2026-12-19",
+      "startTime": "10:30",
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": 36,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "3歳~",
+      "requiresReservation": true,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/odomo812.pdf",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -688,6 +1535,29 @@
       "subSourceUrls": [
         "https://www.instagram.com/p/De3eCd9xpZz/"
       ],
+      "isCancelled": false
+    },
+    {
+      "id": "3d1b7fcb-ce95-5c94-9c05-dfc6db943d4b",
+      "facilityId": "kasukawa_jidoukan",
+      "dedupKey": "kasukawa_jidoukan:2026-12-19:any:クリスマス制作",
+      "title": "クリスマス制作",
+      "summary": "※材料が無くなり次第終了\n\n時間目安: 終日",
+      "eventDate": "2026-12-19",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "かすかわ児童館（げんき館）",
+      "address": "前橋市粕川町込皆戸526",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "どなたでも",
+      "requiresReservation": null,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/kasukawajidoukan812.pdf",
+      "subSourceUrls": [],
       "isCancelled": false
     },
     {
@@ -856,6 +1726,31 @@
       "isCancelled": false
     },
     {
+      "id": "3c7daed8-1b6e-5ebc-8d87-33b71cf67dc4",
+      "facilityId": "fujimi_alice_jidoukan",
+      "dedupKey": "fujimi_alice_jidoukan:2026-12-24:1000:クリスマス会",
+      "title": "クリスマス会",
+      "summary": "定員: 15名\n参加費: 300円(プレゼント付)\n申込・受付: 12/10(木)~12/17(木)",
+      "eventDate": "2026-12-24",
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "venueName": "ふじみじどうかんアリス（分館）",
+      "address": "前橋市富士見町原之郷1758",
+      "minAgeMonths": 36,
+      "maxAgeMonths": 143,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "幼児・小学生",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/alice812.pdf",
+      "subSourceUrls": [
+        "https://gfjidoukan.jimdofree.com/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "a9fb72ef-2499-5d62-bf92-2111d381afd3",
       "facilityId": "shimokawabuchi_kominkan",
       "dedupKey": "shimokawabuchi_kominkan:2026-12-24:1000:下川淵地区子育て",
@@ -927,6 +1822,77 @@
       "isCancelled": false
     },
     {
+      "id": "3fddb261-9486-5bb5-a282-504f2e3c654d",
+      "facilityId": "fujimi_jidoukan",
+      "dedupKey": "fujimi_jidoukan:2026-12-25:1030:クリスマス会ビンゴ大会小学生18",
+      "title": "クリスマス会 ビンゴ大会(小学生~18才)",
+      "summary": "定員: 20人\n参加費: 無料\n申込・受付: 12月19日まで",
+      "eventDate": "2026-12-25",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "ふじみじどうかん",
+      "address": "前橋市富士見町小暮814",
+      "minAgeMonths": 36,
+      "maxAgeMonths": 227,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "幼児~18才まで",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/hujimijidoukan812.pdf",
+      "subSourceUrls": [
+        "https://gfjidoukan.jimdofree.com/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "65b01b2e-b8d2-53e6-9a48-2f74507b1d6f",
+      "facilityId": "shimokoide_jidoukan",
+      "dedupKey": "shimokoide_jidoukan:2026-12-25:1030:書初め",
+      "title": "書初め教室",
+      "summary": "申込・受付: 12月11日(金)~電話可",
+      "eventDate": "2026-12-25",
+      "startTime": "10:30",
+      "endTime": "11:45",
+      "venueName": "グローバルキッズパーク児童館しもこいで",
+      "address": "前橋市下小出町二丁目15",
+      "minAgeMonths": 96,
+      "maxAgeMonths": 143,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "市内在学3年生~6年生",
+      "requiresReservation": true,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/shimokoide812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "3ba0cfd7-0d48-5e81-b50c-2d6e2c2927da",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2026-12-25:1030:書道",
+      "title": "書道教室",
+      "summary": "皆さんの声を聞かせください\n\n定員: 10名\n申込・受付: 12月12日(土)~(電話可)",
+      "eventDate": "2026-12-25",
+      "startTime": "10:30",
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": 96,
+      "maxAgeMonths": 143,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "小学3年生~6年生",
+      "requiresReservation": true,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/odomo812.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "ea11fc74-3c3d-5856-97d8-d2b0eeb82aca",
       "facilityId": null,
       "dedupKey": "下阿内町公民館:2026-12-25:1530:下阿内町子育て支援の家",
@@ -989,7 +1955,7 @@
       "targetAgeRawText": "市内に在住の小学校3年生～6年生",
       "requiresReservation": true,
       "tags": [
-        "話す"
+        "作る"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/chuokominkan/oshirase/38719.html",
       "subSourceUrls": [],
@@ -1186,6 +2152,75 @@
       "isCancelled": false
     },
     {
+      "id": "7ed83666-9590-5903-8e6d-243bfe45bd93",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2027-01-04:any:お正月遊び",
+      "title": "お正月遊び",
+      "summary": "当日自由参加 ☆カルタや羽子板など お正月遊びを 楽しみましょう\n\n時間目安: 終日",
+      "eventDate": "2027-01-04",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/oodomo91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "f4fc5d60-b4d0-52a8-9f85-4e18fd6f86cd",
+      "facilityId": "shimokoide_jidoukan",
+      "dedupKey": "shimokoide_jidoukan:2027-01-04:any:お正月遊び",
+      "title": "お正月遊び",
+      "summary": "かるたやけん玉、コマ、福笑い すごろくなどの伝統玩具で自由に遊べます♪\n\n時間目安: 終日",
+      "eventDate": "2027-01-04",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館しもこいで",
+      "address": "前橋市下小出町二丁目15",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/shimokoide91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "8cf440c5-2a73-54d9-bc76-3c3bd62ab099",
+      "facilityId": "kasukawa_jidoukan",
+      "dedupKey": "kasukawa_jidoukan:2027-01-04:any:伝承遊び",
+      "title": "伝承遊び",
+      "summary": "昔から子どもたちに親しまれてきた遊びを楽しみま しょう。パクパク獅子舞、羊の制作など日替わりで 制作も用意しています!\n\n時間目安: 終日",
+      "eventDate": "2027-01-04",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "かすかわ児童館（げんき館）",
+      "address": "前橋市粕川町込皆戸526",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/kasukawajidoukan91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "b27680cb-73d3-5c5b-afe3-81bbec0eca48",
       "facilityId": "chuo_kominkan",
       "dedupKey": "chuo_kominkan:2027-01-05:1000:子育てゆるいく",
@@ -1211,6 +2246,238 @@
       "isCancelled": false
     },
     {
+      "id": "8434730b-afea-5873-8ed9-b3913369c4f2",
+      "facilityId": "fujimi_alice_jidoukan",
+      "dedupKey": "fujimi_alice_jidoukan:2027-01-05:1600:プチ習い事ことばあそび",
+      "title": "プチ習い事(ことばあそび)",
+      "summary": "☆ひらがな☆\n\n定員: 5名\n参加費: 無料",
+      "eventDate": "2027-01-05",
+      "startTime": "16:00",
+      "endTime": "16:40",
+      "venueName": "ふじみじどうかんアリス（分館）",
+      "address": "前橋市富士見町原之郷1758",
+      "minAgeMonths": 36,
+      "maxAgeMonths": 95,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "3歳~7歳",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/alice91.pdf",
+      "subSourceUrls": [
+        "https://gfjidoukan.jimdofree.com/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "6f029d8d-c922-5052-90b4-ef080dbbbbcc",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2027-01-05:any:お正月遊び",
+      "title": "お正月遊び",
+      "summary": "当日自由参加 ☆カルタや羽子板など お正月遊びを 楽しみましょう\n\n時間目安: 終日",
+      "eventDate": "2027-01-05",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/oodomo91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "a4b9a733-f4e1-52aa-ab61-5e9d5477e3e1",
+      "facilityId": "shimokoide_jidoukan",
+      "dedupKey": "shimokoide_jidoukan:2027-01-05:any:お正月遊び",
+      "title": "お正月遊び",
+      "summary": "かるたやけん玉、コマ、福笑い すごろくなどの伝統玩具で自由に遊べます♪\n\n時間目安: 終日",
+      "eventDate": "2027-01-05",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館しもこいで",
+      "address": "前橋市下小出町二丁目15",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/shimokoide91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "eee7298d-0708-53f2-ac39-c25441c26417",
+      "facilityId": "kasukawa_jidoukan",
+      "dedupKey": "kasukawa_jidoukan:2027-01-05:any:伝承遊び",
+      "title": "伝承遊び",
+      "summary": "昔から子どもたちに親しまれてきた遊びを楽しみま しょう。パクパク獅子舞、羊の制作など日替わりで 制作も用意しています!\n\n時間目安: 終日",
+      "eventDate": "2027-01-05",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "かすかわ児童館（げんき館）",
+      "address": "前橋市粕川町込皆戸526",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/kasukawajidoukan91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "d7fd57b3-be47-5d30-8709-bccc39bc6690",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2027-01-06:any:お正月遊び",
+      "title": "お正月遊び",
+      "summary": "当日自由参加 ☆カルタや羽子板など お正月遊びを 楽しみましょう\n\n時間目安: 終日",
+      "eventDate": "2027-01-06",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/oodomo91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "e09b5c5c-3389-5185-8ec2-86dff588136c",
+      "facilityId": "shimokoide_jidoukan",
+      "dedupKey": "shimokoide_jidoukan:2027-01-06:any:お正月遊び",
+      "title": "お正月遊び",
+      "summary": "かるたやけん玉、コマ、福笑い すごろくなどの伝統玩具で自由に遊べます♪\n\n時間目安: 終日",
+      "eventDate": "2027-01-06",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館しもこいで",
+      "address": "前橋市下小出町二丁目15",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/shimokoide91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "0dc019da-6d43-5bfd-8a00-b5b66cea8000",
+      "facilityId": "kasukawa_jidoukan",
+      "dedupKey": "kasukawa_jidoukan:2027-01-06:any:伝承遊び",
+      "title": "伝承遊び",
+      "summary": "昔から子どもたちに親しまれてきた遊びを楽しみま しょう。パクパク獅子舞、羊の制作など日替わりで 制作も用意しています!\n\n時間目安: 終日",
+      "eventDate": "2027-01-06",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "かすかわ児童館（げんき館）",
+      "address": "前橋市粕川町込皆戸526",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/kasukawajidoukan91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "58c496b7-887c-52ed-ade7-24ce24c4929d",
+      "facilityId": "kasukawa_jidoukan",
+      "dedupKey": "kasukawa_jidoukan:2027-01-07:any:おおきくなれ",
+      "title": "おおきくな~れ!",
+      "summary": "身体測定と手形、足形をとります 自由参加なので気軽に参加してくださいね\n\n時間目安: 午前中",
+      "eventDate": "2027-01-07",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "かすかわ児童館（げんき館）",
+      "address": "前橋市粕川町込皆戸526",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/kasukawajidoukan91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "903ec142-1ca7-5c0a-a4b3-32187d7e79b7",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2027-01-07:any:お正月遊び",
+      "title": "お正月遊び",
+      "summary": "当日自由参加 ☆カルタや羽子板など お正月遊びを 楽しみましょう\n\n時間目安: 終日",
+      "eventDate": "2027-01-07",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/oodomo91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "ca5472f7-3b70-555d-a3c4-97340954da3a",
+      "facilityId": "shimokoide_jidoukan",
+      "dedupKey": "shimokoide_jidoukan:2027-01-07:any:お正月遊び",
+      "title": "お正月遊び",
+      "summary": "かるたやけん玉、コマ、福笑い すごろくなどの伝統玩具で自由に遊べます♪\n\n時間目安: 終日",
+      "eventDate": "2027-01-07",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館しもこいで",
+      "address": "前橋市下小出町二丁目15",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/shimokoide91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "6bebac80-11c4-50bb-a398-128ac3237a55",
       "facilityId": null,
       "dedupKey": "下阿内町公民館:2027-01-08:1530:下阿内町子育て支援の家",
@@ -1230,6 +2497,29 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "ed3459f0-f7ae-5402-b1b3-aa191c148036",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2027-01-08:any:お正月遊び",
+      "title": "お正月遊び",
+      "summary": "当日自由参加 ☆カルタや羽子板など お正月遊びを 楽しみましょう\n\n時間目安: 終日",
+      "eventDate": "2027-01-08",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/oodomo91.pdf",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -1276,6 +2566,29 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/sangyokeizai/kankoseisaku/gyomu/9/43105.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "cf5c0f8f-1636-5c89-ac54-fbb0742d5479",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2027-01-09:any:お正月遊び",
+      "title": "お正月遊び",
+      "summary": "当日自由参加 ☆カルタや羽子板など お正月遊びを 楽しみましょう\n\n時間目安: 終日",
+      "eventDate": "2027-01-09",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/oodomo91.pdf",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -1357,8 +2670,8 @@
       "eventDate": "2027-01-12",
       "startTime": "10:00",
       "endTime": "12:00",
-      "venueName": "粕川児童館",
-      "address": "前橋市粕川町西田面204番地2",
+      "venueName": "かすかわ児童館（げんき館）",
+      "address": "前橋市粕川町込皆戸526",
       "minAgeMonths": 0,
       "maxAgeMonths": 35,
       "isAgeAmbiguous": false,
@@ -1422,6 +2735,31 @@
       "isCancelled": false
     },
     {
+      "id": "96446474-4bc9-57a4-9b61-48b943b01802",
+      "facilityId": "fujimi_jidoukan",
+      "dedupKey": "fujimi_jidoukan:2027-01-12:1030:ベビーママヨガ",
+      "title": "ベビー&ママヨガ教室",
+      "summary": "定員: 8組(16人)\n参加費: 無料\n申込・受付: 1月7日まで",
+      "eventDate": "2027-01-12",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "ふじみじどうかん",
+      "address": "前橋市富士見町小暮814",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 11,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "乳児",
+      "requiresReservation": true,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/fujimi91.pdf",
+      "subSourceUrls": [
+        "https://gfjidoukan.jimdofree.com/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "eab007aa-8a8f-54b4-b829-c18320db2a61",
       "facilityId": "kiyosato_kominkan",
       "dedupKey": "kiyosato_kominkan:2027-01-13:1000:清里地区子育て",
@@ -1441,6 +2779,98 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "81ad0754-6bc6-544b-a83b-230b4059b638",
+      "facilityId": "asakura_jidoukan",
+      "dedupKey": "asakura_jidoukan:2027-01-13:1030:ベビーマッサージ",
+      "title": "ベビーマッサージ",
+      "summary": "★オイルを使って親子で触れ合いながら 行います。\n\n定員: 10組\n申込・受付: 12月25日(金)~",
+      "eventDate": "2027-01-13",
+      "startTime": "10:30",
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館あさくら",
+      "address": "前橋市朝倉町170-3",
+      "minAgeMonths": 2,
+      "maxAgeMonths": 8,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "2か月~ハイハイまで",
+      "requiresReservation": true,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/asakura91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "c27328a4-1826-528e-b61f-836ec2c11e5c",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2027-01-13:1030:リトミック",
+      "title": "リトミック",
+      "summary": "定員: 15組\n申込・受付: 1月4日(月)電話可",
+      "eventDate": "2027-01-13",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": 12,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "歩ける子",
+      "requiresReservation": true,
+      "tags": [
+        "聴く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/oodomo91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "39c14d23-997d-58d0-843c-8486b78db69e",
+      "facilityId": "shimokoide_jidoukan",
+      "dedupKey": "shimokoide_jidoukan:2027-01-13:1030:世界の音楽遊びb",
+      "title": "世界の音楽遊びB",
+      "summary": "申込・受付: 12月24日(木)~電話可",
+      "eventDate": "2027-01-13",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "グローバルキッズパーク児童館しもこいで",
+      "address": "前橋市下小出町二丁目15",
+      "minAgeMonths": 24,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "2歳~3歳までの未就園児",
+      "requiresReservation": true,
+      "tags": [
+        "聴く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/shimokoide91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "20571baa-0bb5-5e37-8351-1808dba20bb3",
+      "facilityId": "hiyoshi_jidoukan",
+      "dedupKey": "hiyoshi_jidoukan:2027-01-13:1030:大きくなったね手形",
+      "title": "大きくなったね(手形)",
+      "summary": "※汚れても良い服装で来てください 冬の作品を 作りましょう❆\n\n定員: 先着12組\n申込・受付: 12月25日(金)10:00~",
+      "eventDate": "2027-01-13",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "日吉児童館",
+      "address": "前橋市日吉町二丁目17-10（総合福祉会館内）",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "乳幼児親子(未就園児)",
+      "requiresReservation": true,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/hiyoshi91.pdf",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -1470,6 +2900,29 @@
       "isCancelled": false
     },
     {
+      "id": "1e745c39-af77-5803-84c1-8e92912ae672",
+      "facilityId": "shimokoide_jidoukan",
+      "dedupKey": "shimokoide_jidoukan:2027-01-14:1030:あつまれ",
+      "title": "あつまれ~",
+      "summary": "*当日受付先着15組 手遊び・季節の制作など 一緒に楽しみましょう♪",
+      "eventDate": "2027-01-14",
+      "startTime": "10:30",
+      "endTime": "11:00",
+      "venueName": "グローバルキッズパーク児童館しもこいで",
+      "address": "前橋市下小出町二丁目15",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0~3歳の未就園児",
+      "requiresReservation": false,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/shimokoide91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "ebfc80d2-40cd-5338-b3e6-424b3cbea49c",
       "facilityId": null,
       "dedupKey": "市立図書館総社分館:2027-01-14:1030:そうじゃ子育て",
@@ -1489,6 +2942,29 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "14ca0311-dddd-5148-9a78-ff1c084e9e98",
+      "facilityId": "hiyoshi_jidoukan",
+      "dedupKey": "hiyoshi_jidoukan:2027-01-14:1030:親子リズム",
+      "title": "親子リズム",
+      "summary": "※運動量が多いため、\n\n定員: 先着15組\n持ち物: 汗拭きタオル・飲み物\n申込・受付: 12月24日(木)10:00~",
+      "eventDate": "2027-01-14",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "日吉児童館",
+      "address": "前橋市日吉町二丁目17-10（総合福祉会館内）",
+      "minAgeMonths": 18,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "1歳6か月以上",
+      "requiresReservation": true,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/hiyoshi91.pdf",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -1513,6 +2989,31 @@
       ],
       "primarySourceUrl": "https://kosodate-hiroba.jp/news/18338/",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "68d604fe-6c47-5dad-ade5-d8293d612d2a",
+      "facilityId": "fujimi_jidoukan",
+      "dedupKey": "fujimi_jidoukan:2027-01-15:1030:絵本おはなしの日富士見おはなしの",
+      "title": "絵本・おはなしの日 富士見おはなしの会",
+      "summary": "※予約不要・ご自由にお越しください。\n\n参加費: 無料",
+      "eventDate": "2027-01-15",
+      "startTime": "10:30",
+      "endTime": "11:00",
+      "venueName": "ふじみじどうかん",
+      "address": "前橋市富士見町小暮814",
+      "minAgeMonths": 36,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "幼児",
+      "requiresReservation": false,
+      "tags": [
+        "聴く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/fujimi91.pdf",
+      "subSourceUrls": [
+        "https://gfjidoukan.jimdofree.com/"
+      ],
       "isCancelled": false
     },
     {
@@ -1558,6 +3059,54 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/chuokominkan/gyomu/1/50977.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "2632fafa-f38d-54fc-ade6-28744d99a207",
+      "facilityId": "fujimi_alice_jidoukan",
+      "dedupKey": "fujimi_alice_jidoukan:2027-01-16:1000:おぞうに会",
+      "title": "おぞうに会",
+      "summary": "・エプロン・三角きんを持参してください。 ⚠アレルギーのある方は申し出てください。 ・当日キャンセルは材料費をいただきます。\n\n定員: 10名\n参加費: 200円\n申込・受付: 5日~9日",
+      "eventDate": "2027-01-16",
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "venueName": "ふじみじどうかんアリス（分館）",
+      "address": "前橋市富士見町原之郷1758",
+      "minAgeMonths": 72,
+      "maxAgeMonths": 179,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "小学1年~中学3年",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/alice91.pdf",
+      "subSourceUrls": [
+        "https://gfjidoukan.jimdofree.com/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "240185c1-07de-5b13-bcfa-0a6dc3fe17fd",
+      "facilityId": "kasukawa_jidoukan",
+      "dedupKey": "kasukawa_jidoukan:2027-01-16:1030:ベビーマッサージ",
+      "title": "ベビーマッサージ",
+      "summary": "土曜日開催なので、お休みのパパさんも是非!ご参加 ください\n\n持ち物: バスタオル",
+      "eventDate": "2027-01-16",
+      "startTime": "10:30",
+      "endTime": null,
+      "venueName": "かすかわ児童館（げんき館）",
+      "address": "前橋市粕川町込皆戸526",
+      "minAgeMonths": 1,
+      "maxAgeMonths": 11,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "1か月健診終えたお子さん~1歳未満親子",
+      "requiresReservation": null,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/kasukawajidoukan91.pdf",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -1608,6 +3157,55 @@
       "isCancelled": false
     },
     {
+      "id": "ccd8cb46-1e37-5691-9101-4fdffce06556",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2027-01-18:1030:ベビーヨガ",
+      "title": "ベビーヨガ",
+      "summary": "定員: 12組(妊婦不可)\n申込・受付: 1月5日(火)電話可",
+      "eventDate": "2027-01-18",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": 4,
+      "maxAgeMonths": 8,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "首が据わった子〜はいはい",
+      "requiresReservation": true,
+      "tags": [
+        "動く",
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/oodomo91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "581caa3f-a8da-5b08-97cb-1d167de0e77c",
+      "facilityId": "fujimi_jidoukan",
+      "dedupKey": "fujimi_jidoukan:2027-01-18:1030:リトミック",
+      "title": "リトミック教室",
+      "summary": "定員: 8組(16人)\n参加費: 無料\n申込・受付: 1月9日まで",
+      "eventDate": "2027-01-18",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "ふじみじどうかん",
+      "address": "前橋市富士見町小暮814",
+      "minAgeMonths": 36,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "幼児",
+      "requiresReservation": true,
+      "tags": [
+        "聴く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/fujimi91.pdf",
+      "subSourceUrls": [
+        "https://gfjidoukan.jimdofree.com/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "de7c0dd1-5cb8-5991-af74-ee31225fdb1d",
       "facilityId": "genki21_hiroba",
       "dedupKey": "genki21_hiroba:2027-01-18:1300:子育て相談",
@@ -1650,6 +3248,29 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "4510e385-f8d8-5278-a135-db8f77910452",
+      "facilityId": "asakura_jidoukan",
+      "dedupKey": "asakura_jidoukan:2027-01-18:1545:体力増進",
+      "title": "体力増進教室",
+      "summary": "※電話のみの受付となります。 ※必ず本人の意思を確認してから お申し込みください。 行事申込開始日 2/1(月) 2/3(水) 2/4(木) 2/5(金) 2/12(金)\n\n定員: 12人(全5回参加できる方)\n申込・受付: 12月26日(土)~",
+      "eventDate": "2027-01-18",
+      "startTime": "15:45",
+      "endTime": "16:30",
+      "venueName": "グローバルキッズパーク児童館あさくら",
+      "address": "前橋市朝倉町170-3",
+      "minAgeMonths": 72,
+      "maxAgeMonths": 107,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "市内在住在学小学1年生~ 3年生",
+      "requiresReservation": true,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/asakura91.pdf",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -1702,6 +3323,100 @@
       "isCancelled": false
     },
     {
+      "id": "0faf38c1-b5d2-575b-a318-21ed7ca25137",
+      "facilityId": "hiyoshi_jidoukan",
+      "dedupKey": "hiyoshi_jidoukan:2027-01-19:1030:抱っこでエクササイズ",
+      "title": "抱っこでエクササイズ",
+      "summary": "定員: 先着15組\n持ち物: バスタオル・飲み物・抱っこ紐\n申込・受付: 1月5日(火)10:00~",
+      "eventDate": "2027-01-19",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "日吉児童館",
+      "address": "前橋市日吉町二丁目17-10（総合福祉会館内）",
+      "minAgeMonths": 4,
+      "maxAgeMonths": 11,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "首がすわった子~1歳未満",
+      "requiresReservation": true,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/hiyoshi91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "690325b6-3b2e-5b75-83b4-304eab499aff",
+      "facilityId": "asakura_jidoukan",
+      "dedupKey": "asakura_jidoukan:2027-01-19:1030:産後親子のバランスボール",
+      "title": "産後親子のバランスボール",
+      "summary": "★親子で触れ合いながらバランス ボールを使って体を動かします。\n\n定員: 10組\n申込・受付: 1月5日(火)~",
+      "eventDate": "2027-01-19",
+      "startTime": "10:30",
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館あさくら",
+      "address": "前橋市朝倉町170-3",
+      "minAgeMonths": 3,
+      "maxAgeMonths": 11,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "3か月~1歳未満の親子",
+      "requiresReservation": true,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/asakura91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "24f60660-0b61-5d83-9134-a17e7f03e097",
+      "facilityId": "fujimi_alice_jidoukan",
+      "dedupKey": "fujimi_alice_jidoukan:2027-01-19:1600:プチ習い事ことばあそび",
+      "title": "プチ習い事(ことばあそび)",
+      "summary": "☆ひらがな☆\n\n定員: 5名\n参加費: 無料",
+      "eventDate": "2027-01-19",
+      "startTime": "16:00",
+      "endTime": "16:40",
+      "venueName": "ふじみじどうかんアリス（分館）",
+      "address": "前橋市富士見町原之郷1758",
+      "minAgeMonths": 36,
+      "maxAgeMonths": 95,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "3歳~7歳",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/alice91.pdf",
+      "subSourceUrls": [
+        "https://gfjidoukan.jimdofree.com/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "09d07985-4675-5743-9fd2-6f8981a2bb19",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2027-01-19:any:寝相deアート",
+      "title": "寝相DEアート",
+      "summary": "☆図書室の写真スポットで ご自由に撮影できます\n\n時間目安: 終日",
+      "eventDate": "2027-01-19",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "どなたでも",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/oodomo91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "ffc0ac50-6d41-5f84-9298-bb296bf15b98",
       "facilityId": null,
       "dedupKey": "荒砥保育所:2027-01-20:1000:子育てこじかクラブ",
@@ -1745,6 +3460,78 @@
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
       "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "3934bfe3-caa8-5510-80bb-ef98b2a90a0b",
+      "facilityId": "shimokoide_jidoukan",
+      "dedupKey": "shimokoide_jidoukan:2027-01-20:1100:おはなしひろばももかわ",
+      "title": "おはなしひろば (ももかわ)",
+      "summary": "絵本の読み聞かせ *当日自由参加",
+      "eventDate": "2027-01-20",
+      "startTime": "11:00",
+      "endTime": "11:30",
+      "venueName": "グローバルキッズパーク児童館しもこいで",
+      "address": "前橋市下小出町二丁目15",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "聴く",
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/shimokoide91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "492e18f4-9b51-551f-95ef-33f0947a4b8d",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2027-01-20:any:寝相deアート",
+      "title": "寝相DEアート",
+      "summary": "☆図書室の写真スポットで ご自由に撮影できます\n\n時間目安: 終日",
+      "eventDate": "2027-01-20",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "どなたでも",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/oodomo91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "d63af95c-02e0-57cd-b06a-d093b59d3e07",
+      "facilityId": "fujimi_alice_jidoukan",
+      "dedupKey": "fujimi_alice_jidoukan:2027-01-21:1100:絵本おはなしの日",
+      "title": "絵本・おはなしの日",
+      "summary": "リクエストに応じて、絵本や紙芝居を読みます。",
+      "eventDate": "2027-01-21",
+      "startTime": "11:00",
+      "endTime": "11:30",
+      "venueName": "ふじみじどうかんアリス（分館）",
+      "address": "前橋市富士見町原之郷1758",
+      "minAgeMonths": 36,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "幼児",
+      "requiresReservation": false,
+      "tags": [
+        "聴く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/alice91.pdf",
+      "subSourceUrls": [
+        "https://gfjidoukan.jimdofree.com/"
+      ],
       "isCancelled": false
     },
     {
@@ -1793,6 +3580,29 @@
       "subSourceUrls": [
         "https://horinoshita.com/"
       ],
+      "isCancelled": false
+    },
+    {
+      "id": "012e4ad8-0ba5-5ef5-9ff5-c22b94fed9b3",
+      "facilityId": "asakura_jidoukan",
+      "dedupKey": "asakura_jidoukan:2027-01-22:1030:あそぼ手型をとろう",
+      "title": "あそぼ~(手型をとろう)",
+      "summary": "★来館された順に制作を開始します。 11時までにお越しください。\n\n定員: 15人\n申込・受付: 1月7日(木)~",
+      "eventDate": "2027-01-22",
+      "startTime": "10:30",
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館あさくら",
+      "address": "前橋市朝倉町170-3",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "概ね3歳未満",
+      "requiresReservation": true,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/asakura91.pdf",
+      "subSourceUrls": [],
       "isCancelled": false
     },
     {
@@ -1861,6 +3671,100 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/noseibu/nosei/oshirase/23339.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "0d4b382e-019b-5460-87aa-55833d86f8c3",
+      "facilityId": "fujimi_jidoukan",
+      "dedupKey": "fujimi_jidoukan:2027-01-23:1015:もちつき体験会",
+      "title": "もちつき体験会",
+      "summary": "定員: 15名\n参加費: 200円\n申込・受付: 16日まで",
+      "eventDate": "2027-01-23",
+      "startTime": "10:15",
+      "endTime": "12:00",
+      "venueName": "ふじみじどうかん",
+      "address": "前橋市富士見町小暮814",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "どなたでも",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/fujimi91.pdf",
+      "subSourceUrls": [
+        "https://gfjidoukan.jimdofree.com/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "b5afd72f-c6fc-57c1-8869-81fb3ef5ac22",
+      "facilityId": "asakura_jidoukan",
+      "dedupKey": "asakura_jidoukan:2027-01-23:1015:節分制作",
+      "title": "節分制作",
+      "summary": "★「お面と豆入れ」を作ります!\n\n定員: 10人",
+      "eventDate": "2027-01-23",
+      "startTime": "10:15",
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館あさくら",
+      "address": "前橋市朝倉町170-3",
+      "minAgeMonths": 36,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "3歳~",
+      "requiresReservation": null,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/asakura91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "14b63fc2-7c82-5fe9-ae31-2ef7fe8486a0",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2027-01-23:1030:アロマ消臭剤を作ろう",
+      "title": "アロマ消臭剤を作ろう",
+      "summary": "定員: 20名\n申込・受付: 当日",
+      "eventDate": "2027-01-23",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": 36,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "年少児 (幼児さんは保護者と)",
+      "requiresReservation": false,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/oodomo91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "e7a82ada-3629-58fc-986a-3613bb8edd8e",
+      "facilityId": "hiyoshi_jidoukan",
+      "dedupKey": "hiyoshi_jidoukan:2027-01-23:1030:親子体操",
+      "title": "親子体操教室",
+      "summary": "※こども1人につき 保護者1名の同伴が必要です ※運動量が多いため、\n\n定員: 先着16組\n持ち物: 飲み物・汗拭きタオル\n申込・受付: 1月9日(土)10:00~",
+      "eventDate": "2027-01-23",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "日吉児童館",
+      "address": "前橋市日吉町二丁目17-10（総合福祉会館内）",
+      "minAgeMonths": 36,
+      "maxAgeMonths": 83,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "年少組~小学1年生",
+      "requiresReservation": true,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/hiyoshi91.pdf",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -2027,6 +3931,29 @@
       "isCancelled": false
     },
     {
+      "id": "65c3c095-4ca7-53d3-b94c-30ca1aa017a8",
+      "facilityId": "asakura_jidoukan",
+      "dedupKey": "asakura_jidoukan:2027-01-25:1545:体力増進",
+      "title": "体力増進教室",
+      "summary": "※電話のみの受付となります。 ※必ず本人の意思を確認してから お申し込みください。 行事申込開始日 2/1(月) 2/3(水) 2/4(木) 2/5(金) 2/12(金)\n\n定員: 12人(全5回参加できる方)\n申込・受付: 12月26日(土)~",
+      "eventDate": "2027-01-25",
+      "startTime": "15:45",
+      "endTime": "16:30",
+      "venueName": "グローバルキッズパーク児童館あさくら",
+      "address": "前橋市朝倉町170-3",
+      "minAgeMonths": 72,
+      "maxAgeMonths": 107,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "市内在住在学小学1年生~ 3年生",
+      "requiresReservation": true,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/asakura91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "76425bdf-ca90-5814-bab3-b8fd97af4a06",
       "facilityId": "chuo_kominkan",
       "dedupKey": "chuo_kominkan:2027-01-26:1000:子育てゆるいく",
@@ -2052,6 +3979,52 @@
       "isCancelled": false
     },
     {
+      "id": "90e039b6-0fc4-5519-aeef-f5135649af5a",
+      "facilityId": "shimokoide_jidoukan",
+      "dedupKey": "shimokoide_jidoukan:2027-01-26:1030:バランスボール",
+      "title": "バランスボール",
+      "summary": "(\n\n申込・受付: 1月12日(火)~電話可",
+      "eventDate": "2027-01-26",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "グローバルキッズパーク児童館しもこいで",
+      "address": "前橋市下小出町二丁目15",
+      "minAgeMonths": 2,
+      "maxAgeMonths": 8,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "2か月~8か月",
+      "requiresReservation": true,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/shimokoide91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "40041c13-4e22-548d-8810-7df7c3c45620",
+      "facilityId": "hiyoshi_jidoukan",
+      "dedupKey": "hiyoshi_jidoukan:2027-01-26:1030:節分グッズ作り",
+      "title": "節分グッズ作り",
+      "summary": "自由参加です♪ ※準備数がなくなり次第終了",
+      "eventDate": "2027-01-26",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "日吉児童館",
+      "address": "前橋市日吉町二丁目17-10（総合福祉会館内）",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/hiyoshi91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "69e49239-d4eb-5b40-913c-3d269bce092d",
       "facilityId": "kiyosato_kominkan",
       "dedupKey": "kiyosato_kominkan:2027-01-27:1000:清里地区子育て",
@@ -2071,6 +4044,30 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "cac663a9-8951-55cb-a44e-b19d87cc96fe",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2027-01-27:1030:赤ちゃん体幹運動a",
+      "title": "赤ちゃん体幹運動A",
+      "summary": "定員: 15組(妊婦不可)\n申込・受付: 1月14日(木)電話可",
+      "eventDate": "2027-01-27",
+      "startTime": "10:30",
+      "endTime": "11:30",
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": 4,
+      "maxAgeMonths": 8,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "首が据わった子〜はいはい前",
+      "requiresReservation": true,
+      "tags": [
+        "動く",
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/oodomo91.pdf",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -2148,6 +4145,29 @@
       "isCancelled": false
     },
     {
+      "id": "14f9670c-9d94-5c2d-ab27-6f3e388a71e2",
+      "facilityId": "hiyoshi_jidoukan",
+      "dedupKey": "hiyoshi_jidoukan:2027-01-28:1030:いっしょに遊ぼう",
+      "title": "いっしょに遊ぼう",
+      "summary": "どなたでも自由参加です♪ ◎歌や手遊びなどで いっしょに遊びましょう★",
+      "eventDate": "2027-01-28",
+      "startTime": "10:30",
+      "endTime": null,
+      "venueName": "日吉児童館",
+      "address": "前橋市日吉町二丁目17-10（総合福祉会館内）",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "聴く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/hiyoshi91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "0cbba214-8e54-5bd6-87cc-00a02166554c",
       "facilityId": null,
       "dedupKey": "市立図書館総社分館:2027-01-28:1030:そうじゃ子育て",
@@ -2167,6 +4187,52 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "3e65d418-7fdb-595c-a282-439510a4bff3",
+      "facilityId": "shimokoide_jidoukan",
+      "dedupKey": "shimokoide_jidoukan:2027-01-28:1030:みんなで遊ぼう",
+      "title": "みんなで遊ぼう",
+      "summary": "*当日受付先着15組 節分にちなんだ制作・あそびなど",
+      "eventDate": "2027-01-28",
+      "startTime": "10:30",
+      "endTime": "11:00",
+      "venueName": "グローバルキッズパーク児童館しもこいで",
+      "address": "前橋市下小出町二丁目15",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 35,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "0~3歳の未就園児",
+      "requiresReservation": false,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/shimokoide91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "beb8604b-932c-5f1a-beea-9c0e2f87e084",
+      "facilityId": "kasukawa_jidoukan",
+      "dedupKey": "kasukawa_jidoukan:2027-01-28:1030:節分制作",
+      "title": "節分制作",
+      "summary": "鬼の〔巾着豆入れ〕と鬼のお面を 作ります 材料がなくなり次第終了です。",
+      "eventDate": "2027-01-28",
+      "startTime": "10:30",
+      "endTime": null,
+      "venueName": "かすかわ児童館（げんき館）",
+      "address": "前橋市粕川町込皆戸526",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/kasukawajidoukan91.pdf",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -2220,6 +4286,52 @@
       "isCancelled": false
     },
     {
+      "id": "0b511995-e97c-51ba-a260-2f4d1a4b852a",
+      "facilityId": "asakura_jidoukan",
+      "dedupKey": "asakura_jidoukan:2027-01-30:1030:プラバン制作",
+      "title": "プラバン制作",
+      "summary": "★プラスチックの板に絵を描いて オーブントースターで焼きます。\n\n定員: 10人\n申込・受付: 1月15日(金)~",
+      "eventDate": "2027-01-30",
+      "startTime": "10:30",
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館あさくら",
+      "address": "前橋市朝倉町170-3",
+      "minAgeMonths": 24,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "2歳~",
+      "requiresReservation": true,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/asakura91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "c0b2d215-a010-5a9c-8bab-a52f59c08b80",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2027-01-30:1030:親子で運動遊び",
+      "title": "親子で運動遊び",
+      "summary": "定員: 10組\n申込・受付: 1月16日(土)電話可",
+      "eventDate": "2027-01-30",
+      "startTime": "10:30",
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": 48,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "年中・年長児親子",
+      "requiresReservation": true,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/oodomo91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "14eddb54-d437-5475-9f0b-cee9369cac6e",
       "facilityId": null,
       "dedupKey": "前橋市富士見町赤城山の大沼湖畔周辺:2027-01-31:1000:akagiwhiteweek",
@@ -2243,6 +4355,29 @@
         "https://www.instagram.com/akagi_white_week/",
         "https://www.instagram.com/maebashi_trip/"
       ],
+      "isCancelled": false
+    },
+    {
+      "id": "716de115-4966-50f2-9483-0aee3041ab41",
+      "facilityId": "asakura_jidoukan",
+      "dedupKey": "asakura_jidoukan:2027-02-01:1545:体力増進",
+      "title": "体力増進教室",
+      "summary": "※電話のみの受付となります。 ※必ず本人の意思を確認してから お申し込みください。 行事申込開始日 2/1(月) 2/3(水) 2/4(木) 2/5(金) 2/12(金)\n\n定員: 12人(全5回参加できる方)\n申込・受付: 12月26日(土)~",
+      "eventDate": "2027-02-01",
+      "startTime": "15:45",
+      "endTime": "16:30",
+      "venueName": "グローバルキッズパーク児童館あさくら",
+      "address": "前橋市朝倉町170-3",
+      "minAgeMonths": 72,
+      "maxAgeMonths": 107,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "市内在住在学小学1年生~ 3年生",
+      "requiresReservation": true,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/asakura91.pdf",
+      "subSourceUrls": [],
       "isCancelled": false
     },
     {
@@ -2271,6 +4406,98 @@
       "isCancelled": false
     },
     {
+      "id": "ff275952-1b28-593d-b129-5f4f0eb490db",
+      "facilityId": "shimokoide_jidoukan",
+      "dedupKey": "shimokoide_jidoukan:2027-02-02:any:あつまれ",
+      "title": "あつまれ~",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-02",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館しもこいで",
+      "address": "前橋市下小出町二丁目15",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/shimokoide91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "6e981a08-5e1d-5dfe-b929-b759dbe01c06",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2027-02-02:any:お友だちと遊ぼう",
+      "title": "お友だちと遊ぼう",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-02",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/oodomo91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "26383087-c0fe-5e83-8a87-703b004adef0",
+      "facilityId": "asakura_jidoukan",
+      "dedupKey": "asakura_jidoukan:2027-02-02:any:親子リトミックa",
+      "title": "親子リトミックA",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-02",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館あさくら",
+      "address": "前橋市朝倉町170-3",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "聴く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/asakura91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "faaeb774-d198-5ccd-996b-b728fecb5037",
+      "facilityId": "shimokoide_jidoukan",
+      "dedupKey": "shimokoide_jidoukan:2027-02-03:any:赤ちゃんと一緒にママビクス",
+      "title": "赤ちゃんと一緒にママビクス",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-03",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館しもこいで",
+      "address": "前橋市下小出町二丁目15",
+      "minAgeMonths": 4,
+      "maxAgeMonths": 11,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "首が据わった0歳",
+      "requiresReservation": null,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/shimokoide91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "85764434-fc04-5d3f-9708-467af2789b45",
       "facilityId": null,
       "dedupKey": "前橋市富士見町赤城山の大沼湖畔周辺:2027-02-04:1000:akagiwhiteweek",
@@ -2294,6 +4521,52 @@
         "https://www.instagram.com/akagi_white_week/",
         "https://www.instagram.com/maebashi_trip/"
       ],
+      "isCancelled": false
+    },
+    {
+      "id": "bd6b0f62-81cf-5dac-adfd-934619dd6181",
+      "facilityId": "kasukawa_jidoukan",
+      "dedupKey": "kasukawa_jidoukan:2027-02-04:any:おおきくなれ",
+      "title": "おおきくな~れ!",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-04",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "かすかわ児童館（げんき館）",
+      "address": "前橋市粕川町込皆戸526",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/kasukawajidoukan91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "ce8aa17e-2c6e-5b27-ada9-9819203d16de",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2027-02-04:any:赤ちゃん体幹運動b",
+      "title": "赤ちゃん体幹運動B",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-04",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/oodomo91.pdf",
+      "subSourceUrls": [],
       "isCancelled": false
     },
     {
@@ -2346,6 +4619,29 @@
       "isCancelled": false
     },
     {
+      "id": "45a7b936-8471-5f8a-965c-357f1be575c8",
+      "facilityId": "shimokoide_jidoukan",
+      "dedupKey": "shimokoide_jidoukan:2027-02-06:any:親子スポーツチャンバラ",
+      "title": "親子スポーツチャンバラ",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-06",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館しもこいで",
+      "address": "前橋市下小出町二丁目15",
+      "minAgeMonths": 48,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "年中・年長親子",
+      "requiresReservation": null,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/shimokoide91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "31e45b18-a75e-5192-8cc8-4c0bfc962d52",
       "facilityId": "nankitsu_kominkan",
       "dedupKey": "nankitsu_kominkan:2027-02-08:1000:子育て井戸端",
@@ -2392,6 +4688,29 @@
       "isCancelled": false
     },
     {
+      "id": "14a6afd7-f43e-5917-9b5c-29cec4534e97",
+      "facilityId": "asakura_jidoukan",
+      "dedupKey": "asakura_jidoukan:2027-02-08:1545:体力増進",
+      "title": "体力増進教室",
+      "summary": "※電話のみの受付となります。 ※必ず本人の意思を確認してから お申し込みください。 行事申込開始日 2/1(月) 2/3(水) 2/4(木) 2/5(金) 2/12(金)\n\n定員: 12人(全5回参加できる方)\n申込・受付: 12月26日(土)~",
+      "eventDate": "2027-02-08",
+      "startTime": "15:45",
+      "endTime": "16:30",
+      "venueName": "グローバルキッズパーク児童館あさくら",
+      "address": "前橋市朝倉町170-3",
+      "minAgeMonths": 72,
+      "maxAgeMonths": 107,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "市内在住在学小学1年生~ 3年生",
+      "requiresReservation": true,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/asakura91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "71eeb107-8fb7-50f1-8159-245cb59df390",
       "facilityId": null,
       "dedupKey": "前橋市ひろせ老人福祉センター:2027-02-09:1000:子育て広瀬どんぐりっ子",
@@ -2423,8 +4742,8 @@
       "eventDate": "2027-02-09",
       "startTime": "10:00",
       "endTime": "12:00",
-      "venueName": "粕川児童館",
-      "address": "前橋市粕川町西田面204番地2",
+      "venueName": "かすかわ児童館（げんき館）",
+      "address": "前橋市粕川町込皆戸526",
       "minAgeMonths": 0,
       "maxAgeMonths": 35,
       "isAgeAmbiguous": false,
@@ -2488,6 +4807,75 @@
       "isCancelled": false
     },
     {
+      "id": "c9118b00-2640-5059-97a7-0c8e2238057b",
+      "facilityId": "hiyoshi_jidoukan",
+      "dedupKey": "hiyoshi_jidoukan:2027-02-09:any:いっしょに遊ぼう",
+      "title": "いっしょに遊ぼう",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-09",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "日吉児童館",
+      "address": "前橋市日吉町二丁目17-10（総合福祉会館内）",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/hiyoshi91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "5246fd9c-0f3b-5ade-b8a5-031030ea55ca",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2027-02-09:any:手形スタンプ",
+      "title": "手形スタンプ",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-09",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/oodomo91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "1e1d622b-0600-58e2-9d29-ba7f4ec058b2",
+      "facilityId": "asakura_jidoukan",
+      "dedupKey": "asakura_jidoukan:2027-02-09:any:親子リトミックb",
+      "title": "親子リトミックB",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-09",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館あさくら",
+      "address": "前橋市朝倉町170-3",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "聴く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/asakura91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "4d73e7b8-7ed1-5f05-9b0f-f7e6dc8b0746",
       "facilityId": "kiyosato_kominkan",
       "dedupKey": "kiyosato_kominkan:2027-02-10:1000:清里地区子育て",
@@ -2507,6 +4895,29 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "b018239b-9f39-5656-8144-929b4baf5dfa",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2027-02-10:any:手形スタンプ",
+      "title": "手形スタンプ",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-10",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/oodomo91.pdf",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -2605,6 +5016,29 @@
       "isCancelled": false
     },
     {
+      "id": "e28ca08b-8f3d-5fcb-bc87-07eb775ba13b",
+      "facilityId": "kasukawa_jidoukan",
+      "dedupKey": "kasukawa_jidoukan:2027-02-12:any:すくすく赤ちゃんと産後ケア",
+      "title": "すくすく赤ちゃんと産後ケア",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-12",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "かすかわ児童館（げんき館）",
+      "address": "前橋市粕川町込皆戸526",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/kasukawajidoukan91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "3ee4c897-5f83-5b44-ad23-6bbeba2b3e1f",
       "facilityId": "kaigaya_kominkan",
       "dedupKey": "kaigaya_kominkan:2027-02-13:1300:子育て支援サークルにこにこ",
@@ -2674,6 +5108,29 @@
       "isCancelled": false
     },
     {
+      "id": "d7ec6782-3651-5dc8-8c7d-9df688835ecf",
+      "facilityId": "asakura_jidoukan",
+      "dedupKey": "asakura_jidoukan:2027-02-15:1545:体力増進",
+      "title": "体力増進教室",
+      "summary": "※電話のみの受付となります。 ※必ず本人の意思を確認してから お申し込みください。 行事申込開始日 2/1(月) 2/3(水) 2/4(木) 2/5(金) 2/12(金)\n\n定員: 12人(全5回参加できる方)\n申込・受付: 12月26日(土)~",
+      "eventDate": "2027-02-15",
+      "startTime": "15:45",
+      "endTime": "16:30",
+      "venueName": "グローバルキッズパーク児童館あさくら",
+      "address": "前橋市朝倉町170-3",
+      "minAgeMonths": 72,
+      "maxAgeMonths": 107,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "市内在住在学小学1年生~ 3年生",
+      "requiresReservation": true,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/asakura91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "9a7e6cc8-57f8-53dc-8ced-33ec3aebff68",
       "facilityId": "motosoja_service_center",
       "dedupKey": "motosoja_service_center:2027-02-16:1000:子育てかえるっ子",
@@ -2719,6 +5176,75 @@
       "subSourceUrls": [
         "https://www.facebook.com/yuruikugunma/"
       ],
+      "isCancelled": false
+    },
+    {
+      "id": "54148425-f72c-5d03-8c35-b5b30d48b5ed",
+      "facilityId": "hiyoshi_jidoukan",
+      "dedupKey": "hiyoshi_jidoukan:2027-02-16:any:ベビーマッサージ",
+      "title": "ベビーマッサージ",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-16",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "日吉児童館",
+      "address": "前橋市日吉町二丁目17-10（総合福祉会館内）",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/hiyoshi91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "494aafa7-e765-5231-a43e-987f319c855a",
+      "facilityId": "shimokoide_jidoukan",
+      "dedupKey": "shimokoide_jidoukan:2027-02-16:any:産後ピラティス",
+      "title": "産後ピラティス",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-16",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館しもこいで",
+      "address": "前橋市下小出町二丁目15",
+      "minAgeMonths": 3,
+      "maxAgeMonths": 11,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "3か月~1歳未満",
+      "requiresReservation": null,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/shimokoide91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "d1c8d53e-477a-5d7e-89fb-39f39c36c69c",
+      "facilityId": "asakura_jidoukan",
+      "dedupKey": "asakura_jidoukan:2027-02-16:any:英語であそぼう",
+      "title": "英語であそぼう",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-16",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館あさくら",
+      "address": "前橋市朝倉町170-3",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/asakura91.pdf",
+      "subSourceUrls": [],
       "isCancelled": false
     },
     {
@@ -2768,6 +5294,52 @@
       "isCancelled": false
     },
     {
+      "id": "adb3e1e9-b249-5866-a64e-e727a94754b8",
+      "facilityId": "kasukawa_jidoukan",
+      "dedupKey": "kasukawa_jidoukan:2027-02-17:any:お店屋さんごっこ",
+      "title": "お店屋さんごっこ",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-17",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "かすかわ児童館（げんき館）",
+      "address": "前橋市粕川町込皆戸526",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/kasukawajidoukan91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "54e07d12-5678-5b83-b463-f7cec6c4121d",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2027-02-17:any:親子でabc",
+      "title": "親子でABC",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-17",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/oodomo91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "89feb516-a109-59b3-8190-b83f1c001f6f",
       "facilityId": null,
       "dedupKey": "堀之下町公民館:2027-02-18:1530:子育て堀之下ベース",
@@ -2793,6 +5365,75 @@
       "isCancelled": false
     },
     {
+      "id": "4cd47ce2-841c-5e44-9f99-9c0cdff55ee5",
+      "facilityId": "hiyoshi_jidoukan",
+      "dedupKey": "hiyoshi_jidoukan:2027-02-18:any:おひなさま作り",
+      "title": "おひなさま作り",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-18",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "日吉児童館",
+      "address": "前橋市日吉町二丁目17-10（総合福祉会館内）",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/hiyoshi91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "e0d14e50-4706-5229-a8e8-98e9d8876b4a",
+      "facilityId": "asakura_jidoukan",
+      "dedupKey": "asakura_jidoukan:2027-02-18:any:お薬手帳制作",
+      "title": "お薬手帳制作",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-18",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館あさくら",
+      "address": "前橋市朝倉町170-3",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/asakura91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "588d6ea4-8cb3-58dd-b1ca-825646f534a5",
+      "facilityId": "shimokoide_jidoukan",
+      "dedupKey": "shimokoide_jidoukan:2027-02-18:any:親子バランスボール",
+      "title": "親子バランスボール",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-18",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館しもこいで",
+      "address": "前橋市下小出町二丁目15",
+      "minAgeMonths": 48,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "年中・年長親子",
+      "requiresReservation": null,
+      "tags": [
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/shimokoide91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "da3121d1-9f71-591c-bc54-9ef72ea93291",
       "facilityId": "daiyon_community",
       "dedupKey": "daiyon_community:2027-02-19:1000:ベビープログラムbpをします",
@@ -2812,6 +5453,52 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/chuokominkan/gyomu/1/47270.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "f3d6b28b-e27d-5b63-8c99-ee67f00f62e0",
+      "facilityId": "asakura_jidoukan",
+      "dedupKey": "asakura_jidoukan:2027-02-19:any:あそぼー手型をとろう",
+      "title": "あそぼー(手型をとろう)",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-19",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館あさくら",
+      "address": "前橋市朝倉町170-3",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/asakura91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "dcd0e25f-9f3f-52a9-8e4b-e996aaa78976",
+      "facilityId": "asakura_jidoukan",
+      "dedupKey": "asakura_jidoukan:2027-02-20:any:ひな祭り制作",
+      "title": "ひな祭り制作",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-20",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館あさくら",
+      "address": "前橋市朝倉町170-3",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/asakura91.pdf",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -2956,6 +5643,53 @@
       "isCancelled": false
     },
     {
+      "id": "2519a0bc-f1c2-5ec4-b238-4b87aec9ab9f",
+      "facilityId": "shimokoide_jidoukan",
+      "dedupKey": "shimokoide_jidoukan:2027-02-24:any:おはなしひろばももかわ",
+      "title": "おはなしひろば(ももかわ)",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-24",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館しもこいで",
+      "address": "前橋市下小出町二丁目15",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "聴く",
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/shimokoide91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "df5a36c6-3d4f-534d-a1e4-cb47d0fb72ba",
+      "facilityId": "hiyoshi_jidoukan",
+      "dedupKey": "hiyoshi_jidoukan:2027-02-24:any:親子リトミック",
+      "title": "親子リトミック",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-24",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "日吉児童館",
+      "address": "前橋市日吉町二丁目17-10（総合福祉会館内）",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "聴く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/hiyoshi91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "d0d7aaf1-8572-50a1-825f-5921d91a53a7",
       "facilityId": "sogo_fukushi_kaikan",
       "dedupKey": "sogo_fukushi_kaikan:2027-02-25:1000:子育てサマンサ",
@@ -3029,6 +5763,75 @@
       "isCancelled": false
     },
     {
+      "id": "fc8bdf55-0a08-5e54-a12d-a652718da544",
+      "facilityId": "ootomo_jidoukan",
+      "dedupKey": "ootomo_jidoukan:2027-02-25:any:すくすく赤ちゃん産後ケア",
+      "title": "すくすく赤ちゃん産後ケア",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-25",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館おおども",
+      "address": "前橋市大友町一丁目8番地",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/oodomo91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "7ff54d90-9565-5b75-a66d-866b8ce5f778",
+      "facilityId": "shimokoide_jidoukan",
+      "dedupKey": "shimokoide_jidoukan:2027-02-25:any:みんなで遊ぼう3",
+      "title": "みんなで遊ぼう3",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-25",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館しもこいで",
+      "address": "前橋市下小出町二丁目15",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/shimokoide91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "01b41dd9-fc2a-5e23-90a8-41598f36a725",
+      "facilityId": "hiyoshi_jidoukan",
+      "dedupKey": "hiyoshi_jidoukan:2027-02-25:any:大きくなったね冬の誕生会",
+      "title": "大きくなったね(冬の誕生会)",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-25",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "日吉児童館",
+      "address": "前橋市日吉町二丁目17-10（総合福祉会館内）",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/hiyoshi91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "67daefb4-c7b7-5834-8b10-92884bded856",
       "facilityId": "daiyon_community",
       "dedupKey": "daiyon_community:2027-02-26:1000:ベビープログラムbpをします",
@@ -3098,6 +5901,52 @@
       "isCancelled": false
     },
     {
+      "id": "5e67fdd6-a9ca-5cb4-84c7-081c0f613a18",
+      "facilityId": "kasukawa_jidoukan",
+      "dedupKey": "kasukawa_jidoukan:2027-02-26:any:ひなまつり制作",
+      "title": "ひなまつり制作",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-26",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "かすかわ児童館（げんき館）",
+      "address": "前橋市粕川町込皆戸526",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/kasukawajidoukan91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "91114a4a-3115-5fc3-b459-50054e3fa687",
+      "facilityId": "asakura_jidoukan",
+      "dedupKey": "asakura_jidoukan:2027-02-26:any:赤ちゃん産後ケア",
+      "title": "赤ちゃん&産後ケア",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-26",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "グローバルキッズパーク児童館あさくら",
+      "address": "前橋市朝倉町170-3",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/asakura91.pdf",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "247a177c-6530-5f55-a6d1-2b10128c81b9",
       "facilityId": null,
       "dedupKey": "前橋総合卸売市場前橋市東片貝町398番地:2027-02-27:0815:前橋総合卸売市場だんべえ市",
@@ -3140,6 +5989,29 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "49f23b73-30ef-531e-903e-f69053a88d50",
+      "facilityId": "kasukawa_jidoukan",
+      "dedupKey": "kasukawa_jidoukan:2027-02-27:any:ひなまつり制作",
+      "title": "ひなまつり制作",
+      "summary": "翌月の開催予定です。時間や詳細は翌月号のおたよりをご確認ください。",
+      "eventDate": "2027-02-27",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "かすかわ児童館（げんき館）",
+      "address": "前橋市粕川町込皆戸526",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "作る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/kasukawajidoukan91.pdf",
       "subSourceUrls": [],
       "isCancelled": false
     }
